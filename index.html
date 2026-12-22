@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8901a}
 .ghost{background:rgba(255,255,255,.12);padding:10px 16px;font-weight:800}
 .hide{display:none!important}
-body.tv .play .btn,body.tv .play .ghost,body.tv .play .no,body.tv .play .top,body.tv .play .chips,body.tv .play .pbtns,body.tv .play .mm button,body.tv .play .cat button,body.tv #ov .row,body.tv #zstart,body.tv #zlback,body.tv #ztv{display:none!important}
+body.tv .play .btn,body.tv .play .ghost,body.tv .play .no,body.tv .play .top,body.tv .play .chips,body.tv .play .pbtns,body.tv .play .mm button,body.tv .play .cat button,body.tv #ov .row,body.tv #zstart,body.tv #zlback,body.tv [data-zlhome],body.tv #ztv{display:none!important}
 body.tv .sc{font-size:22px;padding:10px 14px}body.tv .sc em{font-size:30px}body.tv .who{font-size:clamp(40px,4.6vw,70px)!important}
 body.tv #ov .box{max-width:900px;padding:44px}body.tv #ov h2{font-size:clamp(60px,8vw,110px)}body.tv #ov p{font-size:30px}
 body.tv .res>div,body.tv .wg button,body.tv .og button,body.tv .qa div,body.tv .mt,body.tv .sent3 button,body.tv .za,body.tv #zplist span{animation:tvIn .55s cubic-bezier(.2,1.4,.4,1) both}
@@ -952,7 +952,7 @@ body.tv #teambar{font-size:26px}
 #zstat{font-weight:800;opacity:.85}
 </style>
 <section id="zlobby" class="page hide">
-  <div class="row"><button class="ghost" id="zlback">← Salir</button></div>
+  <div class="row"><button class="ghost" id="zlhome" data-zlhome>← Volver al menú de juegos</button><button class="ghost" id="zlback">⚙️ Opciones del juego</button></div>
   <header><h1 id="zltitle"></h1><p class="sub">Cada jugador entra desde su móvil. La tablet hace de pantalla principal.</p></header>
   <div class="lob">
     <div class="panel">
@@ -972,6 +972,7 @@ body.tv #teambar{font-size:26px}
         <p style="margin:6px 0 0;opacity:.85" id="ztvh">Para proyectar esta pantalla en la tele: sin botones, todo más grande y uno de los móviles hace de mando.</p>
       </div>
       <div class="row" style="margin-top:8px"><button class="btn big" id="zstart">¡Empezar el concurso!</button><button class="ghost" id="zroul" style="font-size:18px" title="Elige otro juego al azar con la ruleta">🎲 ¿Has cambiado de idea? Buscamos otro juego al azar</button></div>
+      <div class="row" style="margin-top:8px"><button class="ghost" data-zlhome style="font-size:16px">← Volver al menú de juegos</button></div>
     </div>
   </div>
 </section>
@@ -1809,7 +1810,7 @@ const noT=(k,v)=>k==='left'||k==='el'?undefined:v;
 const TVSEL='#rspin,#rplay,button.btn,button.ghost,button.no,[data-menu],.chips button,.pbtns button,.mm button,#bnew,#bundo,#bskip,#qskip,#knew,#kundo,#nqn';
 function tvControls(){const out=[];let n=0;const roots=[];
   if(S.ov)roots.push($('ov'));else if(S.screen==='lobby')roots.push($('zlobby'));else if(S.screen==='roulette')roots.push($('roul'));else if(S.screen==='play')roots.push($(S.game));
-  roots.forEach(r=>r&&r.querySelectorAll(TVSEL).forEach(b=>{if(b.disabled||b.closest('.hide')||b.id==='zlback'||b.id==='ztv')return;const label=(b.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);if(!label)return;b.dataset.tvn=n;out.push([n++,label,b.getAttribute('aria-pressed')==='true'?1:0,b.hasAttribute('data-menu')?1:0])}));
+  roots.forEach(r=>r&&r.querySelectorAll(TVSEL).forEach(b=>{if(b.disabled||b.closest('.hide')||b.id==='zlback'||b.hasAttribute('data-zlhome')||b.id==='ztv')return;const label=(b.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);if(!label)return;b.dataset.tvn=n;out.push([n++,label,b.getAttribute('aria-pressed')==='true'?1:0,b.hasAttribute('data-menu')?1:0])}));
   return out}
 function gState(){
   const st={paused:pauseAt?1:0,g:S.game,code:zCode,tv:S.tv?1:0,tvd:S.tvd,tvc:S.tv?tvControls():[],ph:S.screen==='lobby'?'lobby':S.screen==='roulette'?'roulette':'play',rg:S.rpick>=0?OPTS[GK()[S.rpick]].title:'',players:S.players.map(p=>({id:p.id,name:p.name,score:p.score,out:!!p.out,av:p.av||null})),ov:S.ov?{t:S.ov.t,p:S.ov.p}:null};
@@ -1922,6 +1923,7 @@ $('zplist').onclick=e=>{const t=e.target.closest('[data-tm]');if(t){const i=+t.d
 $('zroul').onclick=()=>{if(NP.length)goRoul()};
 $('zstart').onclick=()=>{if(S.auto){if(NP.length<2)return;goRoul();return}if(NP.length<OPTS[S.game].min)return;S.screen='play';NEW();render();gSend(true)};
 $('zlback').onclick=()=>{netClose();S.screen='setup';render()};
+document.querySelectorAll('[data-zlhome]').forEach(b=>b.onclick=()=>{S.auto=null;netClose();S.screen='home';render()});
 
 /* jugador (móvil) */
 let jHi=0,JS={st:null,id:'',name:'',sent:{},nq:Math.random()*NQ.length|0,tEnd:0,tDur:1,t0:0,lastOv:''},jRaf=0;
