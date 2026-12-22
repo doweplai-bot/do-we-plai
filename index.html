@@ -1758,7 +1758,7 @@ const inClaude=()=>!!(window.claude&&window.claude.use);
 const loadJS=src=>new Promise((ok,ko)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>ko(new Error('No se pudo cargar '+src));document.head.appendChild(t)});
 /* TURN propio (los de PeerJS no responden): dirección de credenciales de Metered Open Relay,
    p. ej. 'https://<app>.metered.live/api/v1/turn/credentials?apiKey=<clave>'. Vacío = solo STUN. */
-const TURNU='';
+const TURNU='https://doweplai.metered.live/api/v1/turn/credentials?apiKey=51b898df5a3253c2c91e0f7b3ff578556161';
 const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}];
 let ICE=null;
 async function iceCfg(){
