@@ -964,6 +964,7 @@ body.tv #teambar{font-size:26px}
       <h2>Jugadores conectados</h2>
       <div id="zplist"></div>
       <p id="zstat"></p>
+      <p id="znet" style="font-size:.8em;opacity:.7;margin:4px 0 0"></p>
       <div class="panel" style="background:rgba(255,255,255,.06);margin:10px 0">
         <div class="row" style="justify-content:space-between"><b style="font-size:20px">Modo tele</b><button class="ghost" id="ztv">Desactivado</button></div>
         <p style="margin:6px 0 0;opacity:.85" id="ztvh">Para proyectar esta pantalla en la tele: sin botones, todo más grande y uno de los móviles hace de mando.</p>
@@ -1765,6 +1766,8 @@ async function iceCfg(){
   if(!ICE){let turn=[];TURNE='';if(TURNU)try{const r=await Promise.race([fetch(TURNU),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),5000))]);if(r.ok){const j=await r.json();if(Array.isArray(j))turn=j.filter(s=>s&&s.urls)}else TURNE='http '+r.status}catch(e){TURNE=String(e&&e.message||e).slice(0,30)}
     if(!turn.length)return{config:{iceServers:STUN}};ICE=STUN.concat(turn)}
   return{config:{iceServers:ICE}}}
+/* autoprueba: qué vías de conexión consigue este dispositivo (host = wifi, srflx = internet, relay = TURN) */
+async function iceProbe(cfg){const out=new Set();let pc;try{pc=new RTCPeerConnection(cfg.config);pc.createDataChannel('p');pc.onicecandidate=e=>{const m=e.candidate&&/ typ (\w+)/.exec(e.candidate.candidate);if(m)out.add(m[1])};await pc.setLocalDescription(await pc.createOffer());await new Promise(s=>{const t=setTimeout(s,5000);pc.onicegatheringstatechange=()=>{if(pc.iceGatheringState==='complete'){clearTimeout(t);s()}}})}catch(e){out.add('error '+String(e&&e.name||e).slice(0,20))}try{pc&&pc.close()}catch(e){}return[...out]}
 /* diagnóstico de la última conexión del móvil (se muestra si falla) */
 let JD={};
 const jdTxt=()=>`Detalles: turn ${JD.turn||0}${TURNE?' ('+TURNE+')':''} · señal ${JD.sig?'sí':'no'} · móvil ${[...(JD.loc||[])].join('+')||'—'} · tablet ${[...(JD.rem||[])].join('+')||'—'} · ice ${(JD.ice||[]).join('>')||'—'}${JD.err?' · '+JD.err:''}`;
@@ -1775,11 +1778,12 @@ async function netHost(code,onMsg){
   if(inClaude()){const g=await roomOf(code);const u=[g.on('zhi',m=>!m.sameTab&&onMsg({t:'hi',...(m.data||{})})),g.on('zans',m=>!m.sameTab&&onMsg({t:'ans',...(m.data||{})}))];
     return{kind:'room',send:st=>g.emit('zst',st).catch(()=>{}),close:()=>{u.forEach(f=>f());g.leave()}}}
   await loadJS(PEERJS);const cfg=await iceCfg();
+  iceProbe(cfg).then(t=>{const el=$('znet');if(el)el.textContent='Red de la tablet: '+(t.join(' + ')||'ninguna vía')+' · turn '+(cfg.config.iceServers.length-STUN.length)+(TURNE?' ('+TURNE+')':'')+(t.includes('relay')?'':' — sin vía TURN: los móviles de otras redes no podrán entrar')}).catch(()=>{});
   return new Promise((ok,ko)=>{const peer=new window.Peer(PFX+code,cfg),conns=new Set();let last=null;
     peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
     peer.on('open',()=>ok({kind:'peer',send:st=>{last=st;conns.forEach(c=>c.open&&c.send(st))},close:()=>peer.destroy()}));
     peer.on('error',e=>ko(e));
-    peer.on('connection',c=>{conns.add(c);c.on('data',d=>d&&typeof d==='object'&&onMsg(d));c.on('open',()=>last&&c.send(last));c.on('close',()=>conns.delete(c))});
+    peer.on('connection',c=>{conns.add(c);c.on('data',d=>d&&typeof d==='object'&&onMsg(d));c.on('open',()=>last&&c.send(last));c.on('close',()=>conns.delete(c));c.on('iceStateChanged',s=>{const el=$('znet');if(s==='failed'&&el&&!/no ha podido/.test(el.textContent))el.textContent+=' · un móvil no ha podido conectar'})});
   })}
 async function netJoin(code,onState,onLost){
   if(inClaude()){const g=await roomOf(code);const u=g.on('zst',m=>onState(m.data));
@@ -1889,7 +1893,7 @@ function onAct(i,d){
     else if(a==='mark'&&c.t==='p'&&S.step===1&&i===S.cur){S.sel=(Array.isArray(d.v)?d.v:[]).map(Number).filter(x=>x>=0&&x<S.players.length&&x!==S.cur);qScore()}}
 }
 async function openLobby(){
-  S.tvd=0;netClose();NP=[];S.lp=S.players;S.players=NP;S.zn=true;S.screen='lobby';S.q=null;S.ov=null;zCode=newCode();render();$('zstat').textContent='Abriendo la sala…';
+  S.tvd=0;netClose();NP=[];S.lp=S.players;S.players=NP;S.zn=true;S.screen='lobby';S.q=null;S.ov=null;zCode=newCode();render();$('zstat').textContent='Abriendo la sala…';$('znet').textContent='';
   for(let tries=0;tries<3;tries++){try{NET=await netHost(zCode,onHostMsg);break}catch(e){if(e&&e.type==='unavailable-id'){zCode=newCode();continue}$('zstat').textContent='No se ha podido abrir la sala. Comprueba la conexión a internet y vuelve a intentarlo.';return}}
   if(!NET)return;
   clearInterval(zBint);zBint=setInterval(()=>gSend(false),400);renderLobby();gSend(true);
