@@ -433,9 +433,22 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 </section>
 
 <style>
-.play{height:100dvh;display:grid;grid-template-columns:clamp(210px,26vw,300px) minmax(0,1fr);gap:10px;padding:8px;padding-top:max(8px,env(safe-area-inset-top))}
-@media (orientation:portrait){.play{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}.side{display:grid;grid-template-columns:1fr 1fr;align-items:center}.side .top,.scores{grid-column:1/-1}.scores{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}}
-.side{display:flex;flex-direction:column;gap:12px;padding:6px}
+/* juegos: escenario a pantalla completa y franja de información abajo */
+.play{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.play>.stage{grid-row:1}.play>.side{grid-row:2}
+.side{display:flex;flex-direction:row;align-items:center;gap:12px;padding:6px 10px;background:rgba(0,0,0,.22);border-radius:18px;min-width:0}
+.side>.turn{order:1;flex:none;margin:0;text-align:left;display:grid;gap:0;max-width:30%}
+.side>.turn .who{font-size:clamp(20px,2.4vw,32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side>.turn small{font-size:12px}
+.side>.cat{order:2;flex:none;transform:none;padding:6px 12px;border-radius:14px;box-shadow:0 3px 0 rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;max-width:34%}
+.side>.cat small{font-size:11px}.side>.cat h2{font-size:clamp(18px,2.2vw,28px);margin:0}
+.side>.cat button{position:static;padding:4px 10px;font-size:13px;flex:none;box-shadow:none}
+.side>.scores,.side>.lwlist{order:3;flex:1 1 260px;min-width:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;padding:2px}
+.side>.scores .sc,.side>.lwlist>*{flex:none;padding:4px 10px}.side>.scores .sc em{font-size:18px}
+.side>#rctl{order:4;flex:none}
+.side>.top{order:5;flex:0 1 430px;min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:6px}
+.side>.top button{padding:6px 10px;font-size:13px;white-space:nowrap;flex:none}
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){.side{flex-wrap:wrap;gap:8px}.side>.top{order:0;flex:1 1 100%;max-width:none;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.side>.top::-webkit-scrollbar{display:none}.side>.turn{max-width:45%}.side>.cat{max-width:none;flex:1 1 auto}.side>.scores,.side>.lwlist{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
 .top{display:flex;gap:8px;flex-wrap:wrap}
 .top button{background:rgba(255,255,255,.12);padding:8px 14px;font-weight:800;font-size:15px}
 .cat{background:var(--card);color:var(--cink);border-radius:24px;padding:22px 22px 18px;box-shadow:0 8px 0 rgba(0,0,0,.25);transform:rotate(-1.5deg);position:relative}
