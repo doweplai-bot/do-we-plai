@@ -1,0 +1,13 @@
+{
+  "name": "do-we-plai",
+  "version": "1.0.0",
+  "description": "Do we plAI? · Juegos en familia para tablet, móviles y tele. Creada por Ignacio Gómez del Agua.",
+  "private": true,
+  "scripts": {
+    "start": "npx serve .",
+    "test": "node tests/tablet.js && node tests/moviles.js"
+  },
+  "devDependencies": {
+    "jsdom": "^24.0.0"
+  }
+}

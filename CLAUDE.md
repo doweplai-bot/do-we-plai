@@ -1,0 +1,69 @@
+# Do we plAI? — guía del proyecto para Claude Code
+
+Colección de juegos familiares para tablet, móviles y tele. Creada por **Ignacio Gómez del Agua**.
+Todo el texto de la interfaz está en **español de España**. Responde al usuario en español.
+
+## Estructura
+
+```
+index.html            ← TODA la app: HTML + CSS + JS en un solo archivo (~420 KB)
+sw.js                 ← service worker (modo sin conexión). Sube V='doweplai-vN' en cada cambio publicado
+manifest.webmanifest  ← app instalable (PWA)
+img/                  ← ilustraciones de cada juego (<juego>.webp, 510×319) y mapas SVG (Natural Earth)
+icons/  fonts/  og.png← icono, fuentes locales (Lilita One, Nunito) e imagen para compartir
+tests/                ← pruebas con jsdom (ver abajo)
+tools/                ← scripts auxiliares (cartas imprimibles de Quick Stop, mapas)
+```
+
+No hay framework ni build: se edita `index.html` directamente. Mantén todo en ese único archivo
+salvo imágenes, fuentes y mapas.
+
+## Arquitectura de index.html
+
+- **Estado global `S`** (const). `S.screen`: `home | setup | lobby | play | roulette | join`. `S.game` = clave del juego.
+- **Pantallas**: `<section id="<clave>" class="play hide">` por juego; `#home`, `#setup`, `#zlobby`, `#zjoin`, `#roul`.
+- **Menú**: tarjetas `.gcard[data-game]` en `#home .games`. Datos de cada juego en `META` (categorías, jugadores mín/máx, minutos, edad) y `OPTS` (título, `sub`, reglas `how`, `groups` de opciones, `min` jugadores).
+- **Modo con móviles** (`S.zn=true`): la tablet es anfitriona y difunde `gState()` cada 400 ms; los móviles envían `act(a,{...})`, que llega a `onAct(i,d)`.
+  - Dentro de Claude usa `claude.use('room')`; fuera (GitHub Pages) usa PeerJS (id `juegosenfamilia-concurso-<CÓDIGO>`).
+  - **Cuidado:** `gState()` ya usa las claves `g`, `code`, `ph`, `players`, `ov`, `paused`… El objeto que devuelve cada `stX()` no puede usar esas claves (un `g:` rompió Sopa de letras).
+- **Reloj**: usa siempre `NOW()` (no `performance.now()`): la pausa congela el tiempo. `turnTimer(seg, alAcabar, idBarra)` y `turnTimerPaint(idBarra, total)`.
+- **Utilidades**: `$()`, `esc()`, `pick()`, `shuffle()`, `nrm()` (mayúsculas sin tildes), `scH(P,{now,b})` (marcador), `podium(P)`, `show(t,p,botones)` (overlay), `speak(t)` (voz), sonidos `blip tock buzz roll whoosh fanfare applause`, `seenPop(clave,mazo)` (no repetir preguntas entre veladas), `avOf(p,i)` (avatar).
+- **Juegos nuevos (desde Bingo)** usan helpers comunes: `gxP(prefijo,{n,w,sc,ic,t,p,g,f,bar,ph})`, `gxPass`, `gxPl`, `gxBar`, `mkPad` (pizarra de dibujo), `GXA[clave]=(i,a,d)=>{}` para acciones de móviles; en el móvil, botones `data-jx="accion:valor"` y `data-jxt="accion:idInput"`.
+
+### Cómo añadir un juego nuevo
+Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
+1. Tarjeta `.gcard` en `#home` + clase de color `.gNN` + imagen `img/<clave>.webp`.
+2. `<section id="<clave>">` con su CSS.
+3. Config por defecto en la inicialización de `S` (`xx:{net:0,...}`), y añadirla a las listas de cargar/guardar configuración (`juegos-cfg`).
+4. `OPTS.<clave>` y `META.<clave>`.
+5. Los mapas de despacho: `CFG()` · `NEW()` · lista de secciones en `render()` · `render*` · `gState` (`st*`) · móviles (`pad*`) · `onAct`.
+6. Si tiene preguntas: `seenPop('<clave>', S.<mazo>)` para no repetir.
+7. Añade el juego a `TCAT` (trofeos) si encaja en una categoría, y la imagen a `CORE` en `sw.js`.
+8. Ejecuta las pruebas.
+
+## Pruebas
+
+```
+npm install          # instala jsdom
+npm test             # arranque de todos los juegos en modo tablet + todos con 3 móviles simulados
+node tests/<archivo>.js
+```
+- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!) salen como «FALLO» en este test: es esperado.
+- `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo necesita 4 jugadores y sale «FALLO» con 3: es esperado.
+- El resto prueban partidas concretas. `cancion.js`, `cantala.js` y `geo.js` simulan Apple Music y Mapillary con datos falsos.
+- jsdom no tiene canvas ni audio: los avisos «Not implemented» son normales.
+- Para ver la interfaz de verdad, abre `index.html` en Chrome (o sírvela con `npx serve .`).
+
+## Servicios externos
+- **Música** (Adivina la canción, ¡Cántala!): vistas previas oficiales de 30 s de la API de búsqueda de iTunes (`itunes.apple.com/search`, sin clave). Nunca reproducir letras de canciones.
+- **Geo 360**: fotos de Mapillary (API Graph + MapillaryJS 4.1.2 desde unpkg). Necesita un *Client Token* gratuito (`MLY|…`) que el usuario guarda en el juego (`localStorage 'juegos-mly'`). Mantener la atribución del visor (licencia CC BY-SA).
+- **Mapas**: `img/mapa-mundo.svg` y `img/mapa-espana.svg`, generados de Natural Earth (dominio público) con `tools/mapas.py`. Si cambias el SVG de España, actualiza `MPES` en el JS (proyección y recuadro de Canarias).
+- **Red**: PeerJS 1.5.4 y qrcodejs 1.0.0 por CDN.
+
+## Publicar
+GitHub Pages: sube todo el contenido de esta carpeta a la raíz del repositorio. Tras cada cambio, sube la versión en `sw.js` (`const V='doweplai-vN'`) para que la app instalada se actualice. En `index.html`, `og:image` debería ser la URL absoluta (`https://<usuario>.github.io/<repo>/og.png`) para que WhatsApp muestre la vista previa.
+
+## Ideas pendientes (propuestas y no hechas)
+Time's Up, El reloj interno, Habla al revés, La isla, ¿Verdad o mito?, Historias encadenadas, Mímica, Conecta 4 por equipos,
+Pack de Navidad, sorteo del amigo invisible, modo Nochevieja, modo daltónico, compartir el podio como imagen,
+perfiles de familia con estadísticas, editor de contenido propio, copia de seguridad (exportar e importar), modo clase, versión en inglés.
