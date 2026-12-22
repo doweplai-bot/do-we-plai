@@ -1760,11 +1760,15 @@ const loadJS=src=>new Promise((ok,ko)=>{if(document.querySelector(`script[src="$
    p. ej. 'https://<app>.metered.live/api/v1/turn/credentials?apiKey=<clave>'. Vacío = solo STUN. */
 const TURNU='https://doweplai.metered.live/api/v1/turn/credentials?apiKey=51b898df5a3253c2c91e0f7b3ff578556161';
 const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}];
-let ICE=null;
+let ICE=null,TURNE='';
 async function iceCfg(){
-  if(!ICE){let turn=[];if(TURNU)try{const r=await Promise.race([fetch(TURNU),new Promise((_,ko)=>setTimeout(()=>ko(new Error('turn')),5000))]);if(r.ok){const j=await r.json();if(Array.isArray(j))turn=j.filter(s=>s&&s.urls)}}catch(e){}
+  if(!ICE){let turn=[];TURNE='';if(TURNU)try{const r=await Promise.race([fetch(TURNU),new Promise((_,ko)=>setTimeout(()=>ko(new Error('tiempo')),5000))]);if(r.ok){const j=await r.json();if(Array.isArray(j))turn=j.filter(s=>s&&s.urls)}else TURNE='http '+r.status}catch(e){TURNE=String(e&&e.message||e).slice(0,30)}
     if(!turn.length)return{config:{iceServers:STUN}};ICE=STUN.concat(turn)}
   return{config:{iceServers:ICE}}}
+/* diagnóstico de la última conexión del móvil (se muestra si falla) */
+let JD={};
+const jdTxt=()=>`Detalles: turn ${JD.turn||0}${TURNE?' ('+TURNE+')':''} · señal ${JD.sig?'sí':'no'} · móvil ${[...(JD.loc||[])].join('+')||'—'} · tablet ${[...(JD.rem||[])].join('+')||'—'} · ice ${(JD.ice||[]).join('>')||'—'}${JD.err?' · '+JD.err:''}`;
+async function jdStats(pc){try{if(!pc)return;const st=await pc.getStats();st.forEach(x=>{if(x.type==='local-candidate')JD.loc.add(x.candidateType);if(x.type==='remote-candidate')JD.rem.add(x.candidateType)})}catch(e){}}
 const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join('');
 async function roomOf(code){const r=await window.claude.use('room');if(!r)throw new Error('sin sala');return r.join('conc-'+code.toLowerCase())}
 async function netHost(code,onMsg){
@@ -1781,15 +1785,15 @@ async function netJoin(code,onState,onLost){
   if(inClaude()){const g=await roomOf(code);const u=g.on('zst',m=>onState(m.data));
     return{send:d=>g.emit(d.t==='hi'?'zhi':'zans',d).catch(()=>{}),close:()=>{u();g.leave()}}}
   await loadJS(PEERJS);
-  const cfg=await iceCfg();
-  return new Promise((ok,ko)=>{const peer=new window.Peer(cfg);let up=false;
-    const fail=e=>{if(up)return;clearTimeout(to);try{peer.destroy()}catch(x){}ko(e)},lost=()=>{if(up){up=false;try{peer.destroy()}catch(x){}onLost()}else fail(new Error('ice'))};
+  const cfg=await iceCfg();JD={turn:cfg.config.iceServers.length-STUN.length,loc:new Set(),rem:new Set(),ice:[],sig:0,err:''};
+  return new Promise((ok,ko)=>{const peer=new window.Peer(cfg);let up=false,c=null,done=false;
+    const fail=async e=>{if(up||done)return;done=true;clearTimeout(to);JD.err=JD.err||(e&&(e.type||e.message))||'';await jdStats(c&&c.peerConnection);try{peer.destroy()}catch(x){}ko(e)},lost=()=>{if(up){up=false;try{peer.destroy()}catch(x){}onLost()}else fail(new Error('ice'))};
     const to=setTimeout(()=>fail(new Error('timeout')),20000);
     peer.on('error',fail);
-    peer.on('open',()=>{const c=peer.connect(PFX+code,{reliable:true});
+    peer.on('open',()=>{JD.sig=1;c=peer.connect(PFX+code,{reliable:true});
       c.on('open',()=>{clearTimeout(to);up=true;ok({send:d=>c.open&&c.send(d),close:()=>{up=false;peer.destroy()}})});
-      c.on('data',d=>d&&typeof d==='object'&&onState(d));c.on('close',lost);c.on('error',lost);
-      c.on('iceStateChanged',s=>{if(s==='failed')lost()})})})}
+      c.on('data',d=>d&&typeof d==='object'&&onState(d));c.on('close',lost);c.on('error',e=>{JD.err=String(e&&(e.type||e.message)||'error').slice(0,40);lost()});
+      c.on('iceStateChanged',s=>{if(JD.ice[JD.ice.length-1]!==s)JD.ice.push(s);if(s==='failed')lost()})})})}
 function netClose(){if(S.zn&&!S._restoring)hostClear();clearInterval(zBint);clearInterval(jHi);try{NET&&NET.close()}catch(e){}NET=null;if(S.zn){S.zn=false}if(S.lp){S.players=S.lp;S.lp=null}}
 
 /* anfitrión (tablet) */
@@ -1928,7 +1932,7 @@ function renderJoin(){
   if(!$('zjn').value){try{$('zjn').value=localStorage.getItem('juegos-name')||''}catch(e){}}
   if(on)renderPad();
 }
-function joinRetry(now){if(!JS.want)return;clearTimeout(JS.rt);JS.tries=(JS.tries||0)+1;if(JS.tries>(JS.was?30:4)){$('zjerr').textContent=JS.was?'Se ha perdido la conexión. Comprueba el wifi y vuelve a tocar «Entrar».':'La sala existe, pero tu red no deja conectar con la tablet. Si usas datos móviles, conéctate a la misma wifi que la tablet y vuelve a tocar «Entrar».';JS.tries=0;return}$('zjerr').textContent=JS.was?'Reconectando…':'Conectando… (intento '+(JS.tries+1)+')';JS.rt=setTimeout(()=>{if(!NET&&JS.want)$('zjgo').click()},now?100:2500)}
+function joinRetry(now){if(!JS.want)return;clearTimeout(JS.rt);JS.tries=(JS.tries||0)+1;if(JS.tries>(JS.was?30:4)){$('zjerr').innerHTML=esc(JS.was?'Se ha perdido la conexión. Comprueba el wifi y vuelve a tocar «Entrar».':'La sala existe, pero no consigo conectar con la tablet. Vuelve a tocar «Entrar» y, si sigue igual, manda una captura de esta pantalla.')+'<br><small style="display:block;margin-top:6px;opacity:.75;font-size:.8em;word-break:break-word">'+esc(jdTxt())+'</small>';JS.tries=0;return}$('zjerr').textContent=JS.was?'Reconectando…':'Conectando… (intento '+(JS.tries+1)+')';JS.rt=setTimeout(()=>{if(!NET&&JS.want)$('zjgo').click()},now?100:2500)}
 const act=(a,x={})=>{NET&&NET.send({t:'act',id:JS.id,a,...x});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}};
 $('zjgo').onclick=async()=>{
   const code=$('zjc').value.trim().toUpperCase(),name=$('zjn').value.trim().slice(0,14);
