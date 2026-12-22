@@ -433,9 +433,11 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 </section>
 
 <style>
-/* juegos: escenario a pantalla completa y franja de información abajo */
-.play{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:8px;padding:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
-.play>.stage{grid-row:1}.play>.side{grid-row:2}
+/* juegos: menú arriba, escenario a pantalla completa y puntuaciones abajo */
+.play{height:100dvh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:8px;padding:8px;padding-top:max(8px,env(safe-area-inset-top));padding-bottom:max(8px,env(safe-area-inset-bottom))}
+.play>.top{grid-row:1}.play>.stage{grid-row:2}.play>.side{grid-row:3}
+.play>.top{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:4px 6px;background:rgba(0,0,0,.22);border-radius:16px}.play>.top::-webkit-scrollbar{display:none}
+.play>.top button{padding:6px 12px;font-size:14px;white-space:nowrap;flex:none}.play>.top [data-full]{margin-left:auto}
 .side{display:flex;flex-direction:row;align-items:center;gap:12px;padding:6px 10px;background:rgba(0,0,0,.22);border-radius:18px;min-width:0}
 .side>.turn{order:1;flex:none;margin:0;text-align:left;display:grid;gap:0;max-width:30%}
 .side>.turn .who{font-size:clamp(20px,2.4vw,32px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -446,9 +448,7 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 .side>.scores,.side>.lwlist{order:3;flex:1 1 260px;min-width:0;margin:0;display:flex;flex-wrap:wrap;gap:6px;padding:2px}
 .side>.scores .sc,.side>.lwlist>*{flex:none;padding:4px 10px}.side>.scores .sc em{font-size:18px}
 .side>#rctl{order:4;flex:none}
-.side>.top{order:5;flex:0 1 430px;min-width:0;flex-wrap:wrap;justify-content:flex-end;gap:6px}
-.side>.top button{padding:6px 10px;font-size:13px;white-space:nowrap;flex:none}
-@media (max-width:760px),(orientation:portrait) and (max-width:900px){.side{flex-wrap:wrap;gap:8px}.side>.top{order:0;flex:1 1 100%;max-width:none;width:100%;flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}.side>.top::-webkit-scrollbar{display:none}.side>.turn{max-width:45%}.side>.cat{max-width:none;flex:1 1 auto}.side>.scores,.side>.lwlist{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
+@media (max-width:760px),(orientation:portrait) and (max-width:900px){.side{flex-wrap:wrap;gap:8px}.side>.turn{max-width:45%}.side>.cat{max-width:none;flex:1 1 auto}.side>.scores,.side>.lwlist{flex-basis:100%;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}}
 .top{display:flex;gap:8px;flex-wrap:wrap}
 .top button{background:rgba(255,255,255,.12);padding:8px 14px;font-weight:800;font-size:15px}
 .cat{background:var(--card);color:var(--cink);border-radius:24px;padding:22px 22px 18px;box-shadow:0 8px 0 rgba(0,0,0,.25);transform:rotate(-1.5deg);position:relative}
@@ -494,8 +494,8 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 #letters{font-weight:800;font-size:2.8cqw;opacity:.6;margin-top:.5cqw}
 </style>
 <section id="basta" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button id="bundo">↶ Deshacer</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button id="bundo">↶ Deshacer</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="cat"><small>CATEGORÍA</small><h2 id="cat"></h2><button id="bnew">Otra carta</button></div>
     <div class="turn"><small>LE TOCA A</small><div id="who" class="lil who"></div></div>
     <div class="scores" id="scores"></div>
@@ -526,8 +526,8 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 @keyframes swoosh{40%{transform:translateX(6%) rotate(8deg)}}
 </style>
 <section id="pasala" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button id="bskip">Otra sílaba</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button id="bskip">Otra sílaba</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="cat"><small>PALABRA QUE CONTENGA</small><h2 id="syl2"></h2></div>
     <div class="turn"><small>TIENE LA BOMBA</small><div id="who2" class="lil who"></div></div>
     <div class="scores" id="scores2"></div>
@@ -667,14 +667,14 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 .mqpin{position:absolute;transform:translate(-50%,-100%);font-size:clamp(22px,3cqw,34px);line-height:1;pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.5))}.mqpin.ok{transform:translate(-50%,-50%);font-size:clamp(30px,4cqw,46px);animation:trin .7s}.mqpin.pl{font-size:clamp(18px,2.4cqw,28px);transform:translate(-50%,-50%);background:#fff;border-radius:50%;padding:2px}
 #zjbody .mqm{max-width:100%}#zjbody input#jejt,#zjbody input#jtftx{font-size:20px}
 </style>
-<section id="bingo" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xbgn"></small><div id="xbgw" class="lil who"></div></div><div class="scores" id="xbgsc"></div></div><div class="stage"><div class="gxw" id="xbgx"><div class="gxic" id="xbgic"></div><div class="gxt" id="xbgt"></div><p class="gxp" id="xbgp"></p><div class="gxg" id="xbgg"></div><div class="gxf" id="xbgf"></div></div></div></section>
-<section id="probable" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xmpn"></small><div id="xmpw" class="lil who"></div></div><div class="scores" id="xmpsc"></div></div><div class="stage"><div class="gxw" id="xmpx"><div class="gxic" id="xmpic"></div><div class="gxt" id="xmpt"></div><p class="gxp" id="xmpp"></p><div class="gxg" id="xmpg"></div><div class="gxf" id="xmpf"></div></div></div></section>
-<section id="telefono" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xtfn"></small><div id="xtfw" class="lil who"></div></div><div class="scores" id="xtfsc"></div></div><div class="stage"><div class="gxw" id="xtfx"><div class="gxic" id="xtfic"></div><div class="gxt" id="xtft"></div><p class="gxp" id="xtfp"></p><div class="gxg" id="xtfg"></div><div class="gxf" id="xtff"></div></div></div></section>
-<section id="sopa" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xspn"></small><div id="xspw" class="lil who"></div></div><div class="scores" id="xspsc"></div></div><div class="stage"><div class="gxw" id="xspx"><div class="gxic" id="xspic"></div><div class="gxt" id="xspt"></div><p class="gxp" id="xspp"></p><div class="gxg" id="xspg"></div><div class="gxf" id="xspf"></div></div></div></section>
-<section id="emoji" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xejn"></small><div id="xejw" class="lil who"></div></div><div class="scores" id="xejsc"></div></div><div class="stage"><div class="gxw" id="xejx"><div class="gxic" id="xejic"></div><div class="gxt" id="xejt"></div><p class="gxp" id="xejp"></p><div class="gxg" id="xejg"></div><div class="gxf" id="xejf"></div></div></div></section>
-<section id="emocion" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xemn"></small><div id="xemw" class="lil who"></div></div><div class="scores" id="xemsc"></div></div><div class="stage"><div class="gxw" id="xemx"><div class="gxic" id="xemic"></div><div class="gxt" id="xemt"></div><p class="gxp" id="xemp"></p><div class="gxg" id="xemg"></div><div class="gxf" id="xemf"></div></div></div></section>
-<section id="memory" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xmen"></small><div id="xmew" class="lil who"></div></div><div class="scores" id="xmesc"></div></div><div class="stage"><div class="gxw" id="xmex"><div class="gxic" id="xmeic"></div><div class="gxt" id="xmet"></div><p class="gxp" id="xmep"></p><div class="gxg" id="xmeg"></div><div class="gxf" id="xmef"></div></div></div></section>
-<section id="mapa" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xmqn"></small><div id="xmqw" class="lil who"></div></div><div class="scores" id="xmqsc"></div></div><div class="stage"><div class="gxw" id="xmqx"><div class="gxic" id="xmqic"></div><div class="gxt" id="xmqt"></div><p class="gxp" id="xmqp"></p><div class="gxg" id="xmqg"></div><div class="gxf" id="xmqf"></div></div></div></section>
+<section id="bingo" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xbgn"></small><div id="xbgw" class="lil who"></div></div><div class="scores" id="xbgsc"></div></div><div class="stage"><div class="gxw" id="xbgx"><div class="gxic" id="xbgic"></div><div class="gxt" id="xbgt"></div><p class="gxp" id="xbgp"></p><div class="gxg" id="xbgg"></div><div class="gxf" id="xbgf"></div></div></div></section>
+<section id="probable" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xmpn"></small><div id="xmpw" class="lil who"></div></div><div class="scores" id="xmpsc"></div></div><div class="stage"><div class="gxw" id="xmpx"><div class="gxic" id="xmpic"></div><div class="gxt" id="xmpt"></div><p class="gxp" id="xmpp"></p><div class="gxg" id="xmpg"></div><div class="gxf" id="xmpf"></div></div></div></section>
+<section id="telefono" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xtfn"></small><div id="xtfw" class="lil who"></div></div><div class="scores" id="xtfsc"></div></div><div class="stage"><div class="gxw" id="xtfx"><div class="gxic" id="xtfic"></div><div class="gxt" id="xtft"></div><p class="gxp" id="xtfp"></p><div class="gxg" id="xtfg"></div><div class="gxf" id="xtff"></div></div></div></section>
+<section id="sopa" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xspn"></small><div id="xspw" class="lil who"></div></div><div class="scores" id="xspsc"></div></div><div class="stage"><div class="gxw" id="xspx"><div class="gxic" id="xspic"></div><div class="gxt" id="xspt"></div><p class="gxp" id="xspp"></p><div class="gxg" id="xspg"></div><div class="gxf" id="xspf"></div></div></div></section>
+<section id="emoji" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xejn"></small><div id="xejw" class="lil who"></div></div><div class="scores" id="xejsc"></div></div><div class="stage"><div class="gxw" id="xejx"><div class="gxic" id="xejic"></div><div class="gxt" id="xejt"></div><p class="gxp" id="xejp"></p><div class="gxg" id="xejg"></div><div class="gxf" id="xejf"></div></div></div></section>
+<section id="emocion" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xemn"></small><div id="xemw" class="lil who"></div></div><div class="scores" id="xemsc"></div></div><div class="stage"><div class="gxw" id="xemx"><div class="gxic" id="xemic"></div><div class="gxt" id="xemt"></div><p class="gxp" id="xemp"></p><div class="gxg" id="xemg"></div><div class="gxf" id="xemf"></div></div></div></section>
+<section id="memory" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xmen"></small><div id="xmew" class="lil who"></div></div><div class="scores" id="xmesc"></div></div><div class="stage"><div class="gxw" id="xmex"><div class="gxic" id="xmeic"></div><div class="gxt" id="xmet"></div><p class="gxp" id="xmep"></p><div class="gxg" id="xmeg"></div><div class="gxf" id="xmef"></div></div></div></section>
+<section id="mapa" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xmqn"></small><div id="xmqw" class="lil who"></div></div><div class="scores" id="xmqsc"></div></div><div class="stage"><div class="gxw" id="xmqx"><div class="gxic" id="xmqic"></div><div class="gxt" id="xmqt"></div><p class="gxp" id="xmqp"></p><div class="gxg" id="xmqg"></div><div class="gxf" id="xmqf"></div></div></div></section>
 <style>
 #ggview{width:100%;height:min(66vh,100cqh);border-radius:20px;overflow:hidden;background:#0d1230;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.3)}
 #geo .gxw{justify-content:flex-start}#geo .gxw[data-ph=look] .gxt{font-size:clamp(20px,3cqw,32px)}
@@ -684,34 +684,34 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 #geo .gxw[data-ph=look] #ggview,#geo .gxw[data-ph=load] #ggview{flex:1 1 0;height:auto;min-height:200px}#ggtok{width:100%;max-width:520px;font-size:18px}
 .ggsteps{text-align:left;max-width:620px;margin:auto;font-weight:700;line-height:1.5}.ggsteps a{color:var(--yel)}
 </style>
-<section id="geo" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xggn"></small><div id="xggw" class="lil who"></div></div><div class="scores" id="xggsc"></div></div><div class="stage"><div class="gxw" id="xggx"><div id="ggview" class="off"></div><div class="gxic" id="xggic"></div><div class="gxt" id="xggt"></div><p class="gxp" id="xggp"></p><div class="gxg" id="xggg"></div><div class="gxf" id="xggf"></div></div></div></section>
+<section id="geo" class="play hide"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side"><div class="turn"><small id="xggn"></small><div id="xggw" class="lil who"></div></div><div class="scores" id="xggsc"></div></div><div class="stage"><div class="gxw" id="xggx"><div id="ggview" class="off"></div><div class="gxic" id="xggic"></div><div class="gxt" id="xggt"></div><p class="gxp" id="xggp"></p><div class="gxg" id="xggg"></div><div class="gxf" id="xggf"></div></div></div></section>
 <section id="canta" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small id="ctn">CANCIÓN 1</small><div id="ctcat" class="lil who"></div></div>
     <div class="scores" id="scores23"></div>
   </div>
   <div class="stage"><div id="ctw"><div id="ctic"></div><div id="ctt"></div><p id="ctp"></p><div id="ctg"></div><div id="ctf"></div></div></div>
 </section>
 <section id="cancion" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small id="sgn">CANCIÓN 1</small><div id="sgcat" class="lil who"></div></div>
     <div class="scores" id="scores22"></div>
   </div>
   <div class="stage"><div id="sgw"><div id="sgdisc"></div><div id="sgt"></div><p id="sgp"></p><div id="sgg"></div><div id="sgf"></div></div></div>
 </section>
 <section id="lobo" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small id="lwn">NOCHE 1</small><div id="lwph" class="lil who"></div></div>
     <div class="lwlist" id="lwlist"></div>
   </div>
   <div class="stage"><div id="lww"><div id="lwic"></div><div id="lwt"></div><p id="lwp"></p><div id="lwg"></div><div id="lwf"></div></div></div>
 </section>
 <section id="harias" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small id="hxn">RONDA</small><div id="hxwho" class="lil who"></div><small id="hxsub"></small></div>
     <div class="scores" id="scores21"></div>
   </div>
@@ -724,7 +724,7 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
   </div>
 </section>
 <section id="rosco" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="rround">TURNO</small><div id="rwho" class="lil who"></div><small id="rpres"></small></div><div class="scores" id="scores20"></div><div id="rctl"></div></div>
   <div class="stage"><div id="rsw"><div id="rring"></div><div id="rcen"></div></div></div>
 </section>
@@ -742,12 +742,12 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 .tgt{font:400 clamp(60px,12cqw,130px)/1 "Lilita One",sans-serif;color:#7ee36b;text-align:center}
 </style>
 <section id="dibuja" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="dbround">TURNO</small><div id="dbwho" class="lil who"></div></div><div class="scores" id="scores18"></div></div>
   <div class="stage"><div class="gx" id="dbbody"></div></div>
 </section>
 <section id="cifras" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="cfround">RONDA</small><div id="cfwho" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div><div class="scores" id="scores19"></div></div>
   <div class="stage"><div class="gx" id="cfbody"></div></div>
 </section>
@@ -777,12 +777,12 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 .clue{background:var(--card);color:var(--cink);border-radius:16px;padding:12px 14px;font-weight:800;font-size:clamp(17px,2.4cqw,24px);border-left:8px solid #3ec1ff}
 </style>
 <section id="tabu" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="tbround">TURNO</small><div id="tbwho" class="lil who"></div></div><div class="scores" id="scores15"></div></div>
   <div class="stage"><div class="gx" id="tbbody"></div></div>
 </section>
 <section id="frente" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="frround">TURNO</small><div id="frwho" class="lil who"></div></div><div class="scores" id="scores16"></div></div>
   <div class="stage"><div class="gx" id="frbody"></div></div>
 </section>
@@ -792,12 +792,12 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
     <div class="krow" id="tbot"></div></div>
 </section>
 <section id="detec" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="dtround">CASO</small><div id="dtwho" class="lil who" style="font-size:clamp(24px,3vw,36px)"></div></div><div class="scores" id="scores17"></div></div>
   <div class="stage"><div class="gx" id="dtbody"></div></div>
 </section>
 <section id="precio" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="pround">PRODUCTO</small><div id="pwho" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div><div class="scores" id="scores14"></div></div>
   <div class="stage"><div class="gx"><div class="qcard"><small id="plab">¿CUÁNTO VALE?</small><div class="t" id="pqt"></div><p id="pdet" style="margin:8px 0 0;font-weight:800;font-size:clamp(16px,2.2cqw,22px);opacity:.75"></p></div><div class="body" id="pbody"></div></div></div>
 </section>
@@ -833,12 +833,12 @@ body.tv #teambar{font-size:26px}
 .mm button[aria-pressed=false]{opacity:.35}
 </style>
 <section id="quien" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="qround">RONDA</small><div id="qwho2" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div><div class="scores" id="scores12"></div></div>
   <div class="stage"><div class="gx"><div class="qcard"><small id="qlab2">PREGUNTA</small><div class="t" id="qqt"></div></div><div class="body" id="qbody"></div></div></div>
 </section>
 <section id="mom" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="oround2">DATO</small><div id="owho2" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div><div class="scores" id="scores13"></div></div>
   <div class="stage"><div class="gx"><div class="qcard"><small>¿MÁS O MENOS?</small><div class="t" id="oqt2"></div></div><div class="body" id="obody2"></div></div></div>
 </section>
@@ -866,17 +866,17 @@ body.tv #teambar{font-size:26px}
 .sent3 button.lie{background:#ffb3ad}.sent3 button.tru{background:#c9f5c0}
 </style>
 <section id="impo" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="iround">RONDA</small><div id="iwho" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div><div class="scores" id="scores9"></div></div>
   <div class="stage"><div class="gx"><div class="qcard"><small id="ilab">EL IMPOSTOR</small><div class="t" id="iqt"></div></div><div class="body" id="ibody"></div></div></div>
 </section>
 <section id="cuanto" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="cround">PREGUNTA</small><div id="cwho" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div><div class="scores" id="scores10"></div></div>
   <div class="stage"><div class="gx"><div class="qcard"><small>¿CUÁNTO CREES?</small><div class="t" id="cqt"></div></div><div class="body" id="cbody"></div></div></div>
 </section>
 <section id="dvm" class="play hide">
-  <div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
     <div class="turn"><small id="dround">TURNO</small><div id="dwho" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div><div class="scores" id="scores11"></div></div>
   <div class="stage"><div class="gx"><div class="qcard"><small>DOS VERDADES Y UNA MENTIRA</small><div class="t" id="dqt"></div></div><div class="body" id="dbody"></div></div></div>
 </section>
@@ -890,8 +890,8 @@ body.tv #teambar{font-size:26px}
 .og button.sel{border-color:var(--red)}
 </style>
 <section id="obvio" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small id="oround">RONDA</small><div id="owho" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div>
     <div class="scores" id="scores8"></div>
   </div>
@@ -914,8 +914,8 @@ body.tv #teambar{font-size:26px}
 .mt .gr button.hit{background:#7ee36b}
 </style>
 <section id="mente" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small id="mround">RONDA</small><div id="mwho" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div>
     <div class="scores" id="scores7"></div>
   </div>
@@ -947,8 +947,8 @@ body.tv #teambar{font-size:26px}
 .wrow{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;font-weight:800}
 </style>
 <section id="coincide" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small id="wround">RONDA</small><div id="wwho" class="lil who" style="font-size:clamp(26px,3.2vw,40px)"></div></div>
     <div class="scores" id="scores6"></div>
   </div>
@@ -1125,8 +1125,8 @@ body.tv #teambar{font-size:26px}
 #zres{flex:1;font-weight:800;font-size:clamp(16px,2cqw,22px)}
 </style>
 <section id="concurso" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small id="zn">PREGUNTA</small><div id="zcat" class="lil who" style="font-size:clamp(28px,3.4vw,44px)"></div></div>
     <div class="scores" id="scores5"></div>
   </div>
@@ -1158,8 +1158,8 @@ body.tv #teambar{font-size:26px}
 #nbig:active{transform:translateY(5px);box-shadow:0 3px 0 #9e2219}
 </style>
 <section id="nisino" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small>EN EL BANQUILLO</small><div id="who4" class="lil who"></div><small id="nround"></small></div>
     <div class="scores" id="scores4"></div>
   </div>
@@ -1188,8 +1188,8 @@ body.tv #teambar{font-size:26px}
 #count{font:400 clamp(80px,22cqw,220px)/1 "Lilita One",sans-serif;color:var(--red);text-align:center;margin:auto}
 </style>
 <section id="conoce" class="play hide">
-  <div class="side">
-    <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button id="qskip">Otra carta</button><button data-full>⛶ Pantalla completa</button></div>
+  <div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-read aria-label="Leer en voz alta">🔈 Leer</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button id="qskip">Otra carta</button><button data-full>⛶ Pantalla completa</button></div><div class="side">
+    
     <div class="turn"><small>PROTAGONISTA</small><div id="who3" class="lil who"></div></div>
     <div class="scores" id="scores3"></div>
   </div>
