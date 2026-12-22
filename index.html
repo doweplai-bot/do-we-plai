@@ -1756,13 +1756,23 @@ let NP=[],NET=null,zBint=0;
 const PEERJS='https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js',QRJS='https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js',PFX='juegosenfamilia-concurso-';
 const inClaude=()=>!!(window.claude&&window.claude.use);
 const loadJS=src=>new Promise((ok,ko)=>{if(document.querySelector(`script[src="${src}"]`))return ok();const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>ko(new Error('No se pudo cargar '+src));document.head.appendChild(t)});
+/* TURN propio (los de PeerJS no responden): dirección de credenciales de Metered Open Relay,
+   p. ej. 'https://<app>.metered.live/api/v1/turn/credentials?apiKey=<clave>'. Vacío = solo STUN. */
+const TURNU='';
+const STUN=[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302']},{urls:'stun:stun.cloudflare.com:3478'}];
+let ICE=null;
+async function iceCfg(){
+  if(!ICE){let turn=[];if(TURNU)try{const r=await Promise.race([fetch(TURNU),new Promise((_,ko)=>setTimeout(()=>ko(new Error('turn')),5000))]);if(r.ok){const j=await r.json();if(Array.isArray(j))turn=j.filter(s=>s&&s.urls)}}catch(e){}
+    if(!turn.length)return{config:{iceServers:STUN}};ICE=STUN.concat(turn)}
+  return{config:{iceServers:ICE}}}
 const newCode=()=>[...Array(4)].map(()=>'ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.random()*24|0]).join('');
 async function roomOf(code){const r=await window.claude.use('room');if(!r)throw new Error('sin sala');return r.join('conc-'+code.toLowerCase())}
 async function netHost(code,onMsg){
   if(inClaude()){const g=await roomOf(code);const u=[g.on('zhi',m=>!m.sameTab&&onMsg({t:'hi',...(m.data||{})})),g.on('zans',m=>!m.sameTab&&onMsg({t:'ans',...(m.data||{})}))];
     return{kind:'room',send:st=>g.emit('zst',st).catch(()=>{}),close:()=>{u.forEach(f=>f());g.leave()}}}
-  await loadJS(PEERJS);
-  return new Promise((ok,ko)=>{const peer=new window.Peer(PFX+code),conns=new Set();let last=null;
+  await loadJS(PEERJS);const cfg=await iceCfg();
+  return new Promise((ok,ko)=>{const peer=new window.Peer(PFX+code,cfg),conns=new Set();let last=null;
+    peer.on('disconnected',()=>{try{peer.reconnect()}catch(e){}});
     peer.on('open',()=>ok({kind:'peer',send:st=>{last=st;conns.forEach(c=>c.open&&c.send(st))},close:()=>peer.destroy()}));
     peer.on('error',e=>ko(e));
     peer.on('connection',c=>{conns.add(c);c.on('data',d=>d&&typeof d==='object'&&onMsg(d));c.on('open',()=>last&&c.send(last));c.on('close',()=>conns.delete(c))});
@@ -1771,11 +1781,15 @@ async function netJoin(code,onState,onLost){
   if(inClaude()){const g=await roomOf(code);const u=g.on('zst',m=>onState(m.data));
     return{send:d=>g.emit(d.t==='hi'?'zhi':'zans',d).catch(()=>{}),close:()=>{u();g.leave()}}}
   await loadJS(PEERJS);
-  return new Promise((ok,ko)=>{const peer=new window.Peer();let to=setTimeout(()=>ko(new Error('timeout')),15000);
-    peer.on('error',e=>{clearTimeout(to);ko(e)});
+  const cfg=await iceCfg();
+  return new Promise((ok,ko)=>{const peer=new window.Peer(cfg);let up=false;
+    const fail=e=>{if(up)return;clearTimeout(to);try{peer.destroy()}catch(x){}ko(e)},lost=()=>{if(up){up=false;try{peer.destroy()}catch(x){}onLost()}else fail(new Error('ice'))};
+    const to=setTimeout(()=>fail(new Error('timeout')),20000);
+    peer.on('error',fail);
     peer.on('open',()=>{const c=peer.connect(PFX+code,{reliable:true});
-      c.on('open',()=>{clearTimeout(to);ok({send:d=>c.open&&c.send(d),close:()=>peer.destroy()})});
-      c.on('data',d=>d&&typeof d==='object'&&onState(d));c.on('close',onLost);c.on('error',onLost)})})}
+      c.on('open',()=>{clearTimeout(to);up=true;ok({send:d=>c.open&&c.send(d),close:()=>{up=false;peer.destroy()}})});
+      c.on('data',d=>d&&typeof d==='object'&&onState(d));c.on('close',lost);c.on('error',lost);
+      c.on('iceStateChanged',s=>{if(s==='failed')lost()})})})}
 function netClose(){if(S.zn&&!S._restoring)hostClear();clearInterval(zBint);clearInterval(jHi);try{NET&&NET.close()}catch(e){}NET=null;if(S.zn){S.zn=false}if(S.lp){S.players=S.lp;S.lp=null}}
 
 /* anfitrión (tablet) */
@@ -1914,7 +1928,7 @@ function renderJoin(){
   if(!$('zjn').value){try{$('zjn').value=localStorage.getItem('juegos-name')||''}catch(e){}}
   if(on)renderPad();
 }
-function joinRetry(now){if(!JS.want)return;clearTimeout(JS.rt);JS.tries=(JS.tries||0)+1;if(JS.tries>(JS.was?30:8)){$('zjerr').textContent='Se ha perdido la conexión. Comprueba el wifi y vuelve a tocar «Entrar».';JS.tries=0;return}$('zjerr').textContent='Reconectando…';JS.rt=setTimeout(()=>{if(!NET&&JS.want)$('zjgo').click()},now?100:2500)}
+function joinRetry(now){if(!JS.want)return;clearTimeout(JS.rt);JS.tries=(JS.tries||0)+1;if(JS.tries>(JS.was?30:4)){$('zjerr').textContent=JS.was?'Se ha perdido la conexión. Comprueba el wifi y vuelve a tocar «Entrar».':'La sala existe, pero tu red no deja conectar con la tablet. Si usas datos móviles, conéctate a la misma wifi que la tablet y vuelve a tocar «Entrar».';JS.tries=0;return}$('zjerr').textContent=JS.was?'Reconectando…':'Conectando… (intento '+(JS.tries+1)+')';JS.rt=setTimeout(()=>{if(!NET&&JS.want)$('zjgo').click()},now?100:2500)}
 const act=(a,x={})=>{NET&&NET.send({t:'act',id:JS.id,a,...x});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}};
 $('zjgo').onclick=async()=>{
   const code=$('zjc').value.trim().toUpperCase(),name=$('zjn').value.trim().slice(0,14);
@@ -1923,7 +1937,8 @@ $('zjgo').onclick=async()=>{
   try{localStorage.setItem('juegos-name',name);localStorage.setItem('juegos-av',JS.av||'');localStorage.setItem('juegos-last',JSON.stringify({code,name,av:JS.av,t:Date.now()}))}catch(e){}JS.want=code;
   try{ac()}catch(e){}JS.name=name;JS.st=null;$('zjerr').textContent='Conectando…';netClose();
   try{NET=await netJoin(code,st=>{const first=!JS.st;JS.st=st;JS.tries=0;JS.was=1;onState(st);if(first)$('zjerr').textContent='';renderJoin()},()=>{JS.st=null;NET=null;renderJoin();joinRetry()})}
-  catch(e){if(JS.tries){joinRetry();return}$('zjerr').textContent='No encuentro esa sala. Revisa el código y que la tablet tenga la sala abierta.';return}
+  catch(e){if(e&&e.type==='peer-unavailable'){JS.tries=0;$('zjerr').textContent='No encuentro esa sala. Revisa el código y que la tablet tenga la sala abierta.';return}
+    if(JS.tries||(e&&/^(ice|timeout)$/.test(e.message))){joinRetry();return}$('zjerr').textContent='No se ha podido conectar. Comprueba la conexión a internet.';return}
   const hi=()=>NET&&NET.send({t:'hi',id:JS.id,name:JS.name,av:JS.av});hi();clearInterval(jHi);
   jHi=setInterval(()=>{const st=JS.st;if(!st||!st.players.some(p=>p.id===JS.id))hi()},2500);
   $('zjerr').textContent='Conectado. Esperando a la tablet…';
