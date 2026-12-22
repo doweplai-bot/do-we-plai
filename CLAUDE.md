@@ -59,9 +59,18 @@ node tests/<archivo>.js
 - **Geo 360**: fotos de Mapillary (API Graph + MapillaryJS 4.1.2 desde unpkg). Necesita un *Client Token* gratuito (`MLY|…`) que el usuario guarda en el juego (`localStorage 'juegos-mly'`). Mantener la atribución del visor (licencia CC BY-SA).
 - **Mapas**: `img/mapa-mundo.svg` y `img/mapa-espana.svg`, generados de Natural Earth (dominio público) con `tools/mapas.py`. Si cambias el SVG de España, actualiza `MPES` en el JS (proyección y recuadro de Canarias).
 - **Red**: PeerJS 1.5.4 y qrcodejs 1.0.0 por CDN.
+- **TURN (Metered)**: los TURN de serie de PeerJS no responden, y sin TURN los iPhone y los móviles con datos no conectan
+  (ni siquiera en la misma wifi si el router no ayuda). `TURNU` en `index.html` es la URL de credenciales de Metered
+  (cuenta `doweplai` en dashboard.metered.ca, plan de prueba de 500 MB/mes; el de 20 GB pide tarjeta). La clave es pública
+  a propósito. Si se agota o se abusa: crear otra credencial en el panel y cambiar `TURNU`. `iceCfg()` cae a solo STUN si no responde.
+- **Diagnóstico de conexión**: el móvil muestra «Detalles: …» al fallar (vías de móvil/tablet, estado ICE, error de PeerJS);
+  la sala de la tablet avisa en `#znet` solo si no consigue vía `relay`.
 
 ## Publicar
-GitHub Pages: sube todo el contenido de esta carpeta a la raíz del repositorio. Tras cada cambio, sube la versión en `sw.js` (`const V='doweplai-vN'`) para que la app instalada se actualice. En `index.html`, `og:image` debería ser la URL absoluta (`https://<usuario>.github.io/<repo>/og.png`) para que WhatsApp muestre la vista previa.
+GitHub Pages desde la rama `main` del repositorio `doweplai-bot/do-we-plai` → https://doweplai-bot.github.io/do-we-plai/
+(GitHub CLI en `C:\Program Files\GitHub CLI\gh.exe`). Tras cada cambio, sube la versión en `sw.js` (`const V='doweplai-vN'`),
+haz commit y `git push`: Pages se reconstruye en un minuto. `og:image` ya apunta a la URL absoluta de `og.png`.
+Si algo «sigue fallando» tras publicar, recarga la web en todos los dispositivos (pueden tener la versión anterior abierta).
 
 ## Ideas pendientes (propuestas y no hechas)
 Time's Up, El reloj interno, Habla al revés, La isla, ¿Verdad o mito?, Historias encadenadas, Mímica, Conecta 4 por equipos,
