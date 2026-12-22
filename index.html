@@ -665,7 +665,10 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
 <style>
 #ggview{width:100%;height:min(66vh,100cqh);border-radius:20px;overflow:hidden;background:#0d1230;position:relative;box-shadow:0 6px 0 rgba(0,0,0,.3)}
 #geo .gxw{justify-content:flex-start}#geo .gxw[data-ph=look] .gxt{font-size:clamp(20px,3cqw,32px)}
-#ggview.off{display:none}#ggtok{width:100%;max-width:520px;font-size:18px}
+#ggview.off{display:none}
+#ggview{text-align:left}#ggview .mapillary-canvas,#ggview .mapillary-dom{left:0;top:0}
+#geo .gxw[data-ph=look],#geo .gxw[data-ph=load]{width:100cqw;height:100cqh;min-height:0;padding:0 0 4px;gap:10px}
+#geo .gxw[data-ph=look] #ggview,#geo .gxw[data-ph=load] #ggview{flex:1 1 0;height:auto;min-height:200px}#ggtok{width:100%;max-width:520px;font-size:18px}
 .ggsteps{text-align:left;max-width:620px;margin:auto;font-weight:700;line-height:1.5}.ggsteps a{color:var(--yel)}
 </style>
 <section id="geo" class="play hide"><div class="side"><div class="top"><button data-menu>☰ Menú</button><button data-help aria-label="Reglas del juego">? Reglas</button><button data-pause aria-label="Pausa">⏸ Pausa</button><button data-mute aria-label="Silenciar">🔊</button><button data-full>⛶ Pantalla completa</button></div><div class="turn"><small id="xggn"></small><div id="xggw" class="lil who"></div></div><div class="scores" id="xggsc"></div></div><div class="stage"><div class="gxw" id="xggx"><div id="ggview" class="off"></div><div class="gxic" id="xggic"></div><div class="gxt" id="xggt"></div><p class="gxp" id="xggp"></p><div class="gxg" id="xggg"></div><div class="gxf" id="xggf"></div></div></div></section>
@@ -3177,7 +3180,7 @@ async function nextGg(){cancelAnimationFrame(tT);const r0=S.gg2;if(r0.k>=S.gg.ro
   if(S.gg2!==r)return;if(!loc){r.ph='error';renderGg();gSend(true);return}r.loc=loc;
   try{if(!window.mapillary)await Promise.race([loadJS(MLYJS),new Promise((_,ko)=>setTimeout(()=>ko(new Error('t')),15000))]);ggCss()}catch(e){r.ph='error';r.err='viewer';renderGg();gSend(true);return}
   r.ph='look';renderGg();ggShow(loc.id);if(S.gg.time)turnTimer(S.gg.time,ggTimeUp,'xggbar');whoosh();gSend(true)}
-function ggShow(id){const el=$('ggview');el.classList.remove('off');try{if(!GGV){GGV=new window.mapillary.Viewer({accessToken:ggTok(),container:el,imageId:id,component:{cover:false,bearing:false,zoom:true,sequence:false}})}else{GGV.resize();GGV.moveTo(id).catch(()=>{})}}catch(e){S.gg2.ph='error';S.gg2.err='viewer';renderGg()}}
+function ggShow(id){const el=$('ggview');el.classList.remove('off');try{if(!GGV){GGV=new window.mapillary.Viewer({accessToken:ggTok(),container:el,imageId:id,component:{cover:false,bearing:false,zoom:true,sequence:false}});if(window.ResizeObserver&&!el._ro){el._ro=new ResizeObserver(()=>{try{GGV&&el.offsetWidth&&GGV.resize()}catch(e){}});el._ro.observe(el)}}else{GGV.resize();GGV.moveTo(id).catch(()=>{})}}catch(e){S.gg2.ph='error';S.gg2.err='viewer';renderGg()}}
 function ggTimeUp(){const r=S.gg2;if(r.ph!=='look')return;if(S.zn)return ggReveal();r.ph='pass';r.t=0;renderGg()}
 function ggPin(i,lat,lon){const r=S.gg2;if(!r||!(r.ph==='look'||r.ph==='pin')||r.pins[i]||!isFinite(lat)||!isFinite(lon))return;r.pins[i]=[lat,lon];tock();
   if(!S.zn){r.t++;r.tmp=null;if(r.t>=S.players.length)return ggReveal();r.ph='pass';renderGg();return}if(Object.keys(r.pins).length>=S.players.length)return ggReveal();renderGg();gSend(true)}
