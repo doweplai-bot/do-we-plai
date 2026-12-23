@@ -23,7 +23,7 @@ salvo imágenes, fuentes y mapas.
 - **Estado global `S`** (const). `S.screen`: `home | setup | lobby | play | roulette | join`. `S.game` = clave del juego.
 - **Pantallas**: `<section id="<clave>" class="play hide">` por juego; `#home`, `#setup`, `#zlobby`, `#zjoin`, `#roul`.
 - **Menú**: el catálogo son las tarjetas `.gcard[data-game]` de `#home .games`, que no se ven: `renderMenu()` saca de ellas el juego destacado (`#hero`), las filas por categorías (`#hrows`) y la ficha de cada juego (`#gsh`). Datos de cada juego en `META` (categorías, jugadores mín/máx, minutos, edad) y `OPTS` (título, `sub`, reglas `how`, `groups` de opciones, `min` jugadores).
-  Filtros en `HF` (tiempo y peques, `localStorage 'juegos-filtro'`) y nº de jugadores. Jugadores, ajustes y velada se abren en ventanas `.sheet` (`shOpen(id)`): `#shp`, `#shc`, `#shn`.
+  Filtros en `HF` (tiempo y peques, `localStorage 'juegos-filtro'`); los que no encajan con el nº de jugadores salen apagados (`gOff`). Jugadores, ajustes y velada se abren en ventanas `.sheet` (`shOpen(id)`): `#shp`, `#shc`, `#shn`. La velada se empieza desde el destacado `#velb` (ventana `#autom`; `AU.n=0` es «A nuestro ritmo»).
 - **Modo con móviles** (`S.zn=true`): la tablet es anfitriona y difunde `gState()` cada 400 ms; los móviles envían `act(a,{...})`, que llega a `onAct(i,d)`.
   - Dentro de Claude usa `claude.use('room')`; fuera (GitHub Pages) usa PeerJS (id `juegosenfamilia-concurso-<CÓDIGO>`).
   - **Cuidado:** `gState()` ya usa las claves `g`, `code`, `ph`, `players`, `ov`, `paused`… El objeto que devuelve cada `stX()` no puede usar esas claves (un `g:` rompió Sopa de letras).

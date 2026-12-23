@@ -6,11 +6,12 @@ function mkPeer(){return class{constructor(id){this.id=id||'anon'+Math.random();
  connect(id){const t=bus.get(id);const a=Em(),b=Em();const A={open:false,on:a.on,send:d=>setTimeout(()=>b.emit('data',JSON.parse(JSON.stringify(d))),1)};const B={open:false,on:b.on,send:d=>setTimeout(()=>a.emit('data',JSON.parse(JSON.stringify(d))),1)};
   setTimeout(()=>{t._em.emit('connection',B);setTimeout(()=>{A.open=B.open=true;a.emit('open');b.emit('open')},2)},2);return A}destroy(){}}}
 let errs=[];
-const mk=()=>new JSDOM(html,{url:'http://localhost/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){w.Peer=mkPeer();w.QRCode=function(){};w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push(e.message+' @'+e.lineno));w.console.error=(...a)=>errs.push(a.join(' '))}}).window;
+let seed=null;const mk=()=>new JSDOM(html,{url:'http://localhost/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){if(seed)w.localStorage.setItem('juegos-cfg',JSON.stringify(seed));w.Peer=mkPeer();w.QRCode=function(){};w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push(e.message+' @'+e.lineno));w.console.error=(...a)=>errs.push(a.join(' '))}}).window;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const vis=d=>[...d.querySelectorAll('section')].filter(s=>!s.classList.contains('hide')).map(s=>s.id);
 let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log((c?'  OK    ':'  FALLO ')+n+(c?'':' → '+x))};
 (async()=>{const T=mk();await sleep(300);const t=T.document,$=i=>t.getElementById(i),q=x=>t.querySelector(x),qa=x=>[...t.querySelectorAll(x)];
+ const off=k=>{const e=q('#hrows [data-gv='+k+'].off small');return e?e.textContent:''};
  const shown=()=>new Set(qa('#hrows [data-gv]').map(x=>x.dataset.gv)),open=()=>qa('.sheet:not(.hide)').map(x=>x.id).join();
  $('cvgo').click();while(+$('hn').textContent<4)$('hmore').click();
  const all=qa('.games [data-game]').length;ok('4 jugadores sin prisa: salen los '+all,shown().size===all,shown().size);
@@ -21,9 +22,16 @@ let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log((c?'  OK    ':'  FALLO '
  q('[data-hc=preguntas]').click();ok('ver la categoría entera',qa('.hall .gv').length>5&&!qa('.hrow').length);q('[data-hc=""]').click();ok('volver a las filas',qa('.hrow').length===7,qa('.hrow').length);
  $('hpl').click();ok('avatares abren jugadores',open()==='shp',open());const inp=$('pn3');inp.value='Abuela';inp.dispatchEvent(new T.Event('input',{bubbles:true}));q('#shp [data-shx]').click();ok('se cierra',open()==='');
  $('hless').click();ok('− quita',$('hn').textContent==='3');$('hmore').click();ok('+ devuelve a la misma persona',$('pn3').value==='Abuela',$('pn3').value);
- for(let i=0;i<14;i++)$('hmore').click();ok('máximo 12',$('hn').textContent==='12'&&$('hmore').disabled);for(let i=0;i<14;i++)$('hless').click();ok('mínimo 1',$('hn').textContent==='1'&&$('hless').disabled);ok('uno solo: no sale Hombre lobo',!shown().has('lobo')&&shown().has('mapa'));
+ for(let i=0;i<14;i++)$('hmore').click();ok('máximo 12',$('hn').textContent==='12'&&$('hmore').disabled);for(let i=0;i<14;i++)$('hless').click();ok('mínimo 1',$('hn').textContent==='1'&&$('hless').disabled);ok('uno solo: Hombre lobo apagado y con aviso',off('lobo')==='Desde 4 jugadores'&&shown().size===all&&!off('mapa'),off('lobo'));ok('el destacado nunca está apagado',!off($('hero').dataset.k));{const r=[...q('.hrow').querySelectorAll('.gv')].map(x=>x.classList.contains('off'));ok('los apagados van al final',r.join()===[...r].sort((a,b)=>a-b).join())}
+ q('#hrows [data-gv=lobo]').click();q('[data-gn="0"]')&&q('[data-gn="0"]').click();ok('ficha de un apagado: avisa y no arranca en tablet',q('[data-ggo]').disabled&&/al menos/.test($('gsh').textContent));q('#gsh [data-shx]').click();
+ for(let i=0;i<8;i++)$('hmore').click();ok('9 jugadores: Enlaza hasta 8',off('enlaza')==='Hasta 8 jugadores',off('enlaza'));for(let i=0;i<8;i++)$('hless').click();
  $('hmore').click();q('[data-sh=shc]').click();ok('ajustes',open()==='shc');q('[data-dif=h]').click();ok('dificultad',q('[data-dif=h]').getAttribute('aria-pressed')==='true');T.dispatchEvent(new T.KeyboardEvent('keydown',{key:'Escape'}));ok('Escape cierra',open()==='');
- q('[data-sh=shn]').click();ok('velada',open()==='shn');$('hroul').click();ok('la ruleta cierra la ventana',open()===''&&vis(t).join()==='roul',vis(t));q('#roul button.ghost,#roul [data-menu]')&&0;
+ ok('velada destacada',$('velt').textContent==='Nueva velada'&&$('velm').classList.contains('hide'));
+ q('#home [data-sh=shn].i').click();ok('velada',open()==='shn');$('hroul').click();ok('la ruleta cierra la ventana',open()===''&&vis(t).join()==='roul',vis(t));q('#roul button.ghost,#roul [data-menu]')&&0;
+ {seed={players:['Ana','Leo','Eva'],b:{time:10,mode:'all',win:5},night:{id:1,start:1,tot:{Ana:300,Leo:100},games:2,log:[{g:'basta',t:1,sc:{Ana:300,Leo:100}}],av:{}}};const V=mk();seed=null;await sleep(300);const v=V.document,h=i=>v.getElementById(i),G=()=>JSON.parse(V.localStorage.getItem('juegos-cfg')).night.games;h('cvgo').click();
+  ok('velada en marcha con su líder',/Ana con 300 puntos · 2 partidas/.test(h('velp').textContent)&&!h('velm').classList.contains('hide'),h('velp').textContent);
+  h('hauto').click();ok('avisa antes de poner a cero',!h('auw').classList.contains('hide'));h('aux').click();ok('cerrar no borra nada',G()===2&&/300/.test(h('nlist').textContent));
+  h('hauto').click();v.querySelector('[data-an="0"]').click();ok('a nuestro ritmo no pregunta el modo',h('auh').classList.contains('hide'));h('augo').click();ok('empieza de cero y sigue en el menú',G()===0&&vis(v).join()==='home'&&h('velt').textContent==='Nueva velada',vis(v))}
  const T2=mk();await sleep(300);const u=T2.document,g=i=>u.getElementById(i);g('cvgo').click();
  u.querySelector('#hrows [data-gv=mapa]').click();ok('ficha del juego',!g('gsh').classList.contains('hide')&&/Dónde está/.test(g('gsh').textContent));
  u.querySelector('[data-gmore]').click();ok('más opciones',vis(u).join()==='setup'&&g('gsh').classList.contains('hide'),vis(u));g('back').click();
