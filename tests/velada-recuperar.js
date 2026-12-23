@@ -16,12 +16,12 @@ const mkU=(pre)=>new JSDOM(html,{url:'https://ex.org/',runScripts:'dangerously',
  t.querySelector('[data-game="concurso"]').click();t.querySelector('[data-k=net][data-v="0"]').click();t.getElementById('go').click();await sleep(30);
  console.log('read btn visible',!!t.querySelector('#concurso.rd [data-read]'),'|',T.readTxt('concurso').slice(0,140));
  t.querySelector('#concurso [data-menu]').click();t.querySelector('#ovb [data-a=home]').click();await sleep(20);
- t.getElementById('hauto').click();t.querySelector('[data-an="3"]').click();t.getElementById('augo').click();await sleep(6000);
- console.log('roul',tx('rtitle'),'| autob',tx('autob'));t.getElementById('rplay').click();await sleep(50);
+ t.getElementById('hauto').click();t.querySelector('[data-an="3"]').click();const azar=async()=>{t.getElementById('rspin').classList.contains('hide')?t.querySelector('#rgrid button:not(:disabled)').click():t.getElementById('rspin').click();await sleep(2600)};t.getElementById('augo').click();await azar();
+ console.log('roul',tx('rtitle'),'| velada',tx('rkick'));t.getElementById('rplay').click();await sleep(50);
  const g1=[...t.querySelectorAll('section')].find(x=>!x.classList.contains('hide')&&x.classList.contains('play')||(!x.classList.contains('hide')&&x.id==='toca'));console.log('playing',g1&&g1.id);
  T.show('¡Fin!','Podio',[['Otra partida','again'],['Elegir otro juego','home']]);console.log('ov btns',[...t.querySelectorAll('#ovb button')].map(b=>b.textContent).join(' | '));
- t.querySelector('#ovb [data-a=roul]').click();await sleep(6000);console.log('roul2',tx('rtitle'));t.getElementById('rplay').click();await sleep(50);
- T.show('¡Fin!','Podio',[['Otra partida','again'],['Elegir otro juego','home']]);t.querySelector('#ovb [data-a=roul]').click();await sleep(6000);t.getElementById('rplay').click();await sleep(50);
+ t.querySelector('#ovb [data-a=roul]').click();await azar();console.log('roul2',tx('rtitle'));t.getElementById('rplay').click();await sleep(50);
+ T.show('¡Fin!','Podio',[['Otra partida','again'],['Elegir otro juego','home']]);t.querySelector('#ovb [data-a=roul]').click();await azar();t.getElementById('rplay').click();await sleep(50);
  T.show('¡Fin!','Podio',[['Otra partida','again'],['Elegir otro juego','home']]);console.log('final btns',[...t.querySelectorAll('#ovb button')].map(b=>b.textContent).join(' | '));
  t.querySelector('#ovb [data-a=autotro]').click();await sleep(500);console.log('trophies open',!t.getElementById('troph').classList.contains('hide'));
  // host restore

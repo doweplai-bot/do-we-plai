@@ -31,7 +31,7 @@ let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log((c?'  OK    ':'  FALLO '
  {seed={players:['Ana','Leo','Eva'],b:{time:10,mode:'all',win:5},night:{id:1,start:1,tot:{Ana:300,Leo:100},games:2,log:[{g:'basta',t:1,sc:{Ana:300,Leo:100}}],av:{}}};const V=mk();seed=null;await sleep(300);const v=V.document,h=i=>v.getElementById(i),G=()=>JSON.parse(V.localStorage.getItem('juegos-cfg')).night.games;h('cvgo').click();
   ok('velada en marcha con su líder',/Ana con 300 puntos · 2 partidas/.test(h('velp').textContent)&&!h('velm').classList.contains('hide'),h('velp').textContent);
   h('hauto').click();ok('avisa antes de poner a cero',!h('auw').classList.contains('hide'));h('aux').click();ok('cerrar no borra nada',G()===2&&/300/.test(h('nlist').textContent));
-  h('hauto').click();v.querySelector('[data-an="0"]').click();ok('a nuestro ritmo no pregunta el modo',h('auh').classList.contains('hide'));h('augo').click();ok('empieza de cero y sigue en el menú',G()===0&&vis(v).join()==='home'&&h('velt').textContent==='Nueva velada',vis(v))}
+  h('hauto').click();v.querySelector('[data-aw=lib]').click();ok('a nuestro ritmo no pregunta el modo',h('auh').classList.contains('hide'));h('augo').click();ok('empieza de cero y sigue en el menú',G()===0&&vis(v).join()==='home'&&h('velt').textContent==='Nueva velada',vis(v))}
  const T2=mk();await sleep(300);const u=T2.document,g=i=>u.getElementById(i);g('cvgo').click();
  u.querySelector('#hrows [data-gv=mapa]').click();ok('ficha del juego',!g('gsh').classList.contains('hide')&&/Dónde está/.test(g('gsh').textContent));
  u.querySelector('[data-gmore]').click();ok('más opciones',vis(u).join()==='setup'&&g('gsh').classList.contains('hide'),vis(u));g('back').click();
