@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>Do we plAI? · Juegos en familia</title>
-<meta name="description" content="Juegos para reír, pensar y picarse un poco en familia. Una tablet en la mesa o cada uno con su móvil. Creada por Ignacio Gómez del Agua.">
+<meta name="description" content="Juegos para reír, pensar y picarse un poco en familia. Con una tablet, cada uno con su móvil o en la tele, y hasta 12 jugadores. Creada por Ignacio Gómez del Agua.">
 <meta name="theme-color" content="#1a2370">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
@@ -123,6 +123,7 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 #cover h1.ct span{display:block;color:#fff;font-size:.62em;text-shadow:0 5px 0 #2f80ed,0 10px 18px rgba(0,0,0,.4)}
 @keyframes cvt{50%{transform:rotate(-2deg) translateY(-6px)}}
 #cover .tag{font-size:clamp(18px,2.6vw,26px);font-weight:800;max-width:38ch;text-wrap:balance;margin:0}
+#cover .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(760px,100%)}#cover .mode{display:grid;justify-items:center;gap:2px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:10px 12px;text-align:center}#cover .mode i{font-style:normal;font-size:26px;line-height:1}#cover .mode b{font-size:clamp(15px,1.9vw,18px);color:#ffd23f}#cover .mode span{font-size:clamp(12px,1.5vw,14px);font-weight:600;opacity:.9;line-height:1.3}#cover .many{font-weight:800;font-size:clamp(15px,2vw,19px);background:rgba(255,210,63,.16);border:2px solid rgba(255,210,63,.5);border-radius:99px;padding:6px 16px}#cover .many b{color:#ffd23f}@media (max-width:620px){#cover .modes{grid-template-columns:1fr;gap:6px}#cover .mode{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:10px;padding:8px 12px}#cover .mode i{grid-row:span 2;align-self:center}}
 #cover .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #cover .chips span{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 16px;font-weight:800;font-size:clamp(14px,1.8vw,17px)}
 #cover .chips b{color:#ffd23f}
@@ -140,7 +141,7 @@ em.ai{font-style:normal;display:inline-block;padding:0 .02em 0 0;margin:0 -.02em
 #cover .cred{font-size:15px;opacity:.8;font-weight:600;margin-top:4px}#cover .cred b{font-weight:800;color:#ffd23f}
 .hcred{text-align:center;opacity:.75;font-weight:600;padding:10px 0 0}.hcred .legal{display:block;max-width:640px;margin:6px auto 0;font-size:12px;font-weight:600;opacity:.8;line-height:1.35}.hcred b{color:var(--yel)}
 @media (prefers-reduced-motion:reduce){em.ai{animation:none}#cover .row,#cover h1.ct,#cvgo{animation:none}}
-@media (max-height:520px){#cover .in{gap:10px}#cover h1.ct{font-size:clamp(48px,10vh,90px)}#cover .chips{display:none}}
+@media (max-height:520px){#cover .in{gap:10px}#cover h1.ct{font-size:clamp(48px,10vh,90px)}#cover .chips,#cover .modes{display:none}}
 </style>
 <div id="troph" class="hide" role="dialog" aria-label="Entrega de trofeos"><div id="conf"></div><button class="ghost" id="trox" style="position:absolute;top:14px;right:14px">✕ Cerrar</button><div id="trob"></div></div>
 <div id="histm" class="hide" role="dialog" aria-label="Historial"><div><div class="row" style="justify-content:space-between"><h2 style="margin:0">Historial y récords</h2><button class="ghost" id="histx">✕</button></div><div id="histb"></div><button class="ghost" id="histdel">Borrar historial</button></div></div>
@@ -227,7 +228,7 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
     <div class="kick">Juegos en familia</div>
     <h1 class="ct">Do we<span>pl<em class="ai">AI</em>?</span></h1>
     <p class="tag">Juegos para reír, pensar y picarse un poco.</p>
-    <div class="chips"><span><b>1</b> tablet en la mesa</span><span><b>o</b> cada uno con su móvil</span><span><b>+</b> modo tele</span></div>
+    <div class="modes"><div class="mode"><i>📋</i><b>Con una tablet</b><span>En el centro de la mesa. Os la vais pasando por turnos.</span></div><div class="mode"><i>📱</i><b>Cada uno con su móvil</b><span>La tablet es el tablero y cada uno responde en secreto desde su móvil.</span></div><div class="mode"><i>📺</i><b>En la tele</b><span>Proyecta la partida en grande y un móvil hace de mando.</span></div></div><div class="many">👨‍👩‍👧‍👦 <b>Hasta 12 jugadores</b> a la vez</div>
     <button id="cvgo">¡A jugar!</button>
     <button id="cvjoin">Tengo un código para unirme</button>
     <button id="cvinst" class="hide">Instalar la app en este dispositivo</button>
