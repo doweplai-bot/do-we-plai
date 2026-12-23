@@ -141,6 +141,14 @@ em.ai{font-style:normal;display:inline-block;padding:0 .02em 0 0;margin:0 -.02em
 #cover .cred{font-size:15px;opacity:.8;font-weight:600;margin-top:4px}#cover .cred b{font-weight:800;color:#ffd23f}
 .hcred{text-align:center;opacity:.75;font-weight:600;padding:10px 0 0}.hcred .legal{display:block;max-width:640px;margin:6px auto 0;font-size:12px;font-weight:600;opacity:.8;line-height:1.35}.hcred b{color:var(--yel)}
 @media (prefers-reduced-motion:reduce){em.ai{animation:none}#cover .row,#cover h1.ct,#cvgo{animation:none}}
+/* portada: que quepa entera según la altura de la ventana */
+#cover .in{gap:clamp(8px,1.9vh,18px);padding:clamp(10px,2.5vh,24px) 24px;max-height:100dvh;overflow-y:auto;scrollbar-width:none}
+#cover h1.ct{font-size:clamp(48px,min(11vw,13.5vh),130px)}
+#cover .tag{font-size:clamp(16px,min(2.6vw,3vh),26px)}
+#cvgo{font-size:clamp(26px,min(4.5vw,5vh),44px);padding:clamp(10px,1.8vh,18px) 56px}
+#cover .mode{padding:clamp(6px,1.1vh,10px) 12px}#cover .mode i{font-size:clamp(20px,2.8vh,26px)}
+@media (min-width:621px) and (max-height:760px){#cover .mode{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:8px}#cover .mode i{grid-row:span 2;align-self:center}#cover .cred{margin-top:0}}
+@media (max-height:620px){#cover .kick{display:none}}
 @media (max-height:520px){#cover .in{gap:10px}#cover h1.ct{font-size:clamp(48px,10vh,90px)}#cover .chips,#cover .modes{display:none}}
 </style>
 <div id="troph" class="hide" role="dialog" aria-label="Entrega de trofeos"><div id="conf"></div><button class="ghost" id="trox" style="position:absolute;top:14px;right:14px">✕ Cerrar</button><div id="trob"></div></div>
