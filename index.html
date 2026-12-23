@@ -68,7 +68,7 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 #home.page{max-width:1400px;gap:0;padding:0 0 60px}
 #home .hw{padding-left:clamp(14px,3vw,36px);padding-right:clamp(14px,3vw,36px)}
 .htop{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;align-items:center;gap:12px;padding-top:max(12px,env(safe-area-inset-top));padding-bottom:12px}
-.htop h1{font-size:28px;color:#fff;text-shadow:none;margin-right:auto;white-space:nowrap;cursor:pointer}
+.hlogo{display:flex;align-items:center;gap:6px 16px;margin-right:auto;min-width:0}.hlogo p{margin:0;font-size:15px;font-weight:700;line-height:1.25;color:#cdd6ff;text-wrap:balance}.htop button,.htop h1{flex:none}.htop h1{font-size:34px;color:#fff;text-shadow:0 2px 0 #2f80ed;white-space:nowrap;cursor:pointer}.htop h1 span{color:#ffd23f;text-shadow:0 1px 0 #ff7a1f,0 2px 0 #e2432f}
 .htop button{min-height:50px;min-width:50px;padding:0 16px;border-radius:99px;background:var(--bg2);font-weight:800;white-space:nowrap}.htop button.i{padding:0;font-size:23px}.htop .mv{display:none}
 #hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);border-radius:28px;overflow:hidden;min-height:250px;outline:0}
 #hero img{width:100%;height:0;min-height:100%;object-fit:cover;display:block}
@@ -79,9 +79,9 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 #velb .vlogo{width:112px;height:112px;flex:none}#velb .vt{flex:1}#velb h2{font-size:clamp(26px,3.2vw,38px)}#velb p{margin:4px 0 0;font-weight:700;font-size:17px}#velb .btn{border-radius:99px;font:400 21px "Lilita One",sans-serif;padding:11px 26px}#velb .ghost{border-radius:99px;background:rgba(0,0,0,.28)}
 @media (max-width:720px){#velb{flex-wrap:wrap;gap:8px 14px;padding:12px 16px 16px;margin-top:12px}#velb .vlogo{width:84px;height:84px}#velb .row{flex:1 1 100%;gap:8px}#velb .btn,#velb .ghost{flex:1 1 auto}}
 #hctl{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;padding-top:4px;padding-bottom:16px}.hnl{display:flex;flex-direction:column;align-items:center;min-width:78px;line-height:1}.hnl small{font-size:14px;font-weight:800;margin-top:2px}
-@media (min-width:721px) and (max-width:899px){#hnum,#hk{flex:1 1 auto}#hnum{justify-content:space-between}#htime{order:1;flex:1 1 100%}}
-#hero.g2 .btn,#hero.g8 .btn,#hero.g31 .btn{background:var(--cink);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}#hcred{display:block;margin-top:44px;padding-top:22px;padding-bottom:max(26px,env(safe-area-inset-bottom));border-top:2px solid var(--bg2);text-align:center;font-weight:700;font-size:16px}#hcred b{font:400 21px "Lilita One",sans-serif;color:var(--yel)}#hcred p{margin:0}
-@media (min-width:900px){#hero>div{padding:22px 24px}#htwo{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:16px}#velb{flex-direction:column;justify-content:center;text-align:center;gap:8px;margin:0;padding:16px}#velb .vt{flex:none}#velb .vlogo{width:92px;height:92px}#velb p{font-size:16px}#velb .row{justify-content:center}}
+@media (min-width:721px) and (max-width:899px){#hnum,#hk{flex:1 1 auto}#hnum{justify-content:space-between}#htime{order:1;flex:1 1 100%}#velb .row{flex-direction:column;align-items:stretch;gap:8px}}
+#hero.g2 .btn,#hero.g8 .btn,#hero.g31 .btn{background:var(--cink);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}#hcred{display:block;margin-top:44px;padding-top:22px;padding-bottom:max(26px,env(safe-area-inset-bottom));border-top:2px solid var(--bg2);text-align:center;font-weight:700;font-size:15px}#hcred small{display:block;max-width:64ch;margin:8px auto 0;font-size:13px;font-weight:600;line-height:1.45;opacity:.75;text-wrap:balance}#hcred b{font:400 17px "Lilita One",sans-serif;color:var(--yel)}#hcred p{margin:0}
+@media (min-width:900px){#hero>div{padding:22px 24px}#hero h2{font-size:clamp(28px,3.6vw,50px)}#htwo{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:16px}#velb{flex-direction:column;justify-content:center;text-align:center;gap:8px;margin:0;padding:16px}#velb .vt{flex:none}#velb .vlogo{width:92px;height:92px}#velb p{font-size:16px}#velb .row{justify-content:center}}
 #hctl>div,#hk{background:var(--bg2);border-radius:20px;min-height:64px;display:flex;align-items:center;padding:6px}
 #hnum{gap:4px}#hpl{background:none;display:flex;align-items:center;min-height:48px;padding:0 8px 0 4px}
 .cav{width:40px;height:40px;border-radius:50%;display:inline-grid;place-items:center;font-size:23px;border:3px solid var(--bg2);color:#1b1b2e;flex:none}.cav+.cav{margin-left:-20px}
@@ -99,11 +99,12 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 .sheet .shh{display:flex;align-items:center;justify-content:space-between;gap:12px}.sheet .shh h2{font-size:32px;color:var(--yel)}
 #gsh>div{max-width:560px;padding:0;gap:0}#gsh img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}#gsh .gb{padding:20px;display:grid;gap:14px}#gsh p{margin:0;font-weight:700;font-size:18px}#gsh h3{font:400 21px "Lilita One",sans-serif;margin:0 0 8px}#gsh .opts button{flex:1 1 200px;min-height:52px}
 @media (max-width:720px){
- .htop{gap:8px}.htop h1{font-size:23px}.htop button{min-width:46px;min-height:46px;padding:0 14px}.htop .lg{display:none}.htop .mv{display:inline}
+ .htop{gap:8px}.hlogo{flex-direction:column;align-items:flex-start;gap:3px}.hlogo p{font-size:11px;line-height:1.2}.htop h1{font-size:23px}.htop button{min-width:46px;min-height:46px;padding:0 14px}.htop .lg{display:none}.htop .mv{display:inline}
  #hero{grid-template-columns:1fr}#hero img{min-height:0;aspect-ratio:16/8;height:auto}
  #hctl{gap:8px}#hctl>div,#hk{min-height:58px}#hnum{flex:1 1 100%;justify-content:space-between}#htime{flex:1 1 100%}#htime button{font-size:16px;padding:0 4px}#hk{flex:1 1 100%;padding:6px 14px}
  .sheet{place-items:end center;padding:0}.sheet>div{border-radius:26px 26px 0 0;max-width:none;padding-bottom:max(20px,env(safe-area-inset-bottom))}
 }
+@media (max-width:350px){.htop{gap:5px}.htop h1{font-size:19px}.hlogo p{font-size:9.5px}.htop button{padding:0 9px;font-size:15px;min-width:42px}}
 .g1{background:var(--red)}.g2{background:var(--yel);color:var(--cink)}.g3{background:#3ec1ff;color:var(--cink)}.g4{background:#ff8bd1;color:var(--cink)}.g5{background:#ff9f43;color:var(--cink)}.g6{background:#b48cff;color:var(--cink)}.g7{background:#2f80ed;color:#fff}.g8{background:#ffd23f;color:var(--cink)}.g9{background:#7ee36b;color:var(--cink)}.g10{background:#14172a;color:#fff;outline:3px solid var(--red)}.g11{background:#3ec1ff;color:var(--cink)}.g12{background:#ff4b3e;color:#fff}.g13{background:#fffaf0;color:var(--cink)}.g14{background:#14172a;color:#fff;outline:3px solid #7ee36b}.g15{background:#ff9f43;color:var(--cink)}.g16{background:#b48cff;color:var(--cink)}.g17{background:#fffaf0;color:var(--cink)}.g18{background:#ff4b3e;color:#fff}.g19{background:#3ec1ff;color:var(--cink)}.g20{background:#fffaf0;color:var(--cink)}.g21{background:#2f80ed;color:#fff}.g22{background:#2f80ed;color:#fff}.g23{background:#ff8bd1;color:#1b1b2e}.g24{background:#2c2f6b;color:#fff}.g25{background:#8b5cf6;color:#fff}.g26{background:#ff4b3e;color:#fff}.g27{background:#2f80ed;color:#fff}.g28{background:#ffb21f;color:#1b1b2e}.g29{background:#3cbf5c;color:#fff}.g30{background:#00a8a8;color:#fff}.g31{background:#ffd23f;color:#1b1b2e}.g32{background:#e2432f;color:#fff}.g33{background:#8b5cf6;color:#fff}.g34{background:#14a35a;color:#fff}.g35{background:#0b6e4f;color:#fff}.g36{background:#c2257a;color:#fff}.g37{background:#0f8f94;color:#fff}.g38{background:#7a4a21;color:#fff}.g39{background:#6d3fd1;color:#fff}.g40{background:#b3541e;color:#fff}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 .opts button{background:rgba(255,255,255,.12);padding:10px 18px;font-weight:800}
@@ -236,17 +237,17 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
   </div>
 </div>
 <section id="home" class="page">
-  <header class="htop hw"><h1 id="tocover" title="Volver a la portada">Do we pl<em class="ai">AI</em>?</h1><button id="tojoin"><span class="lg">Tengo un código</span><span class="mv">Código</span></button><button class="i" data-sh="shn" aria-label="La velada: marcador, ruleta y trofeos">🏆</button><button class="i" data-sh="shc" aria-label="Ajustes">⚙️</button></header>
+  <header class="htop hw"><div class="hlogo"><h1 id="tocover" title="Volver a la portada">Do we <span>pl<em class="ai">AI</em>?</span></h1><p>Juegos para reír, pensar y picarse un poco.</p></div><button id="tojoin"><span class="lg">Tengo un código</span><span class="mv">Código</span></button><button class="i" data-sh="shn" aria-label="Resultados">🏆</button><button class="i" data-sh="shc" aria-label="Ajustes">⚙️</button></header>
   <div id="hctl" class="hw">
     <div id="hnum" role="group" aria-label="Jugadores"><button id="hpl" data-sh="shp" aria-label="Ver y cambiar los jugadores"></button><button class="st" id="hless" aria-label="Un jugador menos">−</button><span class="hnl"><output id="hn"></output><small id="hnw">jugadores</small></span><button class="st" id="hmore" aria-label="Un jugador más">+</button></div>
     <div id="htime" role="group" aria-label="Tiempo que tenéis"></div>
     <button id="hk" role="switch" aria-checked="false">👶 <span>Con peques</span><i></i></button>
   </div>
   <div id="htwo" class="hw"><div id="hero"></div>
-  <div id="velb"><svg class="vlogo" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="vlf" d="M60 114c-9-3-11-11-6-18 9 2 12 10 6 18z"/></defs><g fill="#ffd23f" stroke="#1b1b2e" stroke-width="2"><use href="#vlf" transform="rotate(28 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(28 60 60)"/><use href="#vlf" transform="rotate(51 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(51 60 60)"/><use href="#vlf" transform="rotate(74 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(74 60 60)"/><use href="#vlf" transform="rotate(97 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(97 60 60)"/><use href="#vlf" transform="rotate(120 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(120 60 60)"/><use href="#vlf" transform="rotate(143 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(143 60 60)"/></g><path d="M60 24 88 33v24c0 18-11 30-28 38-17-8-28-20-28-38V33z" fill="#ff4b3e" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M60 24v71c-17-8-28-20-28-38V33z" fill="#fff" opacity=".2"/><path d="m60 39 5.6 11.6 12.7 1.7-9.300 8.800 2.300 12.600L60 67.600l-11.300 6.100 2.300-12.600-9.300-8.800 12.700-1.700z" fill="#fffaf0" stroke="#1b1b2e" stroke-width="3" stroke-linejoin="round"/><path d="m42 23-4-17 12 8 10-12 10 12 12-8-4 17z" fill="#ffd23f" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M22 90h76l-8 10 8 10H22l8-10z" fill="#3ec1ff" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M45 100h30" stroke="#1b1b2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg><div class="vt"><h2 id="velt"></h2><p id="velp"></p></div><div class="row"><button class="ghost" id="velm" data-sh="shn">Ver marcador</button><button class="btn" id="hauto">¡Nueva velada!</button></div></div></div>
+  <div id="velb"><svg class="vlogo" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="vlf" d="M60 114c-9-3-11-11-6-18 9 2 12 10 6 18z"/></defs><g fill="#ffd23f" stroke="#1b1b2e" stroke-width="2"><use href="#vlf" transform="rotate(28 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(28 60 60)"/><use href="#vlf" transform="rotate(51 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(51 60 60)"/><use href="#vlf" transform="rotate(74 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(74 60 60)"/><use href="#vlf" transform="rotate(97 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(97 60 60)"/><use href="#vlf" transform="rotate(120 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(120 60 60)"/><use href="#vlf" transform="rotate(143 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(143 60 60)"/></g><path d="M60 24 88 33v24c0 18-11 30-28 38-17-8-28-20-28-38V33z" fill="#ff4b3e" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M60 24v71c-17-8-28-20-28-38V33z" fill="#fff" opacity=".2"/><path d="m60 39 5.6 11.6 12.7 1.7-9.300 8.800 2.300 12.600L60 67.600l-11.300 6.100 2.300-12.600-9.300-8.800 12.700-1.700z" fill="#fffaf0" stroke="#1b1b2e" stroke-width="3" stroke-linejoin="round"/><path d="m42 23-4-17 12 8 10-12 10 12 12-8-4 17z" fill="#ffd23f" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M22 90h76l-8 10 8 10H22l8-10z" fill="#3ec1ff" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M45 100h30" stroke="#1b1b2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg><div class="vt"><h2 id="velt"></h2><p id="velp"></p></div><div class="row"><button class="ghost" id="velm">🏆 Entrega de trofeos</button><button class="btn" id="hauto">¡Nueva velada!</button></div></div></div>
   <p id="gnone" class="hw hide"></p>
   <div id="hrows"></div>
-  <footer id="hcred" class="hw"><p>Creada por <b>Ignacio Gómez del Agua</b></p></footer>
+  <footer id="hcred" class="hw"><p>Do we pl<em class="ai">AI</em>? · Creada por <b>Ignacio Gómez del Agua</b></p><small>Juegos inspirados en juegos tradicionales y de mesa de toda la vida. Proyecto independiente y gratuito, sin relación con ninguna marca, editorial ni programa de televisión. Las marcas que se puedan mencionar pertenecen a sus propietarios.</small></footer>
   <!-- Catálogo: de aquí salen el juego destacado, las filas y las fichas. No se ve. -->
   <div class="games hide">
     <button class="gcard g1" data-game="basta">
@@ -433,11 +434,11 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
     <h2 style="margin-top:16px">Letra y voz</h2><div class="opts"><button id="fxb" aria-pressed="false">Letra grande</button><button id="fxr" aria-pressed="false">Leer las preguntas en voz alta</button></div><p style="margin:8px 0 0;opacity:.85">Más fácil para los abuelos, con la tablet lejos o para peques que aún no leen. En cada juego de preguntas también tienes el botón 🔈 Leer.</p>
   </div>
 </div></div>
-<div id="shn" class="sheet hide" role="dialog" aria-modal="true" aria-label="La velada"><div>
-  <div class="shh"><h2>La velada</h2><button class="ghost" data-shx aria-label="Cerrar">✕</button></div>
+<div id="shn" class="sheet hide" role="dialog" aria-modal="true" aria-label="Resultados"><div>
+  <div class="shh"><h2>Resultados</h2><button class="ghost" data-shx aria-label="Cerrar">✕</button></div>
   <div class="panel" id="nightp">
-    <div class="row" style="justify-content:space-between"><h2 style="margin:0">Marcador de la velada</h2><div class="row"><button class="btn" id="hroul">¡Girar la ruleta!</button><button class="btn" id="htro" style="background:#ff9f43">Entrega de trofeos</button></div></div>
-    <p style="margin:6px 0 10px;opacity:.85">Los puntos de cada partida se van sumando aquí. La ruleta elige el siguiente juego al azar.</p>
+    <h2 style="margin:0">Marcador de la velada</h2>
+    <p style="margin:6px 0 10px;opacity:.85">Los puntos de cada partida se van sumando aquí.</p>
     <div class="res" id="nlist"></div>
   </div>
   <div class="panel">
@@ -1466,8 +1467,8 @@ function renderNight(){const e=Object.entries(S.night.tot).sort((a,b)=>b[1]-a[1]
   if(S.tm.on&&e.length){const t=[...Array(S.tm.n)].map(()=>0);e.forEach(([n,v])=>{const i=(S.lp||S.players).findIndex(p=>p.name===n);const tt=S.tm.of[n]!=null&&S.tm.of[n]<S.tm.n?S.tm.of[n]:(i>=0?i%S.tm.n:0);t[tt]+=v});h+=t.map((v,i)=>`<div style="background:${TEAMC[i]}55"><span>Equipo ${TEAMN[i]}</span><span>${v}</span></div>`).join('')}
   $('nlist').innerHTML=h+(S.night.games?`<div style="background:none;opacity:.8"><span>Partidas jugadas</span><span>${S.night.games}</span></div>`:'');
   const top=e.filter(x=>x[1]===(e[0]||[])[1]),ng=S.night.games;$('velt').textContent=ng?'Velada en marcha':'Nueva velada';$('hauto').textContent=ng?'¡Nueva velada!':'¡Empezar!';
-  $('velp').textContent=!ng?'Varios juegos, un solo marcador y entrega de trofeos al final.':(top.length>1?'Empate en cabeza':top.length?'Va ganando '+top[0][0]:'Sin puntos todavía')+(e.length?` con ${fmtN(e[0][1])} puntos`:'')+` · ${ng} partida${ng===1?'':'s'}`;$('velm').classList.toggle('hide',!ng);
-  $('htro').disabled=!(S.night.log&&S.night.log.length);renderHist()}
+  $('velp').textContent=!ng?'Varios juegos, un solo marcador y entrega de trofeos al final.':(top.length>1?'Empate en cabeza':top.length?'Va ganando '+top[0][0]:'Sin puntos todavía')+(e.length?` con ${fmtN(e[0][1])} puntos`:'')+` · ${ng} partida${ng===1?'':'s'}`;$('velm').classList.toggle('hide',!(S.night.log&&S.night.log.length));
+  renderHist()}
 function renderHome(){if($('autob'))$('autob').classList.add('hide');renderMenu();document.body.classList.toggle('big',!!S.fx.big);if($('fxb'))$('fxb').setAttribute('aria-pressed',!!S.fx.big);if($('fxr'))$('fxr').setAttribute('aria-pressed',!!S.fx.read);
   $('plist').innerHTML=S.players.map((p,i)=>`<label class="pin"><button class="avb" data-av="${i}" style="background:${COL[i%12]}" aria-label="Cambiar avatar">${avOf(p,i)}</button><input id="pn${i}" value="${esc(p.name)}" maxlength="14" aria-label="Nombre del jugador ${i+1}">${S.tm.on?`<button class="tb" data-team="${i}" style="background:${TEAMC[teamOf(p,i)]}">${TEAMN[teamOf(p,i)]}</button>`:''}${S.players.length>1?`<button data-del="${i}" aria-label="Quitar">×</button>`:''}</label>`).join('');
   $('addp').classList.toggle('hide',S.players.length>=12);
@@ -1489,7 +1490,7 @@ $('fxm').onclick=()=>{S.fx.music=!S.fx.music;S.fx.music?musicStart():musicStop()
 $('fxr').onclick=()=>{S.fx.read=!S.fx.read;rdLast='';if(S.fx.read)speak('Leeré las preguntas en voz alta.');renderHome();saveCfg()};
 $('fxb').onclick=()=>{S.fx.big=!S.fx.big;blip();renderHome();saveCfg()};
 $('fxs').onclick=()=>{S.fx.sfx=!S.fx.sfx;if(S.fx.sfx)applause();renderHome();saveCfg()};
-$('htro').onclick=()=>troOpen();
+$('velm').onclick=()=>troOpen();
 /* nueva velada. w: 'az' (sorteo), 'man' (a mano) o 'lib' (sin lista); x: quitados del sorteo; s: elegidos a mano */
 const AU={w:'az',n:5,m:0,c:new Set(),t:99,k:0,x:new Set(),s:[]};
 const auWhy=g=>gOff(g)||gSoft(g.k,AU.t,AU.k);
@@ -1499,7 +1500,7 @@ const auB=(k,v,l,on)=>`<button data-${k}="${v}" aria-pressed="${!!on}">${l}</but
 function auPaint(){const man=AU.w==='man',lib=AU.w==='lib',L=auList(),P=auPool(),n=man?P.length:Math.min(AU.n,P.length),a=document.activeElement,fk=a&&a.closest('#autom')&&[...a.attributes].find(x=>x.name.startsWith('data-'));
   $('auw').classList.toggle('hide',!S.night.games);$('auh').classList.toggle('hide',lib);$('aunw').classList.toggle('hide',man);
   $('auq').innerHTML=[['az','🎲 Al azar'],['man','👆 Los elegimos'],['lib','🏃 Sobre la marcha']].map(([v,l])=>auB('aw',v,l,AU.w===v)).join('');
-  $('aup').textContent=lib?'Elegís un juego cada vez en el menú y los puntos se van sumando. La entrega de trofeos, cuando queráis, en 🏆.':man?'Tocad los juegos que queráis. Luego, entre partida y partida, elegís cuál toca.':'Sorteamos los juegos de la velada entre los marcados. Tocad los que no queráis para quitarlos.';
+  $('aup').textContent=lib?'Elegís un juego cada vez en el menú y los puntos se van sumando. La entrega de trofeos, cuando queráis, desde el inicio.':man?'Tocad los juegos que queráis. Luego, entre partida y partida, elegís cuál toca.':'Sorteamos los juegos de la velada entre los marcados. Tocad los que no queráis para quitarlos.';
   $('aun').innerHTML=[3,5,7].map(v=>auB('an',v,v+' juegos',AU.n===v)).join('');$('aum').innerHTML=[[0,'📋 Una tablet'],[1,'📱 Con móviles']].map(([v,l])=>auB('am',v,l,AU.m===v)).join('');
   $('auc').innerHTML=auB('ac','','Todos',!AU.c.size)+GORD.map(c=>auB('ac',c,GCAT[c],AU.c.has(c))).join('');
   $('aut').innerHTML=TT.map(([v,l])=>auB('at',v,l,AU.t===v)).join('')+auB('ak',1,'👶 Con peques',AU.k);
@@ -1524,7 +1525,7 @@ $('hall').onclick=()=>histOpen();
 $('histx').onclick=()=>$('histm').classList.add('hide');$('histm').onclick=e=>{if(e.target.id==='histm')$('histm').classList.add('hide')};
 $('histdel').onclick=()=>{const b=$('histdel');if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez para borrarlo todo';return}try{localStorage.removeItem(HK)}catch(e){}S.night.id=0;$('histm').classList.add('hide');renderHome()};
 $('trox').onclick=()=>{$('troph').classList.add('hide');TR=null};
-$('hroul').onclick=()=>goRoul();
+
 addEventListener('pointerdown',()=>{if(S.fx.music&&!mus&&S.screen!=='join')musicStart()},{once:false});
 const addPl=()=>{if(S.players.length>=12)return;const k=GONE.pop();if(k){S.players.push({name:k.name,score:0,out:false,lives:3,av:k.av});return}const used=S.players.map((p,i)=>avOf(p,i));S.players.push({name:'Jugador '+(S.players.length+1),score:0,out:false,lives:3,av:AVS.find(a=>!used.includes(a))||null})};
 $('addp').onclick=()=>{addPl();renderHome();saveCfg();const e=$('pn'+(S.players.length-1));e.focus();e.select()};
@@ -1647,7 +1648,7 @@ function stop(){if(S.gg2&&S.gg2.ph==='look'&&S.game==='geo'&&S.gg.time)S.gg2.rem
 function show(t,p,btns){
   const endOv=btns.some(b=>b[1]==='again')&&!btns.some(b=>b[1]==='resume');
   if(btns.some(b=>b[1]==='again')){nightRecord();if(S.tm.on)p+=' '+teamWinText();btns=[btns[0],['¡Girar la ruleta!','roul'],...btns.slice(1)];if(S.fx.sfx)setTimeout(applause,1000)}
-  if(endOv&&S.auto){const A=S.auto;if(!A.done.includes(S.game))A.done.push(S.game);A.k=A.done.length;A.n=Math.min(A.n,A.k+autoLeft().length);if(A.k>=A.n){p+=' ¡Se acabó la velada!';btns=[['🏆 ¡Entrega de trofeos!','autotro'],['Volver al menú','autoend']]}else btns=[[`Elegir el siguiente (${A.k+1} de ${A.n})`,'roul'],['Repetir este juego','again'],['Terminar la velada','autoend']]}
+  if(endOv&&S.auto){const A=S.auto;if(!A.done.includes(S.game))A.done.push(S.game);A.k=A.done.length;A.n=Math.min(A.n,A.k+autoLeft().length);if(A.k>=A.n){p+=' ¡Se acabó la velada!';btns=[['🏆 ¡Entrega de trofeos!','autotro'],['Volver al menú','autobye']]}else btns=[[`Elegir el siguiente (${A.k+1} de ${A.n})`,'roul'],['Repetir este juego','again'],['Terminar la velada','autoend']]}
   S.ov={t,p,btns};paintOv()}
 function menuOpen(){stop();S.left=S.b.time;const A=S.auto;S.ov={t:'Menú',p:'Partida en pausa',men:1,btns:[['▶','Seguir jugando','','resume','go'],['📖','Reglas','Cómo se juega','','','data-help'],['🔁','Empezar de nuevo','Otra partida desde cero','again'],['⚙️','Opciones','Rondas, tiempo, dificultad…','setup'],
   A?['🔀','Cambiar de juego','Volver a los juegos de la velada','roul']:['🎲','Otro juego al azar','Que decida la ruleta','roul'],['🚪',A?'Terminar la velada':'Salir al inicio',A?'Los puntos quedan guardados':'Los puntos van al marcador de la velada','home','out']]};paintOv()}
@@ -1658,10 +1659,11 @@ $('ovb').onclick=e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(!a)retur
   else if(a==='cont'){S.left=S.b.time;render()}
   else if(a==='again'){nightRecord();S.players.forEach(p=>p.score=0);S.starter=0;NEW()}
   else if(a==='setup'){stop();if(S.screen==='play')nightRecord();netClose();S.screen='setup';render()}
-  else if(a==='home'){stop();if(S.screen==='play')nightRecord();S.auto=null;netClose();S.screen='home';render()}
+  else if(a==='home'){stop();if(S.screen==='play')nightRecord();if(S.auto)return veladaFin();netClose();S.screen='home';render()}
   else if(a==='roul'){goRoul()}
   else if(a==='autotro'){stop();S.auto=null;netClose();S.screen='home';render();setTimeout(troOpen,300)}
-  else if(a==='autoend'){stop();S.auto=null;netClose();S.screen='home';render()}
+  else if(a==='autobye'){stop();S.auto=null;netClose();S.screen='home';render()}
+  else if(a==='autoend')veladaFin()
   else if(a==='next')nextNS();
   else{if(S.game==='concurso'&&S.q&&S.q.ph==='answer')S.q.ph='pass';if(S.game==='toca'&&S.tc2&&S.tc2.ph!=='done'){S.tc2.k--;nextTc()}if(S.game==='tabu'&&S.tb2&&S.tb2.ph==='play')S.tb2.ph='end';if(S.game==='frente'&&S.fr2&&S.fr2.ph==='play')S.fr2.ph='end';if(S.game==='dibuja'&&S.db2&&S.db2.ph==='play')S.db2.ph='end';if(S.game==='geo'&&S.gg2&&S.gg2.ph==='look'&&S.gg.time)turnTimer(S.gg2.rem||10,ggTimeUp,'xggbar');if(S.game==='geo')setTimeout(()=>{try{GGV&&GGV.resize()}catch(e){}},50);if(S.game==='canta'&&S.ct2&&S.ct2.ph==='show')turnTimer(S.ct2.rem||5,ctTimeout,'ctbar');if(S.game==='canta'&&S.ct2&&S.ct2.ph==='reveal')ctPlay();if(S.game==='cancion'&&S.sg2&&S.sg2.ph==='play'){turnTimer(S.sg2.rem||5,sgReveal,'sgbar');sgResume()}if(S.game==='lobo'&&S.lw2&&S.lw2.ph==='day')turnTimer(S.lw.deb,lwVote,'lwbar');if(S.game==='harias'&&S.hx2&&S.hx2.ph==='guess'){if(S.zn)turnTimer(S.hx.time,hxReveal,'hxbar');else{S.hx2.ph='pass'}}if(S.game==='rosco'&&S.ro2&&S.ro2.ph==='play')turnTimer(S.ro2.rem||1,roEnd,'rbar');if(S.game==='cifras'&&S.cf2&&S.cf2.ph==='think')cfThink();render()}
 };
@@ -2668,7 +2670,8 @@ $('rspin').onclick=()=>{if(rBusy)return;if(S.auto)return progRandom();const K=GK
   const pick=ok[Math.random()*ok.length|0];rBusy=true;S.rpick=-1;renderRoul();const cur=S.rrot%360;S.rrot+=360*5+((360-(pick+.5)*seg)-cur+360)%360;$('rwheel').style.transform=`rotate(${S.rrot}deg)`;
   if(S.fx.sfx)roll(3.9);else{let k=0;const iv=setInterval(()=>{tick();if(++k>20)clearInterval(iv)},180)}gSend(true);
   setTimeout(()=>{if(!rBusy||S.screen!=='roulette'){rBusy=false;return}rBusy=false;S.rpick=pick;fan0();renderRoul();gSend(true)},4300)};
-const veladaFin=()=>{stop();S.auto=null;netClose();S.screen='home';render();if((S.night.log||[]).length)setTimeout(troOpen,300)};
+/* al terminar antes de tiempo: si hay puntos, sale solo el aviso con la entrega de trofeos */
+const veladaFin=()=>{stop();S.auto=null;netClose();S.screen='home';render();if((S.night.log||[]).length){show('¡Fin de la velada!','Los puntos están contados. ¿Quién se lleva los trofeos?',[['🏆 ¡Entrega de trofeos!','autotro'],['Ahora no','autobye']]);fan0()}};
 $('rplay').onclick=()=>{if(S.rpick<0)return;S.game=RK()[S.rpick];S.rpick=-1;S.screen='play';NEW();render();gSend(true)};
 $('rback').onclick=()=>{if(S.auto&&S.auto.k)return veladaFin();if(S.zn){S.screen='lobby';render();gSend(true)}else{S.auto=null;S.screen='home';render()}};
 setInterval(()=>{const b=$('teambar'),on=S.tm.on&&(S.screen==='play'||S.screen==='roulette');b.classList.toggle('hide',!on);if(!on)return;const t=teamSums();b.innerHTML=t.map((v,i)=>`<span style="background:${TEAMC[i]}">${TEAMN[i]} ${v}</span>`).join('')},500);

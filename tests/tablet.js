@@ -27,5 +27,5 @@ const vis=d=>[...d.querySelectorAll('section')].filter(s=>!s.classList.contains(
    if(!vis(t).includes('home')){console.log('   no vuelve a home',vis(t))}
   }}
  // roulette
- errs=[];t.getElementById('hroul').click();t.getElementById('rspin').click();await sleep(4500);t.getElementById('rplay').click();await sleep(60);console.log('ruleta ->',vis(t),errs);
+ errs=[];{const $=i=>t.getElementById(i),q=x=>t.querySelector(x);q('.games [data-game=mapa]').click();q('[data-k=net][data-v="0"]')?.click();$('go').click();q('#mapa [data-menu]').click();q('#ovb [data-a=roul]').click();}t.getElementById('rspin').click();await sleep(4500);t.getElementById('rplay').click();await sleep(60);console.log('ruleta ->',vis(t),errs);
  console.log('errs',errs);process.exit(0)})();

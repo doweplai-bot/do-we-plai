@@ -1,5 +1,5 @@
 /* Do we plAI? — funciona sin internet en modo tablet */
-const V='doweplai-v36';
+const V='doweplai-v37';
 const CORE=['./','index.html','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png','icons/apple-touch-icon.png','icons/favicon-32.png','fonts/LilitaOne-Regular.ttf','fonts/Nunito.ttf','img/basta.webp','img/bingo.webp','img/probable.webp','img/telefono.webp','img/sopa.webp','img/emoji.webp','img/emocion.webp','img/memory.webp','img/mapa.webp','img/geo.webp','img/dale.webp','img/colorines.webp','img/domino.webp','img/enlaza.webp','img/conquista.webp','img/mapa-espana.svg','img/mapa-mundo.svg','img/cancion.webp','img/canta.webp','img/cifras.webp','img/coincide.webp','img/concurso.webp','img/conoce.webp','img/cuanto.webp','img/detec.webp','img/dibuja.webp','img/dvm.webp','img/frente.webp','img/harias.webp','img/impo.webp','img/lobo.webp','img/mente.webp','img/mom.webp','img/nisino.webp','img/obvio.webp','img/pasala.webp','img/precio.webp','img/quick.webp','img/quien.webp','img/rosco.webp','img/tabu.webp','img/toca.webp'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x!==V).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

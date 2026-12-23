@@ -24,4 +24,7 @@ html=html.replace('/* ---------- pintado general ---------- */','window.T={S,RK,
  T.show('¡Fin!','Podio',[['Otra partida','again'],['Elegir otro juego','home']]);ok('el final de partida no usa el menú nuevo',!$('ov').classList.contains('men')&&/Podio/.test($('ovp').textContent));q('#ovb [data-a=home]').click();
  $('hauto').click();q('[data-aw=man]').click();for(const k of ['mapa','rosco'])q('#aug [data-ag='+k+']').click();$('augo').click();q('#rgrid [data-rg="0"]').click();$('rplay').click();await sleep(40);
  const g0=S.game;abrir(g0);ok('en una velada ofrece cambiar de juego',/Cambiar de juego/.test($('ovb').textContent)&&/juego 1 de 2/.test($('ovb').textContent)&&!/ruleta/.test($('ovb').textContent));q('#ovb [data-a=roul]').click();ok('vuelve al cartel sin darlo por jugado',vis(t).join()==='roul'&&t.querySelectorAll('#rgrid button:not(:disabled)').length===2);
+ q('#rgrid button').click();$('rplay').click();await sleep(40);S.players[0].score=90;abrir(S.game);q('#ovb [data-a=home]').click();
+ ok('terminar la velada ofrece los trofeos',vis(t).join()==='home'&&!$('ov').classList.contains('hide')&&/Fin de la velada/.test($('ovt').textContent)&&/Entrega de trofeos/.test(q('#ovb .btn').textContent)&&S.auto===null);
+ q('#ovb .btn').click();await sleep(400);ok('se abren los trofeos',!$('troph').classList.contains('hide'));$('troph').classList.add('hide');ok('siguen a mano en el inicio',!$('velm').classList.contains('hide'));
  ok('sin errores',!errs.length,errs.slice(0,3).join(' | '));process.exit(bad?1:0)})();
