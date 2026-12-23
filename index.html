@@ -3379,18 +3379,26 @@ document.addEventListener('click',e=>{if(!JS.st||JS.st.g!=='mapa')return;const s
 const MLYJS='https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.js',MLYCSS='https://unpkg.com/mapillary-js@4.1.2/dist/mapillary.css';let GGV=null;
 const ggTok=()=>{try{return localStorage.getItem('juegos-mly')||''}catch(e){return''}};
 function ggCss(){if(document.getElementById('mlycss'))return;const l=document.createElement('link');l.id='mlycss';l.rel='stylesheet';l.href=MLYCSS;document.head.appendChild(l)}
-async function ggFind(){const tok=ggTok(),seeds=S.gg.zone==='es'?GGE:GGW;for(let t=0;t<10;t++){const[la,lo]=pick(seeds),d=t<6?.045:.03;const cy=la+(Math.random()-.5)*.08,cx=lo+(Math.random()-.5)*.08;
-    const q=new URLSearchParams({access_token:tok,fields:'id,computed_geometry,geometry,is_pano',bbox:[cx-d,cy-d,cx+d,cy+d].map(v=>v.toFixed(5)).join(','),limit:'40'});if(t<7)q.set('is_pano','true');
-    let j=null;try{const r=await fetch('https://graph.mapillary.com/images?'+q);if(r.status===401||r.status===403)throw new Error('token');j=await r.json()}catch(e){if(e.message==='token')throw e;continue}
-    const L=(j&&j.data||[]).filter(x=>x.computed_geometry||x.geometry);if(!L.length)continue;const x=pick(L),g=(x.computed_geometry||x.geometry).coordinates;return{id:x.id,lat:g[1],lon:g[0],pano:!!x.is_pano}}
-  return null}
+/* Mapillary tarda hasta 30 s (o falla) en zonas grandes y densas: se piden varias zonas pequeñas a la vez y vale la primera que tenga fotos */
+const GGT=7000;
+async function ggAsk(tok,seeds,d,pano,ab){const[la,lo]=pick(seeds),cy=la+(Math.random()-.5)*.05,cx=lo+(Math.random()-.5)*.05;
+  const q=new URLSearchParams({access_token:tok,fields:'id,computed_geometry,geometry,is_pano',bbox:[cx-d,cy-d,cx+d,cy+d].map(v=>v.toFixed(5)).join(','),limit:'10'});if(pano)q.set('is_pano','true');
+  const r=await fetch('https://graph.mapillary.com/images?'+q,{signal:ab.signal}),j=await r.json().catch(()=>null);
+  if(r.status===401||r.status===403||(j&&j.error&&j.error.code===190))return{bad:1};if(!j||!Array.isArray(j.data))throw new Error('api');
+  const L=j.data.filter(x=>x.computed_geometry||x.geometry);if(!L.length)throw new Error('vacio');const x=pick(L),g=(x.computed_geometry||x.geometry).coordinates;return{id:x.id,lat:g[1],lon:g[0],pano:!!x.is_pano}}
+/* devuelve el lugar o lanza 'token' (clave mala), 'vacio' (Mapillary responde siempre sin fotos) o 'red' */
+async function ggFind(){const tok=ggTok(),seeds=S.gg.zone==='es'?GGE:GGW;let empty=0,fail=0;
+  for(const[d,pano]of[[.01,1],[.005,1],[.01,0]]){const ab=new AbortController();let to;const late=new Promise((_,ko)=>{to=setTimeout(()=>ko(new Error('t')),GGT)});
+    const w=await new Promise(ok=>{let n=6;for(let k=0;k<6;k++)Promise.race([ggAsk(tok,seeds,d,pano,ab),late]).then(ok,e=>{e.message==='vacio'?empty++:fail++;if(!--n)ok(null)})});
+    clearTimeout(to);ab.abort();if(w&&w.bad)throw new Error('token');if(w)return w}
+  throw new Error(empty>fail?'vacio':'red')}
 function newGg(){S.players.forEach(p=>{p.out=false;p.score=0});S.gg2={k:0};S.ov=null;if(!ggTok()){S.gg2.ph='token';renderGg();return}nextGg()}
 async function nextGg(){cancelAnimationFrame(tT);const r0=S.gg2;if(r0.k>=S.gg.rounds){fanfare();renderGg();return gxEnd()}
   const r={k:r0.k+1,ph:'load',pins:{},t:0,map:S.gg.zone==='es'?'es':'mundo',qid:gxQid()};S.gg2=r;renderGg();gSend(true);
-  let loc=null;try{loc=await ggFind()}catch(e){if(S.gg2!==r)return;r.ph='token';r.bad=1;renderGg();return}
-  if(S.gg2!==r)return;if(!loc){r.ph='error';renderGg();gSend(true);return}r.loc=loc;
-  try{if(!window.mapillary)await Promise.race([loadJS(MLYJS),new Promise((_,ko)=>setTimeout(()=>ko(new Error('t')),15000))]);ggCss()}catch(e){r.ph='error';r.err='viewer';renderGg();gSend(true);return}
-  r.ph='look';renderGg();ggShow(loc.id);if(S.gg.time)turnTimer(S.gg.time,ggTimeUp,'xggbar');whoosh();gSend(true)}
+  let loc=null;try{loc=await ggFind()}catch(e){if(S.gg2!==r)return;if(e.message==='token'){r.ph='token';r.bad=1}else{r.ph='error';r.err=e.message}renderGg();gSend(true);return}
+  if(S.gg2!==r)return;r.loc=loc;
+  try{if(!window.mapillary)await Promise.race([loadJS(MLYJS),new Promise((_,ko)=>setTimeout(()=>ko(new Error('t')),15000))]);ggCss()}catch(e){if(S.gg2!==r)return;r.ph='error';r.err='viewer';renderGg();gSend(true);return}
+  if(S.gg2!==r)return;r.ph='look';renderGg();ggShow(loc.id);if(S.gg.time)turnTimer(S.gg.time,ggTimeUp,'xggbar');whoosh();gSend(true)}
 function ggShow(id){const el=$('ggview');el.classList.remove('off');try{if(!GGV){GGV=new window.mapillary.Viewer({accessToken:ggTok(),container:el,imageId:id,component:{cover:false,bearing:false,zoom:true,sequence:false}});if(window.ResizeObserver&&!el._ro){el._ro=new ResizeObserver(()=>{try{GGV&&el.offsetWidth&&GGV.resize()}catch(e){}});el._ro.observe(el)}}else{GGV.resize();GGV.moveTo(id).catch(()=>{})}}catch(e){S.gg2.ph='error';S.gg2.err='viewer';renderGg()}}
 function ggTimeUp(){const r=S.gg2;if(r.ph!=='look')return;if(S.zn)return ggReveal();r.ph='pass';r.t=0;renderGg()}
 function ggPin(i,lat,lon){const r=S.gg2;if(!r||!(r.ph==='look'||r.ph==='pin')||r.pins[i]||!isFinite(lat)||!isFinite(lon))return;r.pins[i]=[lat,lon];tock();
@@ -3402,7 +3410,7 @@ function renderGg(){const r=S.gg2,P=S.players;if(!r)return;const v=$('ggview');c
   if(r.ph==='token'){o.ic='🔑';o.t='Falta la clave de Mapillary';o.p=r.bad?'<span style="color:#ff8b7e">Esa clave no funciona. Revisa que sea el «Client Token».</span>':'Solo hay que ponerla una vez. Es gratis.';
     o.g=`<div style="grid-column:1/-1" class="ggsteps"><ol><li>Entra en <a href="https://www.mapillary.com/dashboard/developers" target="_blank" rel="noopener">mapillary.com/dashboard/developers</a> y crea una cuenta gratis (o entra con la tuya).</li><li>Pulsa <b>Register application</b>. Nombre: <i>Do we plAI?</i>; en las webs pon la dirección de tu GitHub Pages; marca permiso de <b>lectura</b> (Read).</li><li>Copia el <b>Client Token</b> (empieza por <code>MLY|</code>) y pégalo aquí:</li></ol><input id="ggtok" placeholder="MLY|1234567890|abcdef…" autocomplete="off" value="${esc(ggTok())}"></div>`;o.f='<button class="btn big" data-gg="tok">Guardar y jugar</button>'}
   else if(r.ph==='load'){o.ic='🛰️';o.t='Buscando un lugar del mundo…';o.p='Un segundo, que te estamos teletransportando.'}
-  else if(r.ph==='error'){o.ic='😕';o.t=r.err==='viewer'?'No se puede cargar el visor 360°':'No encuentro fotos ahora mismo';o.p=inClaude()?'Dentro de Claude no se pueden cargar las fotos de Mapillary. Juega desde la web (GitHub Pages).':'Comprueba la conexión a internet y vuelve a intentarlo.';o.f='<button class="btn" data-gg="retry">Reintentar</button><button class="ghost" data-gg="tokedit">Cambiar la clave</button>'}
+  else if(r.ph==='error'){o.ic='😕';o.t=r.err==='viewer'?'No se puede cargar el visor 360°':'No encuentro fotos ahora mismo';o.p=inClaude()?'Dentro de Claude no se pueden cargar las fotos de Mapillary. Juega desde la web (GitHub Pages).':r.err==='vacio'?'Mapillary responde, pero sin fotos. Reinténtalo; si sigue igual, revisa que la clave sea el «Client Token» y no el «Client Secret»: los dos empiezan por «MLY|».':r.err==='red'?'Mapillary no responde o va muy lento. Comprueba la conexión a internet y vuelve a intentarlo.':'Comprueba la conexión a internet y vuelve a intentarlo.';o.f='<button class="btn" data-gg="retry">Reintentar</button><button class="ghost" data-gg="tokedit">Cambiar la clave</button>'}
   else if(look){o.t='¿Dónde estás? Gira la vista y avanza con las flechas.';o.f=(S.gg.time?gxBar('xgg'):'')+(S.zn?`<span class="lab">Chinchetas: ${Object.keys(r.pins).length} de ${P.length}</span><button class="ghost" data-gg="rev">Revelar ya</button>`:'<button class="btn big" data-gg="guess">📍 ¡Ya lo tengo! A poner chinchetas</button>');if(S.gg.time)o.bar=S.gg.time}
   else if(r.ph==='pass'){o.g=gxPass(P,r.t,'Coloca tu chincheta en secreto. Pasa la tablet a','data-gg="go"')+'<div style="grid-column:1/-1"><button class="ghost" data-gg="back">👀 Volver a mirar la foto</button></div>'}
   else if(r.ph==='pin'){const pin=r.tmp?[[...mqProj(r.map,r.tmp[0],r.tmp[1]),avOf(P[r.t],r.t),'me']]:[];o.t=`${esc(P[r.t].name)}, ¿dónde estabas?`;o.g=`<div style="grid-column:1/-1">${mqMap(r,true,pin)}</div>`;o.f=r.tmp?'<button class="btn big" data-gg="ok">📍 ¡Aquí!</button>':'<span class="lab">Toca en el mapa</span>'}

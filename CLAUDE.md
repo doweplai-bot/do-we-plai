@@ -64,6 +64,7 @@ node tests/<archivo>.js
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
 - `inicio.js`: menú de juegos (filtros, contador de jugadores, ventanas, ficha y arranque).
 - `velada-selector.js`: elegir los juegos de la velada (sorteo y a mano, con tablet y móviles). `menu.js`: menú de la partida.
+- `geo-busca.js`: búsqueda de lugares de Geo 360 con Mapillary lento, vacío, caído o con la clave mala.
 - El resto prueban partidas concretas. `cancion.js`, `cantala.js` y `geo.js` simulan Apple Music y Mapillary con datos falsos.
 - jsdom no tiene canvas ni audio: los avisos «Not implemented» son normales.
 - Para ver la interfaz de verdad, abre `index.html` en Chrome (o sírvela con `npx serve .`).
@@ -71,6 +72,7 @@ node tests/<archivo>.js
 ## Servicios externos
 - **Música** (Adivina la canción, ¡Cántala!): vistas previas oficiales de 30 s de la API de búsqueda de iTunes (`itunes.apple.com/search`, sin clave). Nunca reproducir letras de canciones.
 - **Geo 360**: fotos de Mapillary (API Graph + MapillaryJS 4.1.2 desde unpkg). Necesita un *Client Token* gratuito (`MLY|…`) que el usuario guarda en el juego (`localStorage 'juegos-mly'`). Mantener la atribución del visor (licencia CC BY-SA).
+  `ggFind()` pide 6 zonas pequeñas a la vez (`limit` bajo, 7 s por tanda, 3 tandas): las zonas grandes en ciudades densas tardan o fallan. La clave mala llega como error 190 con estado 400 o 500, no 401.
 - **Mapas**: `img/mapa-mundo.svg` y `img/mapa-espana.svg`, generados de Natural Earth (dominio público) con `tools/mapas.py`. Si cambias el SVG de España, actualiza `MPES` en el JS (proyección y recuadro de Canarias).
 - **Red**: PeerJS 1.5.4 y qrcodejs 1.0.0 por CDN.
 - **TURN (Metered)**: los TURN de serie de PeerJS no responden, y sin TURN los iPhone y los móviles con datos no conectan
