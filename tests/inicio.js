@@ -11,6 +11,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const vis=d=>[...d.querySelectorAll('section')].filter(s=>!s.classList.contains('hide')).map(s=>s.id);
 let bad=0;const ok=(n,c,x='')=>{if(!c)bad++;console.log((c?'  OK    ':'  FALLO ')+n+(c?'':' → '+x))};
 (async()=>{const T=mk();await sleep(300);const t=T.document,$=i=>t.getElementById(i),q=x=>t.querySelector(x),qa=x=>[...t.querySelectorAll(x)];
+ {const b=$('bmc');ok('botón Buy Me a Coffee arriba, en otra pestaña',!!b.closest('.htop')&&b.href==='https://buymeacoffee.com/edustick'&&b.target==='_blank'&&/noopener/.test(b.rel));const p=q('#hbmc a');ok('frase y enlace al autor en el pie',/felicidad con el autor/.test($('hbmc').textContent)&&p.href===b.href)}
  const off=k=>{const e=q('#hrows [data-gv='+k+'].off small');return e?e.textContent:''};
  const todos=()=>new Set(qa('#hrows [data-gv]').map(x=>x.dataset.gv)).size,shown=()=>new Set(qa('#hrows [data-gv]:not(.off)').map(x=>x.dataset.gv)),open=()=>qa('.sheet:not(.hide)').map(x=>x.id).join();
  $('cvgo').click();while(+$('hn').textContent<4)$('hmore').click();

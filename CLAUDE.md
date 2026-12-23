@@ -85,6 +85,8 @@ node tests/<archivo>.js
 - **Diagnóstico de conexión**: el móvil muestra «Detalles: …» al fallar (vías de móvil/tablet, estado ICE, error de PeerJS);
   la sala de la tablet avisa en `#znet` solo si no consigue vía `relay`.
 
+- **Buy Me a Coffee**: botón `#bmc` en la cabecera del inicio y frase `#hbmc` sobre el pie → `https://buymeacoffee.com/edustick` (la misma página que el proyecto EduStick; si cambia allí, cambiarla aquí).
+
 ## Publicar
 GitHub Pages desde la rama `main` del repositorio `doweplai-bot/do-we-plai` → https://doweplai-bot.github.io/do-we-plai/
 (GitHub CLI en `C:\Program Files\GitHub CLI\gh.exe`). Tras cada cambio, sube la versión en `sw.js` (`const V='doweplai-vN'`),
