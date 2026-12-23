@@ -48,8 +48,9 @@ npm install          # instala jsdom
 npm test             # arranque de todos los juegos en modo tablet + todos con 3 móviles simulados
 node tests/<archivo>.js
 ```
-- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!) salen como «FALLO» en este test: es esperado.
+- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!) salen como «FALLO» en este test: es esperado.
 - `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo necesita 4 jugadores y sale «FALLO» con 3: es esperado.
+- `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos.
 - El resto prueban partidas concretas. `cancion.js`, `cantala.js` y `geo.js` simulan Apple Music y Mapillary con datos falsos.
 - jsdom no tiene canvas ni audio: los avisos «Not implemented» son normales.
 - Para ver la interfaz de verdad, abre `index.html` en Chrome (o sírvela con `npx serve .`).

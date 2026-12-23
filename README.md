@@ -1,6 +1,6 @@
 # Do we plAI? · Juegos en familia
 
-35 juegos para jugar en familia con una tablet en la mesa, con cada uno en su móvil o en la tele.
+36 juegos para jugar en familia con una tablet en la mesa, con cada uno en su móvil o en la tele.
 
 Creada por **Ignacio Gómez del Agua**.
 
