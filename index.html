@@ -76,11 +76,12 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 #hero img{width:100%;height:0;min-height:100%;object-fit:cover;display:block}
 #hero>div{padding:clamp(18px,3vw,36px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:12px}
 #hero h2{font-size:clamp(32px,4.6vw,58px);text-wrap:balance;overflow-wrap:anywhere}#hero p{margin:0;font-size:18px;font-weight:700;max-width:34ch}
+.htag{background:var(--yel);color:var(--cink);border-radius:99px;padding:6px 16px;font:400 clamp(17px,1.9vw,22px)/1.15 "Lilita One",sans-serif}#hero.g2 .htag,#hero.g8 .htag,#hero.g31 .htag{background:var(--cink);color:var(--yel)}.hsub{font-size:17px;font-weight:800;line-height:1.25}
 #hero .btn,#gsh .btn.big{border-radius:99px;font:400 24px "Lilita One",sans-serif;padding:13px 28px}#hero .no2{background:rgba(0,0,0,.28);color:#fff;font-weight:800;border-radius:99px;padding:10px 20px}
 #velb{display:flex;align-items:center;gap:18px;margin-top:18px;border-radius:28px;padding:10px 24px 10px 18px;background:linear-gradient(100deg,#6b2fd0,#c2257a);color:#fff}
 #velb .vlogo{width:112px;height:112px;flex:none}#velb .vt{flex:1}#velb h2{font-size:clamp(26px,3.2vw,38px)}#velb p{margin:4px 0 0;font-weight:700;font-size:17px}#velb .btn{border-radius:99px;font:400 21px "Lilita One",sans-serif;padding:11px 26px}#velb .ghost{border-radius:99px;background:rgba(0,0,0,.28)}
 @media (max-width:720px){#velb{flex-wrap:wrap;gap:8px 14px;padding:12px 16px 16px;margin-top:12px}#velb .vlogo{width:84px;height:84px}#velb .row{flex:1 1 100%;gap:8px}#velb .btn,#velb .ghost{flex:1 1 auto}}
-#hctl{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;padding-top:4px;padding-bottom:16px}.hnl{display:flex;flex-direction:column;align-items:center;min-width:78px;line-height:1}.hnl small{font-size:14px;font-weight:800;margin-top:2px}
+#hask{font-size:26px;padding-top:26px;padding-bottom:10px}#hctl{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;padding-top:4px;padding-bottom:16px}.hnl{display:flex;flex-direction:column;align-items:center;min-width:78px;line-height:1}.hnl small{font-size:14px;font-weight:800;margin-top:2px}
 @media (min-width:721px) and (max-width:899px){#hnum,#hk{flex:1 1 auto}#hnum{justify-content:space-between}#htime{order:1;flex:1 1 100%}#velb .row{flex-direction:column;align-items:stretch;gap:8px}}
 #hero.g2 .btn,#hero.g8 .btn,#hero.g31 .btn{background:var(--cink);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}#hcred{display:flex;align-items:center;justify-content:space-between;gap:12px 40px;margin-top:44px;padding-top:22px;padding-bottom:max(26px,env(safe-area-inset-bottom));border-top:2px solid var(--bg2);font-weight:700;font-size:15px}#hcred p{flex:none}#hcred small{max-width:72ch;text-align:right;font-size:13px;font-weight:600;line-height:1.45;opacity:.75;text-wrap:balance}@media (max-width:720px){#hcred{gap:16px;align-items:flex-start}#hcred p{flex:0 1 38%;line-height:1.35}#hcred small{flex:1;font-size:11.5px}}#hcred b{font:400 17px "Lilita One",sans-serif;color:var(--yel)}#hcred p{margin:0}
 @media (min-width:900px){#hero>div{padding:22px 24px}#hero h2{font-size:clamp(28px,3.6vw,50px)}#htwo{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:16px}#velb{flex-direction:column;justify-content:center;text-align:center;gap:8px;margin:0;padding:16px}#velb .vt{flex:none}#velb .vlogo{width:92px;height:92px}#velb p{font-size:16px}#velb .row{justify-content:center}}
@@ -252,17 +253,18 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 <section id="home" class="page">
   <header class="htop hw"><div class="hlogo"><h1 id="tocover" title="Volver a la portada">Do we <span>pl<em class="ai">AI</em>?</span></h1><p>Juegos para reír, pensar y picarse un poco.</p></div><a class="bmc" id="bmc" href="#hbmc"><i aria-hidden="true">☕</i><span>¿Te gusta?</span></a><button id="tojoin"><span class="lg">Tengo un código</span><span class="mv">Código</span></button><button class="i" data-sh="shn" aria-label="Resultados">🏆</button><button class="i" data-sh="shc" aria-label="Ajustes">⚙️</button></header>
   <div id="hsr" class="hw" role="search"><label for="hsq"><span aria-hidden="true">🔍</span><input id="hsq" type="search" placeholder="Busca un juego…" aria-label="Buscar un juego" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="40"><button id="hqx" class="hide" type="button" aria-label="Borrar la búsqueda">✕</button></label></div>
+  <div id="htwo" class="hw"><div id="hero"></div>
+  <div id="velb"><svg class="vlogo" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="vlf" d="M60 114c-9-3-11-11-6-18 9 2 12 10 6 18z"/></defs><g fill="#ffd23f" stroke="#1b1b2e" stroke-width="2"><use href="#vlf" transform="rotate(28 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(28 60 60)"/><use href="#vlf" transform="rotate(51 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(51 60 60)"/><use href="#vlf" transform="rotate(74 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(74 60 60)"/><use href="#vlf" transform="rotate(97 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(97 60 60)"/><use href="#vlf" transform="rotate(120 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(120 60 60)"/><use href="#vlf" transform="rotate(143 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(143 60 60)"/></g><path d="M60 24 88 33v24c0 18-11 30-28 38-17-8-28-20-28-38V33z" fill="#ff4b3e" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M60 24v71c-17-8-28-20-28-38V33z" fill="#fff" opacity=".2"/><path d="m60 39 5.6 11.6 12.7 1.7-9.300 8.800 2.300 12.600L60 67.600l-11.300 6.100 2.300-12.600-9.300-8.800 12.700-1.700z" fill="#fffaf0" stroke="#1b1b2e" stroke-width="3" stroke-linejoin="round"/><path d="m42 23-4-17 12 8 10-12 10 12 12-8-4 17z" fill="#ffd23f" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M22 90h76l-8 10 8 10H22l8-10z" fill="#3ec1ff" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M45 100h30" stroke="#1b1b2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg><div class="vt"><h2 id="velt"></h2><p id="velp"></p></div><div class="row"><button class="ghost" id="velm">🏆 Entrega de trofeos</button><button class="btn" id="hauto">¡Nueva velada!</button></div></div></div>
+  <h2 id="hask" class="hw">¿A qué queréis jugar hoy?</h2>
   <div id="hctl" class="hw">
     <div id="hnum" role="group" aria-label="Jugadores"><button id="hpl" data-sh="shp" aria-label="Ver y cambiar los jugadores"></button><button class="st" id="hless" aria-label="Un jugador menos">−</button><span class="hnl"><output id="hn"></output><small id="hnw">jugadores</small></span><button class="st" id="hmore" aria-label="Un jugador más">+</button></div>
     <div id="htime" role="group" aria-label="Tiempo que tenéis"></div>
     <button id="hk" role="switch" aria-checked="false">👶 <span>Con peques</span><i></i></button>
   </div>
-  <div id="htwo" class="hw"><div id="hero"></div>
-  <div id="velb"><svg class="vlogo" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="vlf" d="M60 114c-9-3-11-11-6-18 9 2 12 10 6 18z"/></defs><g fill="#ffd23f" stroke="#1b1b2e" stroke-width="2"><use href="#vlf" transform="rotate(28 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(28 60 60)"/><use href="#vlf" transform="rotate(51 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(51 60 60)"/><use href="#vlf" transform="rotate(74 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(74 60 60)"/><use href="#vlf" transform="rotate(97 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(97 60 60)"/><use href="#vlf" transform="rotate(120 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(120 60 60)"/><use href="#vlf" transform="rotate(143 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(143 60 60)"/></g><path d="M60 24 88 33v24c0 18-11 30-28 38-17-8-28-20-28-38V33z" fill="#ff4b3e" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M60 24v71c-17-8-28-20-28-38V33z" fill="#fff" opacity=".2"/><path d="m60 39 5.6 11.6 12.7 1.7-9.300 8.800 2.300 12.600L60 67.600l-11.300 6.100 2.300-12.600-9.300-8.800 12.700-1.700z" fill="#fffaf0" stroke="#1b1b2e" stroke-width="3" stroke-linejoin="round"/><path d="m42 23-4-17 12 8 10-12 10 12 12-8-4 17z" fill="#ffd23f" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M22 90h76l-8 10 8 10H22l8-10z" fill="#3ec1ff" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M45 100h30" stroke="#1b1b2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg><div class="vt"><h2 id="velt"></h2><p id="velp"></p></div><div class="row"><button class="ghost" id="velm">🏆 Entrega de trofeos</button><button class="btn" id="hauto">¡Nueva velada!</button></div></div></div>
   <p id="gnone" class="hw hide"></p>
   <div id="hrows"></div>
-  <div id="hbmc" class="hw"><p>¿Te lo estás pasando bien con tus amigos y tu familia? <b>Considera compartir un poco de esa felicidad con el autor.</b></p><a class="bmc" href="https://buymeacoffee.com/edustick" target="_blank" rel="noopener" aria-label="Invitar a un café al autor en Buy Me a Coffee (se abre en otra página)"><i aria-hidden="true">☕</i><span>Invítame a un café</span></a></div>
-  <footer id="hcred" class="hw"><p>Do we pl<em class="ai">AI</em>? · Creada por <b>Ignacio Gómez del Agua</b></p><small>Juegos inspirados en juegos tradicionales y de mesa de toda la vida. Proyecto independiente y gratuito, sin relación con ninguna marca, editorial ni programa de televisión. Las marcas que se puedan mencionar pertenecen a sus propietarios.</small></footer>
+  <div id="hbmc" class="hw"><p>¿Te lo estás pasando bien con tus amigos y tu familia? <b>Considera compartir un poco de esa felicidad con el autor.</b></p><a class="bmc" href="https://buymeacoffee.com/edustick" target="_blank" rel="noopener" aria-label="¿Me invitas a un café? Buy Me a Coffee, se abre en otra página"><i aria-hidden="true">☕</i><span>¿Me invitas a un café?</span></a></div>
+  <footer id="hcred" class="hw"><p>Do we pl<em class="ai">AI</em>? · Creada por <b>Ignacio Gómez del Agua</b></p><small>Proyecto independiente y gratuito, sin relación con ninguna marca, editorial ni programa de televisión.</small></footer>
   <!-- Catálogo: de aquí salen el juego destacado, las filas y las fichas. No se ve. -->
   <div class="games hide">
     <button class="gcard g1" data-game="basta">
@@ -1613,7 +1615,7 @@ $('autom').onclick=e=>{if(e.target.id==='autom'||e.target.id==='aux')return auCl
   blip();auPaint()};
 $('hall').onclick=()=>histOpen();
 $('histx').onclick=()=>$('histm').classList.add('hide');$('histm').onclick=e=>{if(e.target.id==='histm')$('histm').classList.add('hide')};
-$('histdel').onclick=()=>{const b=$('histdel');if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez para borrarlo todo';return}try{localStorage.removeItem(HK)}catch(e){}S.night.id=0;$('histm').classList.add('hide');renderHome()};
+$('histdel').onclick=()=>{const b=$('histdel');if(!b.dataset.c){b.dataset.c=1;b.textContent='¿Seguro? Toca otra vez para borrarlo todo';return}try{localStorage.removeItem(HK);localStorage.removeItem('juegos-uso')}catch(e){}USO={};S.night.id=0;$('histm').classList.add('hide');renderHome()};
 $('trox').onclick=()=>{$('troph').classList.add('hide');TR=null};
 
 addEventListener('pointerdown',()=>{if(S.fx.music&&!mus&&S.screen!=='join')musicStart()},{once:false});
@@ -1626,7 +1628,10 @@ $('back').onclick=()=>{S.screen='home';render()};
 
 /* ---------- opciones de cada juego ---------- */
 const CFG=()=>({basta:S.b,pasala:S.p,conoce:S.c,nisino:S.n,concurso:S.z,quick:S.k,coincide:S.w,mente:S.m,obvio:S.o,impo:S.i,cuanto:S.cq,dvm:S.dv,quien:S.qw,mom:S.mo,precio:S.pr,tabu:S.tb,frente:S.fr,toca:S.tc,detec:S.dt,dibuja:S.db,cifras:S.cf,rosco:S.ro,harias:S.hx,lobo:S.lw,cancion:S.sg,canta:S.ct,geo:S.gg,bingo:S.bg,probable:S.mp,telefono:S.tf,sopa:S.sp,emoji:S.ej,emocion:S.em,memory:S.me,mapa:S.mq,dale:S.da,colorines:S.co,domino:S.dn,enlaza:S.en,conquista:S.tq,mito:S.vm,monstruo:S.mn,linea:S.lt,zoom:S.zo,orquesta:S.oq,sincantar:S.lc})[S.game];
-const NEW=()=>{S.rec=false;return({basta:newRound,pasala:newBombRound,conoce:newQuiz,nisino:newNS,concurso:newZ,quick:newK,coincide:newW,mente:newM,obvio:newO,impo:newI,cuanto:newC,dvm:newD,quien:newQ,mom:newMo,precio:newP,tabu:newTb,frente:newFr,toca:newTc,detec:newDt,dibuja:newDb,cifras:newCf,rosco:newRo,harias:newHx,lobo:newLw,cancion:newSg,canta:newCt,geo:newGg,bingo:newBg,probable:newMp,telefono:newTf,sopa:newSp,emoji:newEj,emocion:newEm,memory:newMe,mapa:newMq,dale:newDa,colorines:newCo,domino:newDn,enlaza:newEn,conquista:newTq,mito:newVm,monstruo:newMn,linea:newLt,zoom:newZo,orquesta:newOq,sincantar:newLc})[S.game]()};
+/* cuándo se empezó cada juego por última vez, tenga puntos o no: para «¿Ya conocéis…?» y «¿Os acordáis de…?» */
+let USO={};try{const u=JSON.parse(localStorage.getItem('juegos-uso')||'{}');if(u&&typeof u==='object'&&!Array.isArray(u))USO=u}catch(e){}
+const usoMark=()=>{USO[S.game]=Date.now();try{localStorage.setItem('juegos-uso',JSON.stringify(USO))}catch(e){}};
+const NEW=()=>{S.rec=false;usoMark();return({basta:newRound,pasala:newBombRound,conoce:newQuiz,nisino:newNS,concurso:newZ,quick:newK,coincide:newW,mente:newM,obvio:newO,impo:newI,cuanto:newC,dvm:newD,quien:newQ,mom:newMo,precio:newP,tabu:newTb,frente:newFr,toca:newTc,detec:newDt,dibuja:newDb,cifras:newCf,rosco:newRo,harias:newHx,lobo:newLw,cancion:newSg,canta:newCt,geo:newGg,bingo:newBg,probable:newMp,telefono:newTf,sopa:newSp,emoji:newEj,emocion:newEm,memory:newMe,mapa:newMq,dale:newDa,colorines:newCo,domino:newDn,enlaza:newEn,conquista:newTq,mito:newVm,monstruo:newMn,linea:newLt,zoom:newZo,orquesta:newOq,sincantar:newLc})[S.game]()};
 const OPTS={
  basta:{title:'¡Rápido!',sub:'Juego de palabras contra reloj, por turnos.',
   how:[['1. Sale una categoría','Por ejemplo: «Cosas que hay en la playa».'],['2. Di una palabra','Que empiece por una letra que aún esté libre en la rueda.'],['3. Toca esa letra','Se apaga, el reloj se reinicia y le toca al siguiente.'],['4. ¡Que no suene!','Si se acaba tu tiempo, quedas fuera de la ronda. El último en pie gana el punto.']],
@@ -4887,10 +4892,42 @@ const gMin=g=>Math.max(META[g][1],(OPTS[g]||{}).min||1),/* motivo por el que no 
   /* si no encaja con el nº de jugadores, el juego se ve apagado y con este aviso */
   gOff=({k})=>{const n=S.players.length;return n<gMin(k)?`Desde ${gMin(k)} jugadores`:n>META[k][2]?`Hasta ${META[k][2]} jugadores`:''},gWhy=g=>gOff(g)||gSoft(g.k,HF.t,HF.k),gFit=g=>!gWhy(g);
 const gvH=g=>{const o=gWhy(g);return`<button class="gv${o?' off':''}" data-gv="${g.k}"><span><img loading="lazy" decoding="async" src="${g.img}" alt="">${o?`<small>${o}</small>`:''}</span><b>${esc(g.t)}</b></button>`};
+/* ---------- juego destacado: siempre con el motivo por el que sale ----------
+   NUEVOS: fecha en que se estrenó cada juego (sale como «Recién llegado» 60 días, mientras no se juegue): añade aquí los próximos.
+   FECHAS: [desde MMDD, hasta MMDD, etiqueta, {juego: frase}]. IDEAL: juegos que mejor van con cada número de jugadores */
+const NUEVOS={sincantar:'2026-12-23',mito:'2026-12-23',monstruo:'2026-12-23',linea:'2026-12-23',zoom:'2026-12-23',orquesta:'2026-12-23'};
+const FECHAS=[[1229,101,'🎆 Para despedir el año',{linea:'Un repaso a la historia antes de estrenar año',bingo:'Para esperar las campanadas',canta:'Que empiece la fiesta'}],
+  [1201,106,'🎄 Para estas fechas',{sincantar:'Tiene villancicos: elige «Navidad» en Más opciones',bingo:'Un clásico de las tardes de Navidad',domino:'Para la sobremesa, con los abuelos',canta:'Para después de cenar'}],
+  [208,215,'💘 Por San Valentín',{conoce:'¿Cuánto sabéis unos de otros?',mente:'¿Pensáis lo mismo?',coincide:'A ver si estáis conectados'}],
+  [418,424,'📚 Por el Día del Libro',{rosco:'Para amantes de las palabras',enlaza:'Palabras cruzadas en el tablero',sopa:'Busca, busca y encuentra'}],
+  [510,516,'👨‍👩‍👧 Por el Día de la Familia',{conoce:'¿Quién conoce mejor a los demás?',probable:'Para reíros de vosotros mismos',dvm:'Historias de familia, verdaderas o no'}],
+  [615,910,'☀️ Para el verano',{geo:'De viaje sin salir de casa',mapa:'¿Dónde está ese sitio de vacaciones?',colorines:'Para la sobremesa del verano',cancion:'La banda sonora de las vacaciones'}],
+  [911,925,'🎒 Vuelta al cole',{concurso:'Para calentar el cerebro',cifras:'Con números y letras',mito:'¿Seguro que lo aprendiste bien?'}],
+  [1020,1102,'🎃 Noche de Halloween',{lobo:'La luna está llena…',monstruo:'Cread vuestro propio bicho',detec:'Un misterio en casa',impo:'Hay alguien que no es quien dice ser'}]];
+const IDEAL=n=>n<2?['cifras','sopa','memory','mapa','mom','linea']:n<3?['enlaza','domino','conquista','quick','colorines','zoom']:n<5?['tabu','colorines','dibuja','concurso','monstruo','mito']:n<8?['lobo','impo','telefono','detec','dvm','quien']:['lobo','bingo','probable','impo','nisino','dale'];
+/* motivos que se cumplen ahora, por orden de interés: [{id, tag, l:[[juego, frase]]}]. Todo sale de lo guardado en este dispositivo */
+function heroMot(L,now=Date.now()){const D=new Date(now),DAY=864e5,ok=new Set(L.map(g=>g.k)),n=S.players.length,yo=n<2,M=[],add=(id,tag,l)=>{l=l.filter(x=>ok.has(x[0]));if(l.length)M.push({id,tag,l})};
+  const log=histAll().flatMap(e=>Array.isArray(e.log)?e.log:[]).filter(e=>e&&GCB[e.g]&&e.t<=now).sort((a,b)=>b.t-a.t),tot={},mes={},last={};
+  Object.keys(USO).forEach(k=>last[k]=USO[k]);log.forEach(e=>{const d=new Date(e.t);tot[e.g]=(tot[e.g]||0)+1;last[e.g]=Math.max(last[e.g]||0,e.t);if(d.getMonth()===D.getMonth()&&d.getFullYear()===D.getFullYear())mes[e.g]=(mes[e.g]||0)+1});
+  const top=Object.entries(mes).sort((a,b)=>b[1]-a[1])[0];if(top&&top[1]>1)add('mes',yo?'🏆 Tu juego del mes':'🏆 Vuestro juego del mes',[[top[0],top[1]+' partidas en '+D.toLocaleDateString('es-ES',{month:'long'})]]);
+  const u=log[0];if(u&&!yo&&now-u.t<60*DAY){const s=Object.entries(u.sc||{}).sort((a,b)=>b[1]-a[1]);if(s.length>1)add('rev','⚔️ ¿La revancha?',[[u.g,s[0][1]===s[1][1]?'La última vez quedasteis empatados':'La última vez ganó '+s[0][0]]])}
+  const md=(D.getMonth()+1)*100+D.getDate(),f=FECHAS.find(([a,b])=>a<=b?md>=a&&md<=b:md>=a||md<=b);if(f)add('fecha',f[2],Object.entries(f[3]));
+  add('nuevo','✨ Recién llegado',Object.keys(NUEVOS).filter(k=>{const t=now-new Date(NUEVOS[k]+'T00:00').getTime();return!last[k]&&t>=0&&t<60*DAY}).map(k=>[k,'Un juego nuevo por estrenar']));
+  add('olvido',yo?'💛 ¿Te acuerdas de…?':'💛 ¿Os acordáis de…?',Object.keys(tot).filter(k=>tot[k]>1&&now-last[k]>30*DAY).sort((a,b)=>tot[b]-tot[a]).map(k=>{const m=Math.floor((now-last[k])/(30*DAY));return[k,(m<2?'Hace más de un mes':'Hace '+m+' meses')+(yo?' que no juegas':' que no jugáis')]}));
+  add('conoce',yo?'👀 ¿Ya conoces…?':'👀 ¿Ya conocéis…?',HQ.filter(k=>!last[k]).map(k=>[k,yo?'Aún no lo has probado':'Aún no lo habéis probado']));
+  add('ideal',yo?'🙋 Perfecto para jugar en solitario':'👨‍👩‍👧 Perfecto para '+n,IDEAL(n).map(k=>[k,'']));
+  if(new Set(M.flatMap(m=>m.l.map(x=>x[0]))).size<2)add('otro',yo?'🎲 ¿Por qué no pruebas…?':'🎲 ¿Por qué no probáis…?',HQ.map(k=>[k,'']));
+  return M}
+/* HM: motivo que se ve; HMI: por qué juego va cada motivo. El primero cambia cada día y «Otro» pasa al motivo siguiente */
+let HM='',HMI={};
 function heroPaint(L,next){const el=$('hero');el.classList.toggle('hide',!L.length);if(!L.length){HG=null;return}
-  if(!HQ){const rec=new Set(((S.night&&S.night.log)||[]).slice(-4).map(l=>l.g)),q=shuffle(GCS.map(g=>g.k));HQ=[...q.filter(k=>!rec.has(k)),...q.filter(k=>rec.has(k))]}
-  const ok=new Set(L.map(g=>g.k));if(next||!ok.has(HG)){const i=HQ.indexOf(HG);HG=[...HQ.slice(i+1),...HQ.slice(0,i+1)].find(k=>ok.has(k))}
-  const g=GCB[HG];if(el.dataset.k===HG)return;el.dataset.k=HG;el.className=g.cl;el.innerHTML=`<img src="${g.img}" alt=""><div><h2>${esc(g.t)}</h2><p>${esc(g.p)}</p><div class="row"><button class="btn" data-gv="${HG}">¡A jugar!</button><button class="no2" id="hnext">🎲 Otro</button></div></div>`}
+  if(!HQ)HQ=shuffle(GCS.map(g=>g.k));
+  const M=heroMot(L);let i=M.findIndex(m=>m.id===HM),x=i>=0&&!next&&M[i].l.find(x=>x[0]===HG);
+  if(!x){const was=HG,z=new Date(),day=Math.floor((z.getTime()-z.getTimezoneOffset()*6e4)/864e5);i=HM?(next?i+1:Math.max(i,0)):day;
+    for(let c=0;c<M.length&&!x;c++,i++){const m=M[i%M.length],a=HMI[m.id]||0;for(let j=0;j<m.l.length&&!x;j++){const y=m.l[(a+j)%m.l.length];if(y[0]!==was){x=y;HM=m.id;HMI[m.id]=a+j+1}}}
+    if(!x){x=M[0].l[0];HM=M[0].id}HG=x[0]}
+  const g=GCB[HG],m=M.find(m=>m.id===HM),sig=HG+'|'+m.tag+'|'+x[1];if(el.dataset.s===sig)return;el.dataset.s=sig;el.dataset.k=HG;el.dataset.m=HM;el.className=g.cl;
+  el.innerHTML=`<img src="${g.img}" alt=""><div><span class="htag">${esc(m.tag)}</span><h2>${esc(g.t)}</h2>${x[1]?`<b class="hsub">${esc(x[1])}</b>`:''}<p>${esc(g.p)}</p><div class="row"><button class="btn" data-gv="${HG}">¡A jugar!</button><button class="no2" id="hnext">🎲 Otro</button></div></div>`}
 /* buscador: primero los que coinciden por el nombre; luego por la descripción o la categoría. Sin tildes ni mayúsculas */
 let HS='';const hsN=t=>String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim();
 function hsFind(q){const s=hsN(q),W=s.split(' '),j=s.replace(/ /g,'');if(!s)return[];
@@ -4898,7 +4935,7 @@ function hsFind(q){const s=hsN(q),W=s.split(' '),j=s.replace(/ /g,'');if(!s)retu
     return[g,t.startsWith(s)?0:W.every(w=>(' '+t).includes(' '+w))?1:t.replace(/ /g,'').includes(j)?2:s.length>2&&W.every(w=>x.includes(' '+w))?3:9]}).filter(a=>a[1]<9).sort((a,b)=>a[1]-b[1]).map(a=>a[0])}
 function hsSet(v){HS=v;if($('hsq').value!==v)$('hsq').value=v;$('hqx').classList.toggle('hide',!v);renderMenu()}
 function renderMenu(){const n=S.players.length,L=GCS.filter(gFit);
-  $('hpl').innerHTML=S.players.slice(0,4).map((p,i)=>`<span class="cav" style="background:${COL[i%12]}">${avOf(p,i)}</span>`).join('');$('hn').textContent=n;$('hnw').textContent=n===1?'jugador':'jugadores';$('hless').disabled=n<2;$('hmore').disabled=n>11;
+  $('hpl').innerHTML=S.players.slice(0,4).map((p,i)=>`<span class="cav" style="background:${COL[i%12]}">${avOf(p,i)}</span>`).join('');$('hn').textContent=n;$('hnw').textContent=n===1?'jugador':'jugadores';$('hask').textContent=n<2?'¿A qué quieres jugar hoy?':'¿A qué queréis jugar hoy?';$('hless').disabled=n<2;$('hmore').disabled=n>11;
   if(!$('htime').children.length)$('htime').innerHTML=TT.map(([v,l])=>`<button data-ht="${v}">${l}</button>`).join('');
   $('htime').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ht===HF.t));$('hk').setAttribute('aria-checked',!!HF.k);
   heroPaint(L);const hs=!!hsN(HS);$('htwo').classList.toggle('hide',hs);$('gnone').classList.toggle('hide',hs||!!L.length);const sg=(hs?hsN(HS):'')+'|'+HC+'|'+GCS.map(g=>g.k+gWhy(g));if(sg===hSig)return;hSig=sg;
@@ -4907,10 +4944,12 @@ function renderMenu(){const n=S.players.length,L=GCS.filter(gFit);
   let l=HC?inC(HC):[];
   $('hrows').innerHTML=HC?`<div class="hw hrh"><h2>${nm(HC)}</h2><button data-hc="">← Todas las categorías</button></div><div class="hw hall">${l.map(gvH).join('')}</div>`:`<div class="hw"><button class="hallb" data-hc="all">Ver todos los juegos</button></div>`+GORD.map(c=>{const x=inC(c);return x.length?`<div class="hw hrh"><h2>${nm(c)}</h2>${x.length>3?`<button data-hc="${c}">Ver los ${x.length}</button>`:''}</div><div class="hw hrow">${x.map(gvH).join('')}</div>`:''}).join('');
   $('gnone').textContent=L.length?'':'Ninguno encaja del todo con lo que habéis elegido, pero aquí los tenéis todos.';$('gnone').classList.toggle('hide',!!L.length)}
-$('hmore').onclick=()=>{addPl();blip();renderHome();saveCfg()};
-$('hless').onclick=()=>{if(S.players.length<2)return;delPl();blip();renderHome();saveCfg()};
-$('htime').onclick=e=>{const b=e.target.closest('[data-ht]');if(!b)return;HF.t=+b.dataset.ht;blip();hfSave();renderMenu()};
-$('hk').onclick=()=>{HF.k=HF.k?0:1;blip();hfSave();renderMenu()};
+/* el destacado, que va encima, puede cambiar de alto al tocar un selector: así los botones no se mueven bajo el dedo */
+const hKeep=f=>{const y=$('hctl').getBoundingClientRect().top;f();const d=$('hctl').getBoundingClientRect().top-y;if(Math.abs(d)>1)scrollBy(0,d)};
+$('hmore').onclick=()=>{addPl();blip();hKeep(renderHome);saveCfg()};
+$('hless').onclick=()=>{if(S.players.length<2)return;delPl();blip();hKeep(renderHome);saveCfg()};
+$('htime').onclick=e=>{const b=e.target.closest('[data-ht]');if(!b)return;HF.t=+b.dataset.ht;blip();hfSave();hKeep(renderMenu)};
+$('hk').onclick=()=>{HF.k=HF.k?0:1;blip();hfSave();hKeep(renderMenu)};
 $('hsq').oninput=e=>hsSet(e.target.value);$('hsq').onkeydown=e=>{if(e.key==='Enter')e.target.blur();else if(e.key==='Escape'){e.stopPropagation();hsSet('')}};
 $('hqx').onclick=e=>{e.preventDefault();blip();hsSet('');$('hsq').focus()};
 /* al empezar un juego se borra la búsqueda, para volver al inicio completo */
