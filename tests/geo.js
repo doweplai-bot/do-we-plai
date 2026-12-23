@@ -16,8 +16,7 @@ const mkF=()=>new JSDOM(html,{url:'https://ex.org/',runScripts:'dangerously',pre
 (async()=>{
  const T=mkG(false);await sleep(300);const t=T.document;const tx=id=>t.getElementById(id).textContent.replace(/\s+/g,' ').slice(0,140);const cl=s=>{const e=t.querySelector(s);if(!e)console.log('  !! falta',s);else e.click()};
  t.getElementById('cvgo').click();while(t.querySelectorAll('#plist .pin').length<2)t.getElementById('addp').click();
- cl('[data-game="geo"]');cl('[data-k=net][data-v="0"]');t.getElementById('go').click();await sleep(50);console.log('token',tx('xggt'));
- t.getElementById('ggtok').value='abc';cl('[data-gg=tok]');console.log('bad',tx('xggp'));t.getElementById('ggtok').value='MLY|123|abc';cl('[data-gg=tok]');await sleep(300);
+ cl('[data-game="geo"]');cl('[data-k=net][data-v="0"]');t.getElementById('go').click();await sleep(300); // la clave va integrada: no se pide
  console.log('look',tx('xggt'),'| view off?',t.getElementById('ggview').classList.contains('off'));cl('[data-gg=guess]');
  for(let k=0;k<3;k++){cl('[data-gg=go]');const m=t.querySelector('#geo .mqm.on');m.getBoundingClientRect=()=>({left:0,top:0,width:1000,height:400});m.dispatchEvent(new T.MouseEvent('click',{bubbles:true,clientX:510+k*10,clientY:120}));cl('[data-gg=ok]')}
  await sleep(30);console.log('reveal',tx('xggt'),'|',tx('xggg').slice(-120));cl('[data-gg=next]');await sleep(300);console.log('r2',tx('xggn'),tx('xggt'));

@@ -43,6 +43,10 @@ salvo imágenes, fuentes y mapas.
 - **Dímelo sin cantar** (`sincantar`, `S.lc`): una voz lee la canción y se responde con pulsador. Canciones en `LCD` `[grupo, título, autor, pista 1, pista 2, 'L'?]`.
   Solo las populares de dominio público (`'L'`) citan la letra; en las demás la pista la cuenta con otras palabras. **No añadir letras con derechos.** Prueba: `tests/sincantar.js`.
   Al descubrirla suena la muestra de iTunes de la grabación elegida en `LCI` (título → trackId); si no está, se busca por título.
+- **Los nueve de diciembre de 2026** (código seguido tras Dímelo sin cantar; todos usan `TGK`/`tgClock`; prueba `tests/nuevos2.js`):
+  Habla al revés (`reves`, `S.rv`; graba con `MediaRecorder`, los audios solo viven en `RVA`: **ni se guardan ni se envían**), Desactivad la bomba (`bomba`, `S.bo`; cada módulo de `BOG` inventa su manual `man` y su solución `sol`, que nunca va a los móviles), El sombrero (`sombrero`, `S.sm`, mínimo 4),
+  El reloj interno (`reloj`, `S.ri`; cada móvil mide su tiempo), El tesoro de casa (`tesoro`, `S.te`, retos en `TED`), Estatuas (`estatuas`, `S.et`), Historias encadenadas (`historias`, `S.hs`), La isla (`isla`, `S.is`, reglas en `ISR`) y El amigo invisible (`amigo`, `S.am`; sin puntos, fuera de veladas y ruleta: `GK` y `auList`).
+  Ayudantes: `data-jt1="accion:valor"` y `data-jt1t="accion:idInput"` (el móvil envía una sola vez por `qid`), `nwIn` (campo de texto en la tablet que no se pierde al abrir el menú), `r.mudo` (reloj sin tictac final) y `nwQuiet` (sin música de fondo).
 
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
@@ -62,8 +66,8 @@ npm install          # instala jsdom
 npm test             # arranque de todos los juegos en modo tablet + todos con 3 móviles simulados
 node tests/<archivo>.js
 ```
-- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista) salen como «FALLO» en este test: es esperado.
-- `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo necesita 4 jugadores y sale «FALLO» con 3: es esperado.
+- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas) salen como «FALLO» en este test: es esperado.
+- `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo y El sombrero necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
 - `inicio.js`: menú de juegos (buscador, filtros, contador de jugadores, ventanas, ficha y arranque).
@@ -75,7 +79,7 @@ node tests/<archivo>.js
 
 ## Servicios externos
 - **Música** (Adivina la canción, ¡Cántala!, Dímelo sin cantar): vistas previas oficiales de 30 s de la API de búsqueda de iTunes (`itunes.apple.com/search`, sin clave). Nunca reproducir letras de canciones.
-- **Geo 360**: fotos de Mapillary (API Graph + MapillaryJS 4.1.2 desde unpkg). Necesita un *Client Token* gratuito (`MLY|…`) que el usuario guarda en el juego (`localStorage 'juegos-mly'`). Mantener la atribución del visor (licencia CC BY-SA).
+- **Geo 360**: fotos de Mapillary (API Graph + MapillaryJS 4.1.2 desde unpkg). El *Client Token* del proyecto va integrado en `MLYK` (es público, de solo lectura). Si alguien guarda otro en el juego (`localStorage 'juegos-mly'`) se usa ese y, si falla, se borra y se vuelve al integrado. Mantener la atribución del visor (licencia CC BY-SA).
   `ggFind()` pide 6 zonas pequeñas a la vez (`limit` bajo, 7 s por tanda, 3 tandas): las zonas grandes en ciudades densas tardan o fallan. La clave mala llega como error 190 con estado 400 o 500, no 401.
 - **Mapas**: `img/mapa-mundo.svg` y `img/mapa-espana.svg`, generados de Natural Earth (dominio público) con `tools/mapas.py`. Si cambias el SVG de España, actualiza `MPES` en el JS (proyección y recuadro de Canarias).
 - **Red**: PeerJS 1.5.4 y qrcodejs 1.0.0 por CDN.
@@ -95,6 +99,6 @@ haz commit y `git push`: Pages se reconstruye en un minuto. `og:image` ya apunta
 Si algo «sigue fallando» tras publicar, recarga la web en todos los dispositivos (pueden tener la versión anterior abierta).
 
 ## Ideas pendientes (propuestas y no hechas)
-Time's Up, El reloj interno, Habla al revés, La isla, Historias encadenadas, Mímica, Conecta 4 por equipos,
-Pack de Navidad, sorteo del amigo invisible, modo Nochevieja, modo daltónico, compartir el podio como imagen,
+Mímica, Conecta 4 por equipos,
+Pack de Navidad, modo Nochevieja, modo daltónico, compartir el podio como imagen,
 perfiles de familia con estadísticas, editor de contenido propio, copia de seguridad (exportar e importar), modo clase, versión en inglés.
