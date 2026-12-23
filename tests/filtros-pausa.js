@@ -11,11 +11,6 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const vis=d=>[...d.querySelectorAll('section')].filter(s=>!s.classList.contains('hide')).map(s=>s.id);
 (async()=>{const T=mk();await sleep(300);const t=T.document;const tx=id=>t.getElementById(id).textContent.replace(/\s+/g,' ');
  t.getElementById('cvgo').click();
- console.log('fil',tx('gfil'));t.querySelector('[data-f=farol]').click();console.log('visible farol',[...t.querySelectorAll('.games .gcard:not(.hidef) h2')].map(h=>h.textContent).join(', '));
- t.querySelector('[data-f=peques]').click();console.log('peques',[...t.querySelectorAll('.games .gcard:not(.hidef) h2')].map(h=>h.textContent).join(', '));t.querySelector('[data-f=all]').click();
- console.log('meta',t.querySelector('[data-game=lobo] .gmeta').textContent);
- t.getElementById('wizb').click();t.querySelector('[data-wt="20"]').click();t.querySelector('[data-wk="1"]').click();t.getElementById('wzgo').click();console.log('wiz',[...t.querySelectorAll('#wres h3')].map(h=>h.textContent).join(', '));
- t.querySelector('#wres [data-wg]').click();await sleep(20);console.log('after wiz',[...t.querySelectorAll('section')].filter(x=>!x.classList.contains('hide')).map(x=>x.id));
  t.querySelector('#setup [data-a],[data-menu]');
  // pause in rosco
  T.document.querySelector('#setup button.ghost')&&0;

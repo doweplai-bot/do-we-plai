@@ -22,7 +22,8 @@ salvo imágenes, fuentes y mapas.
 
 - **Estado global `S`** (const). `S.screen`: `home | setup | lobby | play | roulette | join`. `S.game` = clave del juego.
 - **Pantallas**: `<section id="<clave>" class="play hide">` por juego; `#home`, `#setup`, `#zlobby`, `#zjoin`, `#roul`.
-- **Menú**: tarjetas `.gcard[data-game]` en `#home .games`. Datos de cada juego en `META` (categorías, jugadores mín/máx, minutos, edad) y `OPTS` (título, `sub`, reglas `how`, `groups` de opciones, `min` jugadores).
+- **Menú**: el catálogo son las tarjetas `.gcard[data-game]` de `#home .games`, que no se ven: `renderMenu()` saca de ellas el juego destacado (`#hero`), las filas por categorías (`#hrows`) y la ficha de cada juego (`#gsh`). Datos de cada juego en `META` (categorías, jugadores mín/máx, minutos, edad) y `OPTS` (título, `sub`, reglas `how`, `groups` de opciones, `min` jugadores).
+  Filtros en `HF` (tiempo y peques, `localStorage 'juegos-filtro'`) y nº de jugadores. Jugadores, ajustes y velada se abren en ventanas `.sheet` (`shOpen(id)`): `#shp`, `#shc`, `#shn`.
 - **Modo con móviles** (`S.zn=true`): la tablet es anfitriona y difunde `gState()` cada 400 ms; los móviles envían `act(a,{...})`, que llega a `onAct(i,d)`.
   - Dentro de Claude usa `claude.use('room')`; fuera (GitHub Pages) usa PeerJS (id `juegosenfamilia-concurso-<CÓDIGO>`).
   - **Cuidado:** `gState()` ya usa las claves `g`, `code`, `ph`, `players`, `ov`, `paused`… El objeto que devuelve cada `stX()` no puede usar esas claves (un `g:` rompió Sopa de letras).
@@ -54,6 +55,7 @@ node tests/<archivo>.js
 - `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo necesita 4 jugadores y sale «FALLO» con 3: es esperado.
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
+- `inicio.js`: menú de juegos (filtros, contador de jugadores, ventanas, ficha y arranque).
 - El resto prueban partidas concretas. `cancion.js`, `cantala.js` y `geo.js` simulan Apple Music y Mapillary con datos falsos.
 - jsdom no tiene canvas ni audio: los avisos «Not implemented» son normales.
 - Para ver la interfaz de verdad, abre `index.html` en Chrome (o sírvela con `npx serve .`).
