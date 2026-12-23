@@ -110,9 +110,6 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 .opts button{background:rgba(255,255,255,.12);padding:10px 18px;font-weight:800}
 .opts button[aria-pressed=true]{background:var(--yel);color:var(--cink)}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.how{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
-.how div{background:var(--card);color:var(--cink);border-radius:18px;padding:16px;font-weight:600}
-.how b{display:block;font:400 24px "Lilita One",sans-serif;color:var(--red)}
 .big{font-size:26px;padding:16px 40px;font-family:"Lilita One",sans-serif;font-weight:400}
 </style>
 <style>
@@ -452,7 +449,6 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 <section id="setup" class="page hide">
   <div class="row"><button class="ghost" id="back">← Juegos</button></div>
   <header><h1 id="stitle"></h1><p class="sub" id="ssub"></p></header>
-  <div class="how" id="how"></div>
   <div class="panel" id="sopts"></div>
   <div class="row"><button class="btn big" id="go">¡A jugar!</button><span id="gowarn" style="font-weight:800"></span></div>
 </section>
@@ -1635,7 +1631,6 @@ const OPTS={
 function renderSetup(){
   const o=OPTS[S.game],cfg=CFG();
   $('stitle').textContent=o.title;$('ssub').textContent=o.sub;
-  $('how').innerHTML=o.how.map(([b,t])=>`<div><b>${b}</b>${t}</div>`).join('');
   $('sopts').innerHTML=o.groups.map(([h,k,opts],gi)=>`<h2${gi?' style="margin-top:20px"':''}>${h}</h2><div class="opts">${opts.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${cfg[k]==v}">${l}</button>`).join('')}</div>`).join('');
   const few=!CFG().net&&S.players.length<o.min;$('gowarn').textContent=few?`Hacen falta al menos ${o.min} jugadores (añádelos en el menú de juegos).`:'';$('go').disabled=few;$('go').style.opacity=few?.5:1;
 }
