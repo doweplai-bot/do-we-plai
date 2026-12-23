@@ -36,6 +36,10 @@ salvo imágenes, fuentes y mapas.
 
 - **Juegos de mesa** (Colorines `co`, Dominó `dn`, Enlaza `en`, Conquista `tq`): un objeto `r` por partida (`TGK`), reloj común `tgClock` que se congela con pausa y menú, y botones `data-jtg="accion:valor"` (envía) o `data-jtl` (selección local) en el móvil. Conquista usa las preguntas `DAQ` de ¡Dale al botón!
 
+- **¿Verdad o mito?** (`mito`, `S.vm`): frases en `VMD` `[nivel, 1/0, frase, explicación]`; usa también `TGK`/`tgClock`. Prueba: `tests/mito.js`.
+- **El monstruo a trozos** (`monstruo`, `S.mn`), **La línea del tiempo** (`linea`, `S.lt`, sucesos en `LTD` `[nivel, año, texto, emoji]`), **Zoom** (`zoom`, `S.zo`, dibujos en `ZOD`)
+  y **La orquesta** (`orquesta`, `S.oq`, instrumentos en `OQI`; el instrumento `k` es del jugador `k % n`) usan también `TGK`/`tgClock`. Prueba: `tests/nuevos.js`.
+
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
 1. Tarjeta `.gcard` en `#home` + clase de color `.gNN` + imagen `img/<clave>.webp`.
@@ -83,6 +87,6 @@ haz commit y `git push`: Pages se reconstruye en un minuto. `og:image` ya apunta
 Si algo «sigue fallando» tras publicar, recarga la web en todos los dispositivos (pueden tener la versión anterior abierta).
 
 ## Ideas pendientes (propuestas y no hechas)
-Time's Up, El reloj interno, Habla al revés, La isla, ¿Verdad o mito?, Historias encadenadas, Mímica, Conecta 4 por equipos,
+Time's Up, El reloj interno, Habla al revés, La isla, Historias encadenadas, Mímica, Conecta 4 por equipos,
 Pack de Navidad, sorteo del amigo invisible, modo Nochevieja, modo daltónico, compartir el podio como imagen,
 perfiles de familia con estadísticas, editor de contenido propio, copia de seguridad (exportar e importar), modo clase, versión en inglés.

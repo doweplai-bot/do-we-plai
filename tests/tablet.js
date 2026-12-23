@@ -6,7 +6,7 @@ function mkPeer(){return class{constructor(id){this.id=id||'anon'+Math.random();
  connect(id){const t=bus.get(id);const a=Em(),b=Em();const A={open:false,on:a.on,send:d=>setTimeout(()=>b.emit('data',JSON.parse(JSON.stringify(d))),1)};const B={open:false,on:b.on,send:d=>setTimeout(()=>a.emit('data',JSON.parse(JSON.stringify(d))),1)};
   setTimeout(()=>{t._em.emit('connection',B);setTimeout(()=>{A.open=B.open=true;a.emit('open');b.emit('open')},2)},2);return A}destroy(){}}}
 let errs=[];
-const mk=()=>new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){w.Peer=mkPeer();w.QRCode=function(){};w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push(e.message+' @'+e.lineno));w.console.error=(...a)=>errs.push(a.join(' '))}}).window;
+const mk=()=>new JSDOM(html,{runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){w.HTMLCanvasElement.prototype.getContext=()=>null;w.Peer=mkPeer();w.QRCode=function(){};w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push(e.message+' @'+e.lineno));w.console.error=(...a)=>errs.push(a.join(' '))}}).window;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const vis=d=>[...d.querySelectorAll('section')].filter(s=>!s.classList.contains('hide')).map(s=>s.id);
 (async()=>{
@@ -21,6 +21,7 @@ const vis=d=>[...d.querySelectorAll('section')].filter(s=>!s.classList.contains(
    go.click();await sleep(60);const v=vis(t);const sec=t.getElementById(g);
    const ok=v.includes(g)&&sec.textContent.trim().length>40&&!errs.length;
    console.log(`  ${n}j ${g}: ${ok?'OK':'FALLO'} visible=${v} ${errs.join('|')}`);
+   if(vis(t).includes('zlobby')){t.getElementById('zlback').click();t.getElementById('back').click()} // sala de móviles: volver con los jugadores de antes
    // back to home via menu
    const m=[...t.querySelectorAll('[data-menu]')].find(b=>!b.closest('.hide'));if(m){m.click();t.querySelector('#ovb [data-a=home]')?.click()}
    t.getElementById('ov').classList.contains('hide')||t.querySelector('#ovb [data-a=home]')?.click();
