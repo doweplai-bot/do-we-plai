@@ -80,7 +80,7 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 @media (max-width:720px){#velb{flex-wrap:wrap;gap:8px 14px;padding:12px 16px 16px;margin-top:12px}#velb .vlogo{width:84px;height:84px}#velb .row{flex:1 1 100%;gap:8px}#velb .btn,#velb .ghost{flex:1 1 auto}}
 #hctl{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch;padding-top:4px;padding-bottom:16px}.hnl{display:flex;flex-direction:column;align-items:center;min-width:78px;line-height:1}.hnl small{font-size:14px;font-weight:800;margin-top:2px}
 @media (min-width:721px) and (max-width:899px){#hnum,#hk{flex:1 1 auto}#hnum{justify-content:space-between}#htime{order:1;flex:1 1 100%}#velb .row{flex-direction:column;align-items:stretch;gap:8px}}
-#hero.g2 .btn,#hero.g8 .btn,#hero.g31 .btn{background:var(--cink);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}#hcred{display:block;margin-top:44px;padding-top:22px;padding-bottom:max(26px,env(safe-area-inset-bottom));border-top:2px solid var(--bg2);text-align:center;font-weight:700;font-size:15px}#hcred small{display:block;max-width:64ch;margin:8px auto 0;font-size:13px;font-weight:600;line-height:1.45;opacity:.75;text-wrap:balance}#hcred b{font:400 17px "Lilita One",sans-serif;color:var(--yel)}#hcred p{margin:0}
+#hero.g2 .btn,#hero.g8 .btn,#hero.g31 .btn{background:var(--cink);color:#fff;box-shadow:0 5px 0 rgba(0,0,0,.35)}#hcred{display:flex;align-items:center;justify-content:space-between;gap:12px 40px;margin-top:44px;padding-top:22px;padding-bottom:max(26px,env(safe-area-inset-bottom));border-top:2px solid var(--bg2);font-weight:700;font-size:15px}#hcred p{flex:none}#hcred small{max-width:72ch;text-align:right;font-size:13px;font-weight:600;line-height:1.45;opacity:.75;text-wrap:balance}@media (max-width:720px){#hcred{gap:16px;align-items:flex-start}#hcred p{flex:0 1 38%;line-height:1.35}#hcred small{flex:1;font-size:11.5px}}#hcred b{font:400 17px "Lilita One",sans-serif;color:var(--yel)}#hcred p{margin:0}
 @media (min-width:900px){#hero>div{padding:22px 24px}#hero h2{font-size:clamp(28px,3.6vw,50px)}#htwo{display:grid;grid-template-columns:minmax(0,2.3fr) minmax(0,1fr);gap:16px}#velb{flex-direction:column;justify-content:center;text-align:center;gap:8px;margin:0;padding:16px}#velb .vt{flex:none}#velb .vlogo{width:92px;height:92px}#velb p{font-size:16px}#velb .row{justify-content:center}}
 #hctl>div,#hk{background:var(--bg2);border-radius:20px;min-height:64px;display:flex;align-items:center;padding:6px}
 #hnum{gap:4px}#hpl{background:none;display:flex;align-items:center;min-height:48px;padding:0 8px 0 4px}
@@ -97,6 +97,9 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 .sheet{position:fixed;inset:0;z-index:55;background:rgba(5,8,30,.78);display:grid;place-items:center;padding:16px}
 .sheet>div{background:var(--bg2);border-radius:26px;width:100%;max-width:640px;max-height:92dvh;overflow:auto;overscroll-behavior:contain;padding:20px;display:grid;gap:14px}
 .sheet .shh{display:flex;align-items:center;justify-content:space-between;gap:12px}.sheet .shh h2{font-size:32px;color:var(--yel)}
+/* ajustes: compactos para verse enteros sin deslizar */#shc>div{padding:14px 16px;gap:10px}#shc .shh h2{font-size:26px}#shc .panel{padding:12px 14px;border-radius:18px}#shc .panel h2{font-size:20px;margin-bottom:7px}#shc .opts button{flex:1 1 130px;min-height:46px;padding:6px 10px;line-height:1.15}#shc #difsel button{flex:1 1 80px}#shc #difsel span{flex:1 1 100%;font-size:14px}#shc p{font-size:14px;line-height:1.35;margin-top:6px!important}@media (max-height:560px) and (min-width:640px){#shc>div{max-width:900px;grid-template-columns:1fr 1fr;align-items:start}#shc .shh{grid-column:1/-1}#shc .panel h2{font-size:18px;margin-bottom:5px}#shc>div{padding:8px 14px;gap:8px}#shc .panel{padding:8px 12px}#shc .opts button{min-height:42px}#shc p{font-size:13px}}
+body.big .sheet>div{max-height:calc(92dvh/1.2)}
+/* opciones de un juego: el mismo dibujo de la ficha y «¡A jugar!» fijo abajo */#setup{gap:14px;padding-top:16px;padding-bottom:0}.sthd{display:flex;align-items:center;gap:24px}.sthd img{width:min(300px,34vw);height:clamp(96px,22vh,188px);object-fit:cover;border-radius:22px;flex:none}#setup .panel{padding:16px 18px}#setup .panel h2{font-size:22px;margin-bottom:8px}#sopts{display:grid;gap:14px 28px}@media (min-width:721px){#sopts{grid-template-columns:1fr 1fr}}@media (min-width:721px) and (min-height:760px){#setup .stgo{background:none}}.stgo{position:sticky;bottom:0;background:linear-gradient(transparent,var(--bg) 14px);padding:10px 0 max(16px,env(safe-area-inset-bottom));margin:0}@media (max-width:720px){#setup{padding-left:14px;padding-right:14px;gap:12px}.sthd{flex-direction:column;align-items:stretch;gap:10px}.sthd img{width:100%;height:clamp(90px,19vh,160px)}.stgo .btn{flex:1}}
 #gsh>div{max-width:560px;padding:0;gap:0}/* la imagen cede altura y los botones (.gf) quedan siempre a la vista */#gsh img{width:100%;height:clamp(90px,26vh,250px);object-fit:cover;display:block}#gsh .gb{padding:16px 20px 0;display:grid;gap:12px}#gsh .shh h2{font-size:28px}#gsh p{margin:0;font-weight:700;font-size:17px;line-height:1.35}#gsh h3{font:400 19px "Lilita One",sans-serif;margin:0 0 6px}#gsh .opts{gap:8px}#gsh .opts button{flex:1 1 140px;min-height:50px;padding:6px 10px;line-height:1.15}#gsh .gf{position:sticky;bottom:0;background:var(--bg2);margin:0 -20px;padding:10px 20px max(16px,env(safe-area-inset-bottom));gap:10px}#gsh .gf .ghost{padding:10px 16px}@media (max-width:720px){#gsh>div{padding-bottom:0}#gsh .gf{gap:8px}#gsh .gf .btn{flex:1 1 100%}#gsh .gf .ghost{flex:1}}@media (max-width:720px) and (max-height:720px){#gsh img{height:calc(92dvh - 505px);min-height:56px}#gsh .gb{gap:9px;padding-top:12px}#gsh p{font-size:16px}#gsh .gf{padding-top:6px;padding-bottom:12px}#gsh .gf .btn{padding:9px 24px}}@media (max-height:480px){#gsh img{display:none}#gsh .gf .btn{flex:0 1 auto;padding:8px 24px}}
 @media (max-width:720px){
  .htop{gap:8px}.hlogo{flex-direction:column;align-items:flex-start;gap:3px}.hlogo p{font-size:11px;line-height:1.2}.htop h1{font-size:23px}.htop button{min-width:46px;min-height:46px;padding:0 14px}.htop .lg{display:none}.htop .mv{display:inline}
@@ -184,6 +187,7 @@ em.ai{font-style:normal;display:inline-block;padding:0 .02em 0 0;margin:0 -.02em
 <div id="pausem" class="hide" role="dialog" aria-label="Pausa"><div><div style="font-size:80px;line-height:1">⏸</div><h2>Partida en pausa</h2><p>El tiempo está parado. Cuando estéis listos, seguimos.</p><button class="btn big" id="pzgo">▶ Continuar</button><div class="row" style="justify-content:center"><button class="ghost" id="pzhelp">Ver reglas</button><button class="ghost" id="pzmenu">Salir al menú</button></div></div></div>
 <style>#pausem{position:fixed;inset:0;z-index:58;background:rgba(5,8,30,.88);backdrop-filter:blur(6px);display:grid;place-items:center;text-align:center;padding:20px}#pausem>div{display:grid;gap:14px;justify-items:center}#pausem h2{font-size:clamp(40px,7vw,70px);color:var(--yel)}#pausem p{font-weight:800;font-size:20px;margin:0}
 body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media (max-width:720px){body.big #home.page{zoom:1.08}body.big .htop h1{font-size:21px}}body.big .page,body.big .sheet>div,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big #setup{zoom:1.2}body.big .play .side{zoom:1.15}body.big .play .stage{zoom:1.08}
+@media (max-width:720px),(max-height:700px){body.big #shc>div,body.big #gsh>div{zoom:1.06;max-height:calc(94dvh/1.06)}body.big #shc p{font-size:15px}body.big #shc .opts button{font-size:17px}}@media (max-width:720px) and (max-height:600px),(max-height:400px){#shc>div{padding:8px 12px;gap:7px}#shc .panel{padding:8px 11px}#shc .panel h2{font-size:18px;margin-bottom:4px}#shc .opts button{min-height:42px}#shc p,body.big #shc p{font-size:13px;line-height:1.25;margin-top:4px!important}}
 .jback2{background:rgba(255,210,63,.14);border:2px solid var(--yel);color:#fff;border-radius:18px;padding:12px 16px;font-weight:800;font-size:17px;cursor:pointer;text-align:left}
 .gmeta{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.gmeta span{background:rgba(0,0,0,.14);border-radius:99px;padding:3px 10px;font-size:13px;font-weight:800}
 </style>
@@ -423,12 +427,12 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
   <div class="panel">
     <h2>Dificultad de todos los juegos</h2>
     <div class="opts" id="difsel"></div>
-    <p style="margin:8px 0 0;opacity:.85">Cambia a la vez el nivel de preguntas, palabras y sílabas. Luego puedes ajustar cada juego en sus opciones.</p>
+    <p style="margin:8px 0 0;opacity:.85">Cambia el nivel de todos a la vez. Luego puedes ajustar cada juego en sus opciones.</p>
   </div>
   <div class="panel">
     <h2>Ambiente de concurso</h2>
     <div class="opts"><button id="fxm" aria-pressed="false">Música de fondo</button><button id="fxs" aria-pressed="true">Tambores y aplausos</button></div>
-    <h2 style="margin-top:16px">Letra y voz</h2><div class="opts"><button id="fxb" aria-pressed="false">Letra grande</button><button id="fxr" aria-pressed="false">Leer las preguntas en voz alta</button></div><p style="margin:8px 0 0;opacity:.85">Más fácil para los abuelos, con la tablet lejos o para peques que aún no leen. En cada juego de preguntas también tienes el botón 🔈 Leer.</p>
+    <h2 style="margin-top:12px">Letra y voz</h2><div class="opts"><button id="fxb" aria-pressed="false">Letra grande</button><button id="fxr" aria-pressed="false">Leer las preguntas en voz alta</button></div><p style="margin:8px 0 0;opacity:.85">Para los abuelos, con la tablet lejos o para peques que aún no leen. En los juegos de preguntas también tienes el botón 🔈 Leer.</p>
   </div>
 </div></div>
 <div id="shn" class="sheet hide" role="dialog" aria-modal="true" aria-label="Resultados"><div>
@@ -448,9 +452,9 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 
 <section id="setup" class="page hide">
   <div class="row"><button class="ghost" id="back">← Juegos</button></div>
-  <header><h1 id="stitle"></h1><p class="sub" id="ssub"></p></header>
+  <header class="sthd"><img id="simg" alt=""><div><h1 id="stitle"></h1><p class="sub" id="ssub"></p></div></header>
   <div class="panel" id="sopts"></div>
-  <div class="row"><button class="btn big" id="go">¡A jugar!</button><span id="gowarn" style="font-weight:800"></span></div>
+  <div class="row stgo"><button class="btn big" id="go">¡A jugar!</button><span id="gowarn" style="font-weight:800"></span></div>
 </section>
 
 <style>
@@ -1074,18 +1078,24 @@ body.tv #teambar{font-size:26px}
 #zjoin .jhead p{margin:0;font-weight:700;opacity:.85}
 #zjoin .jcard2{background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.14);border-radius:26px;padding:18px;display:grid;gap:16px}
 #zjoin .jf{display:grid;gap:6px}
-#zjoin .jf>span{font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#c9d4ff}
+#zjoin .jf>small{font-weight:700;opacity:.75}#zjoin .jf>span,#zjoin .jf>label{font-weight:800;font-size:15px;letter-spacing:.06em;text-transform:uppercase;color:#c9d4ff}
 #zjoin input{width:100%;box-sizing:border-box}
 #zjc{text-align:center;font:400 40px/1 "Lilita One",sans-serif!important;letter-spacing:.45em;padding-left:.45em!important;text-transform:uppercase;min-height:68px!important}
 #zjc::placeholder{color:#c8cbe0;letter-spacing:.45em}
 #zjn::placeholder{color:#9a9db8;font-weight:700}
-#zjoin .jav{display:flex;align-items:center;gap:14px;background:rgba(0,0,0,.18);border-radius:18px;padding:10px}
-#zjoin .jav1{width:64px;height:64px;border-radius:50%;border:3px solid var(--yel);background:#fff;font-size:36px;cursor:pointer;flex:none;padding:0}
-#zjoin .jav b{display:block;font-size:20px}#zjoin .jav small{font-weight:700;opacity:.75}
+#zjoin .jav{display:flex;align-items:center;gap:10px}
+#zjoin .jav1{width:58px;height:58px;border-radius:50%;border:3px solid var(--yel);background:#fff;font-size:36px;cursor:pointer;flex:none;padding:0}
+#zjoin .jav input{flex:1;min-width:0}
 #zjerr{margin:0;min-height:1.2em;text-align:center;font-weight:800;color:var(--yel)}
 #zjoin .jback{background:none;border:0;color:#fff;font-weight:800;font-size:16px;opacity:.8;cursor:pointer;padding:6px}
 #zjoin input{font:800 22px Nunito,sans-serif;border-radius:14px;border:0;padding:12px 16px;min-height:52px;background:#fff;color:var(--cink)}
 #zjc{text-transform:uppercase;letter-spacing:.3em;font-family:"Lilita One";font-size:34px!important;text-align:center}
+/* que quepa entera sin deslizar: compacta y, en apaisado bajo, en dos columnas */
+#zjoin .f{gap:12px}#zjoin .jcard2{padding:14px 16px;gap:12px}#zjoin .jhead h1{font-size:clamp(32px,9vw,44px)}#zjoin .wifitip{margin:0;font-size:14px}
+@media (max-height:700px){#zjoin{padding:8px 14px}#zjoin .f{gap:8px}#zjoin .jhead{gap:3px}#zjoin .jk2{display:none}#zjoin .jhead h1{font-size:30px}#zjoin .jhead p{font-size:14px}#zjoin .wifitip{font-size:13px;padding:6px 10px}#zjoin .jcard2{padding:10px 14px;gap:8px}#zjc{min-height:54px!important;font-size:30px!important}#zjoin .jf{gap:4px}#zjoin .jf>span,#zjoin .jf>label{font-size:13px}#zjgo{padding:10px 24px;font-size:24px}#zjoin .jback{padding:2px}}
+@media (max-height:520px) and (min-width:600px){#zjoin .f{max-width:880px;grid-template-columns:1fr 1fr;gap:6px 18px;align-items:center}#zjoin .jcard2{grid-column:1;grid-row:1/7}#zjoin .f>:not(.jcard2){grid-column:2}}
+@media (max-height:570px){#zjoin .jhead p{display:none}#zjoin .f{gap:6px}#zjoin .jcard2{padding:8px 12px;gap:6px}#zjoin .jback2{padding:7px 14px}}
+body.big #zjoin{min-height:calc(100dvh/1.2)}@media (max-width:720px),(max-height:900px){body.big #zjoin:has(#zjplay.hide){zoom:1.04;min-height:calc(100dvh/1.04)}}
 #zjhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
 #zjhead b{font:400 26px "Lilita One";color:var(--yel)}
 #zjbody{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
@@ -1123,8 +1133,7 @@ body.tv #teambar{font-size:26px}
     <p class="wifitip">📶 <b>Consejo:</b> conéctate a la misma wifi que la tablet. La conexión será más rápida y fiable.</p>
     <div class="jcard2">
       <label class="jf"><span>Código de la sala</span><input id="zjc" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" inputmode="text" spellcheck="false"></label>
-      <label class="jf"><span>Tu nombre</span><input id="zjn" maxlength="14" autocomplete="off" placeholder="¿Cómo te llamas?"></label>
-      <div class="jf"><span>Tu avatar</span><div class="jav"><button id="zjavb" class="jav1" aria-label="Cambiar avatar">🦊</button><div><b id="zjprev">Así te verán</b><small>Toca el avatar para cambiarlo</small></div></div></div>
+      <div class="jf"><label for="zjn">Tu nombre y tu avatar</label><div class="jav"><button id="zjavb" class="jav1" aria-label="Cambiar avatar">🦊</button><input id="zjn" maxlength="14" autocomplete="off" placeholder="¿Cómo te llamas?"></div><small>Toca el avatar para cambiarlo</small></div>
       <div id="zjav" class="hide"></div>
     </div>
     <button class="jback2 hide" id="zjlast"></button>
@@ -1630,8 +1639,8 @@ const OPTS={
 };
 function renderSetup(){
   const o=OPTS[S.game],cfg=CFG();
-  $('stitle').textContent=o.title;$('ssub').textContent=o.sub;
-  $('sopts').innerHTML=o.groups.map(([h,k,opts],gi)=>`<h2${gi?' style="margin-top:20px"':''}>${h}</h2><div class="opts">${opts.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${cfg[k]==v}">${l}</button>`).join('')}</div>`).join('');
+  $('simg').src=GCB[S.game].img;$('stitle').textContent=o.title;$('ssub').textContent=o.sub;
+  $('sopts').innerHTML=o.groups.map(([h,k,opts])=>`<div class="sg"><h2>${h}</h2><div class="opts">${opts.map(([v,l])=>`<button data-k="${k}" data-v="${v}" aria-pressed="${cfg[k]==v}">${l}</button>`).join('')}</div></div>`).join('');
   const few=!CFG().net&&S.players.length<o.min;$('gowarn').textContent=few?`Hacen falta al menos ${o.min} jugadores (añádelos en el menú de juegos).`:'';$('go').disabled=few;$('go').style.opacity=few?.5:1;
 }
 $('sopts').onclick=e=>{const b=e.target.closest('[data-k]');if(!b)return;const cfg=CFG(),k=b.dataset.k;cfg[k]=isNaN(+b.dataset.v)?b.dataset.v:+b.dataset.v;renderSetup();saveCfg()};
@@ -2063,12 +2072,12 @@ try{JS.id=localStorage.getItem('juegos-pid')||'';if(!JS.id){JS.id='p'+Math.rando
 $('tojoin').onclick=()=>{S.screen='join';render()};
 $('zjlast').onclick=()=>{const b=$('zjlast');$('zjc').value=b.dataset.c;$('zjn').value=b.dataset.n;if(AVS.includes(b.dataset.a))JS.av=b.dataset.a;$('zjgo').click()};
 $('zjavb').onclick=()=>avOpen('Elige tu avatar',JS.av,a=>{JS.av=a;renderJoin()});
-$('zjn').addEventListener('input',()=>{const nn=$('zjn').value.trim();$('zjprev').textContent=nn?JS.av+' '+nn:'Así te verán'});
+
 $('zjc').addEventListener('input',()=>{const v=$('zjc').value.toUpperCase().replace(/[^A-ZÑ]/g,'').slice(0,4);if(v!==$('zjc').value)$('zjc').value=v});
 $('zjback').onclick=()=>{JS.want='';clearTimeout(JS.rt);netClose();S.screen='home';render()};
 function renderJoin(){
   try{const L=JSON.parse(localStorage.getItem('juegos-last')||'null');const ok=L&&Date.now()-L.t<6*3600e3&&!JS.st;$('zjlast').classList.toggle('hide',!ok);if(ok){$('zjlast').innerHTML=`↩ Volver a la sala <b>${esc(L.code)}</b> como ${esc(L.av||'')} <b>${esc(L.name)}</b>`;$('zjlast').dataset.c=L.code;$('zjlast').dataset.n=L.name;$('zjlast').dataset.a=L.av||''}}catch(e){}
-  if($('zjavb')){if(!JS.av){try{JS.av=localStorage.getItem('juegos-av')||''}catch(e){}if(!AVS.includes(JS.av))JS.av=AVS[Math.random()*AVS.length|0]}$('zjavb').textContent=JS.av;const nn=$('zjn').value.trim();$('zjprev').textContent=nn?JS.av+' '+nn:'Así te verán'}
+  if($('zjavb')){if(!JS.av){try{JS.av=localStorage.getItem('juegos-av')||''}catch(e){}if(!AVS.includes(JS.av))JS.av=AVS[Math.random()*AVS.length|0]}$('zjavb').textContent=JS.av}
   const on=!!JS.st&&!!NET;$('zjform').classList.toggle('hide',on);$('zjplay').classList.toggle('hide',!on);
   if(!$('zjn').value){try{$('zjn').value=localStorage.getItem('juegos-name')||''}catch(e){}}
   if(on)renderPad();
