@@ -88,7 +88,7 @@ body.tv #ov .box{animation:tvIn .5s cubic-bezier(.2,1.4,.4,1) both}
 .hrh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-top:26px;padding-bottom:10px}.hrh h2{font-size:26px}.hrh button{background:none;font-weight:800;font-size:16px;text-decoration:underline;text-underline-offset:4px;padding:0 4px;white-space:nowrap}
 .hrow{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x proximity;scroll-padding:0 clamp(14px,3vw,36px);padding-top:4px;padding-bottom:10px;scrollbar-width:none}.hrow::-webkit-scrollbar{display:none}.hrow .gv{flex:0 0 clamp(168px,22vw,250px);scroll-snap-align:start}
 .hall{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(150px,20vw,230px),1fr));gap:20px 16px}
-.hrow,.hall{align-items:start}.gv{background:none;text-align:left;padding:0;display:block;border-radius:18px}.gv img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block;background:var(--bg2)}.gv b{display:block;font:400 20px/1.1 "Lilita One",sans-serif;margin-top:9px}.gv span{position:relative;display:block}.gv.off img{filter:grayscale(1) brightness(.55)}.gv.off b{opacity:.7}.gv small{position:absolute;left:8px;bottom:8px;background:var(--cink);color:#fff;border-radius:99px;padding:4px 11px;font-size:14px;font-weight:800}.gv:active img{transform:scale(.97)}
+.hrow,.hall{align-items:start}.gv{background:none;text-align:left;padding:0;display:block;border-radius:18px}.gv img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:18px;display:block;background:var(--bg2)}.gv b{display:block;font:400 20px/1.1 "Lilita One",sans-serif;margin-top:9px}.gv span{position:relative;display:block}.gv.off img{filter:grayscale(.75) brightness(.7)}.gv.off b{opacity:.8}.hallb{margin-top:18px;background:var(--bg2);border-radius:99px;font-weight:800;padding:10px 22px;font-size:17px}.gv small{position:absolute;left:8px;bottom:8px;background:var(--cink);color:#fff;border-radius:99px;padding:4px 11px;font-size:14px;font-weight:800}.gv:active img{transform:scale(.97)}
 .sheet>div{scrollbar-width:thin}
 #gnone{font-weight:800;font-size:19px;padding-top:26px}
 .sheet{position:fixed;inset:0;z-index:55;background:rgba(5,8,30,.78);display:grid;place-items:center;padding:16px}
@@ -201,7 +201,7 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 <style>#autom{position:fixed;inset:0;z-index:61;background:rgba(5,8,30,.8);display:grid;place-items:center;padding:16px}#autom>div{background:#1c2766;border-radius:26px;padding:20px 20px 0;max-width:860px;width:100%;max-height:94dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;gap:12px}
 #auh{display:grid;gap:10px}.au2{display:flex;flex-wrap:wrap;gap:10px 28px}#autom #auc,#autom #aut,#autom #auq{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}#auc button,#aut button,#auq button{flex:none}#auc::-webkit-scrollbar,#aut::-webkit-scrollbar,#auq::-webkit-scrollbar{display:none}#autom b{font-size:18px}#autom .opts{margin-top:6px}#autom .opts button{padding:8px 15px}.aulh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
 #aug{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
-#aug button{background:none;padding:0;text-align:left;display:block;border-radius:14px;align-self:start}#aug span{position:relative;display:block}#aug img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;filter:brightness(.5)}#aug button:disabled img{filter:grayscale(1) brightness(.4)}
+#aug button{background:none;padding:0;text-align:left;display:block;border-radius:14px;align-self:start}#aug span{position:relative;display:block}#aug img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;filter:brightness(.5)}#aug button:disabled img{filter:grayscale(.8) brightness(.55)}
 #aug i{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:400 18px/1 "Lilita One",sans-serif;background:rgba(20,23,42,.75);border:3px solid #fff;color:#fff}#aug em{font:400 16px/1.15 "Lilita One",sans-serif;display:block;margin-top:6px}#aug small{position:absolute;left:6px;bottom:6px;background:var(--cink);border-radius:99px;padding:2px 9px;font-size:13px;font-weight:800}
 #aug [aria-pressed=true] img{filter:none;outline:4px solid var(--yel);outline-offset:-4px}#aug [aria-pressed=true] i{background:var(--yel);border-color:var(--cink);color:var(--cink)}#aug button:disabled{opacity:.75}
 .auf{position:sticky;bottom:0;background:#1c2766;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:12px 0 max(16px,env(safe-area-inset-bottom));font-weight:800}.auf .btn{font-size:22px;padding:12px 28px}.auf .btn:disabled{opacity:.45}#aus{flex:1 1 200px}
@@ -1488,8 +1488,9 @@ $('fxs').onclick=()=>{S.fx.sfx=!S.fx.sfx;if(S.fx.sfx)applause();renderHome();sav
 $('htro').onclick=()=>troOpen();
 /* nueva velada. w: 'az' (sorteo), 'man' (a mano) o 'lib' (sin lista); x: quitados del sorteo; s: elegidos a mano */
 const AU={w:'az',n:5,m:0,c:new Set(),t:99,k:0,x:new Set(),s:[]};
-const auList=()=>GCS.filter(({k})=>{const m=META[k],c=m[0].split(' ');return m[3]<=AU.t&&(!AU.k||m[4]<=6)&&(!AU.c.size||c.some(x=>AU.c.has(x)))}).sort((a,b)=>!!gOff(a)-!!gOff(b));
-const auPool=()=>AU.w==='man'?AU.s.filter(k=>!gOff(GCB[k])):auList().filter(g=>!gOff(g)&&!AU.x.has(g.k)).map(g=>g.k);
+const auWhy=g=>gOff(g)||gSoft(g.k,AU.t,AU.k);
+const auList=()=>GCS.filter(({k})=>{const m=META[k],c=m[0].split(' ');return !AU.c.size||c.some(x=>AU.c.has(x))}).sort((a,b)=>!!auWhy(a)-!!auWhy(b));
+const auPool=()=>AU.w==='man'?AU.s.filter(k=>!gOff(GCB[k])):auList().filter(g=>!auWhy(g)&&!AU.x.has(g.k)).map(g=>g.k);
 const auB=(k,v,l,on)=>`<button data-${k}="${v}" aria-pressed="${!!on}">${l}</button>`;
 function auPaint(){const man=AU.w==='man',lib=AU.w==='lib',L=auList(),P=auPool(),n=man?P.length:Math.min(AU.n,P.length),a=document.activeElement,fk=a&&a.closest('#autom')&&[...a.attributes].find(x=>x.name.startsWith('data-'));
   $('auw').classList.toggle('hide',!S.night.games);$('auh').classList.toggle('hide',lib);$('aunw').classList.toggle('hide',man);
@@ -1499,8 +1500,8 @@ function auPaint(){const man=AU.w==='man',lib=AU.w==='lib',L=auList(),P=auPool()
   $('auc').innerHTML=auB('ac','','Todos',!AU.c.size)+GORD.map(c=>auB('ac',c,GCAT[c],AU.c.has(c))).join('');
   $('aut').innerHTML=TT.map(([v,l])=>auB('at',v,l,AU.t===v)).join('')+auB('ak',1,'👶 Con peques',AU.k);
   $('aulh').textContent=man?(P.length?`Elegidos: ${P.length}`:'Elegid los juegos'):`Entran en el sorteo: ${P.length}`;
-  $('aux0').textContent=man?'Borrar selección':'Incluir todos';$('aux0').classList.toggle('hide',man?!AU.s.length:!L.some(g=>AU.x.has(g.k)));
-  $('aug').innerHTML=L.map(g=>{const o=gOff(g),on=P.includes(g.k);return`<button data-ag="${g.k}" aria-pressed="${on}"${o?' disabled':''}><span><img loading="lazy" decoding="async" src="${g.img}" alt="">${o?`<small>${o}</small>`:`<i>${on?'✓':man?'+':''}</i>`}</span><em>${esc(g.t)}</em></button>`}).join('')||'<p style="grid-column:1/-1;margin:0;font-weight:700">Ningún juego cumple esos filtros. Prueba con más tiempo u otro tipo.</p>';
+  $('aux0').textContent=man?'Borrar selección':'Incluir todos';$('aux0').classList.toggle('hide',man?!AU.s.length:!L.some(g=>!auWhy(g)&&AU.x.has(g.k)));
+  $('aug').innerHTML=L.map(g=>{const o=auWhy(g),on=P.includes(g.k),no=man?gOff(g):o;return`<button data-ag="${g.k}" aria-pressed="${on}"${no?' disabled':''}><span><img loading="lazy" decoding="async" src="${g.img}" alt="">${o?`<small>${o}</small>`:''}${no?'':`<i>${on?'✓':man?'+':''}</i>`}</span><em>${esc(g.t)}</em></button>`}).join('');
   const min=P.reduce((t,k)=>t+META[k][3],0),est=man?min:P.length?min/P.length*n:0;
   $('aus').textContent=lib?'':n?`${n} juego${n===1?'':'s'}${man?'':' al azar'} · unos ${Math.max(5,Math.round(est/5)*5)} minutos`:man?'Marcad al menos un juego.':'No queda ningún juego en el sorteo.';$('augo').disabled=!lib&&!n;
   if(fk){const e=$('autom').querySelector(`[${fk.name}="${fk.value}"]`);e&&e.focus({preventScroll:true})}}
@@ -4194,23 +4195,24 @@ const TT=[[10,'10 min'],[15,'15 min'],[20,'20 min'],[99,'Sin prisa']],GCS=[...do
 const HF={t:99,k:0};try{const f=JSON.parse(localStorage.getItem('juegos-filtro')||'{}');if(TT.some(x=>x[0]===f.t))HF.t=f.t;HF.k=f.k?1:0}catch(e){}
 const hfSave=()=>{try{localStorage.setItem('juegos-filtro',JSON.stringify(HF))}catch(e){}};
 const GORD=['mesa','preguntas','rapidez','palabras','farol','conocer','crea'];let HC=null,HG=null,HQ=null,hSig='';
-const gMin=g=>Math.max(META[g][1],(OPTS[g]||{}).min||1),gTime=({k})=>{const m=META[k];return m[3]<=HF.t&&(!HF.k||m[4]<=6)},
+const gMin=g=>Math.max(META[g][1],(OPTS[g]||{}).min||1),/* motivo por el que no se recomienda según tiempo y peques; ningún filtro esconde juegos */
+  gSoft=(k,t,p)=>META[k][3]>t?`Dura ${META[k][3]} min`:p&&META[k][4]>6?`Desde ${META[k][4]} años`:'',
   /* si no encaja con el nº de jugadores, el juego se ve apagado y con este aviso */
-  gOff=({k})=>{const n=S.players.length;return n<gMin(k)?`Desde ${gMin(k)} jugadores`:n>META[k][2]?`Hasta ${META[k][2]} jugadores`:''},gFit=g=>gTime(g)&&!gOff(g);
-const gvH=g=>{const o=gOff(g);return`<button class="gv${o?' off':''}" data-gv="${g.k}"><span><img loading="lazy" decoding="async" src="${g.img}" alt="">${o?`<small>${o}</small>`:''}</span><b>${esc(g.t)}</b></button>`};
+  gOff=({k})=>{const n=S.players.length;return n<gMin(k)?`Desde ${gMin(k)} jugadores`:n>META[k][2]?`Hasta ${META[k][2]} jugadores`:''},gWhy=g=>gOff(g)||gSoft(g.k,HF.t,HF.k),gFit=g=>!gWhy(g);
+const gvH=g=>{const o=gWhy(g);return`<button class="gv${o?' off':''}" data-gv="${g.k}"><span><img loading="lazy" decoding="async" src="${g.img}" alt="">${o?`<small>${o}</small>`:''}</span><b>${esc(g.t)}</b></button>`};
 function heroPaint(L,next){const el=$('hero');el.classList.toggle('hide',!L.length);if(!L.length){HG=null;return}
   if(!HQ){const rec=new Set(((S.night&&S.night.log)||[]).slice(-4).map(l=>l.g)),q=shuffle(GCS.map(g=>g.k));HQ=[...q.filter(k=>!rec.has(k)),...q.filter(k=>rec.has(k))]}
   const ok=new Set(L.map(g=>g.k));if(next||!ok.has(HG)){const i=HQ.indexOf(HG);HG=[...HQ.slice(i+1),...HQ.slice(0,i+1)].find(k=>ok.has(k))}
   const g=GCB[HG];if(el.dataset.k===HG)return;el.dataset.k=HG;el.className=g.cl;el.innerHTML=`<img src="${g.img}" alt=""><div><h2>${esc(g.t)}</h2><p>${esc(g.p)}</p><div class="row"><button class="btn" data-gv="${HG}">¡A jugar!</button><button class="no2" id="hnext">🎲 Otro</button></div></div>`}
-function renderMenu(){const n=S.players.length,A=GCS.filter(gTime),L=A.filter(g=>!gOff(g));
+function renderMenu(){const n=S.players.length,L=GCS.filter(gFit);
   $('hpl').innerHTML=S.players.slice(0,4).map((p,i)=>`<span class="cav" style="background:${COL[i%12]}">${avOf(p,i)}</span>`).join('');$('hn').textContent=n;$('hless').disabled=n<2;$('hmore').disabled=n>11;
   if(!$('htime').children.length)$('htime').innerHTML=TT.map(([v,l])=>`<button data-ht="${v}">${l}</button>`).join('');
   $('htime').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ht===HF.t));$('hk').setAttribute('aria-checked',!!HF.k);
-  heroPaint(L);const sg=HC+'|'+A.map(g=>g.k+gOff(g));if(sg===hSig)return;hSig=sg;
-  const inC=c=>A.filter(g=>META[g.k][0].split(' ').includes(c)).sort((a,b)=>!!gOff(a)-!!gOff(b)||META[a.k][0].split(' ').indexOf(c)-META[b.k][0].split(' ').indexOf(c)),nm=c=>GCAT[c].replace(/^\S+ /,'');
+  heroPaint(L);const sg=HC+'|'+GCS.map(g=>g.k+gWhy(g));if(sg===hSig)return;hSig=sg;
+  const inC=c=>c==='all'?GCS.slice().sort((a,b)=>!!gWhy(a)-!!gWhy(b)):GCS.filter(g=>META[g.k][0].split(' ').includes(c)).sort((a,b)=>!!gWhy(a)-!!gWhy(b)||META[a.k][0].split(' ').indexOf(c)-META[b.k][0].split(' ').indexOf(c)),nm=c=>c==='all'?'Todos los juegos':GCAT[c].replace(/^\S+ /,'');
   let l=HC?inC(HC):[];
-  $('hrows').innerHTML=HC?`<div class="hw hrh"><h2>${nm(HC)}</h2><button data-hc="">← Todas las categorías</button></div><div class="hw hall">${l.map(gvH).join('')}</div>`:GORD.map(c=>{const x=inC(c);return x.length?`<div class="hw hrh"><h2>${nm(c)}</h2>${x.length>3?`<button data-hc="${c}">Ver los ${x.length}</button>`:''}</div><div class="hw hrow">${x.map(gvH).join('')}</div>`:''}).join('');
-  const none=HC?!l.length:!A.length;$('gnone').textContent=none?(A.length?'En esta categoría no hay juegos así. ':'Ningún juego encaja. ')+'Prueba con más tiempo o sin la opción de peques.':'';$('gnone').classList.toggle('hide',!none)}
+  $('hrows').innerHTML=HC?`<div class="hw hrh"><h2>${nm(HC)}</h2><button data-hc="">← Todas las categorías</button></div><div class="hw hall">${l.map(gvH).join('')}</div>`:`<div class="hw"><button class="hallb" data-hc="all">Ver los ${GCS.length} juegos juntos</button></div>`+GORD.map(c=>{const x=inC(c);return x.length?`<div class="hw hrh"><h2>${nm(c)}</h2>${x.length>3?`<button data-hc="${c}">Ver los ${x.length}</button>`:''}</div><div class="hw hrow">${x.map(gvH).join('')}</div>`:''}).join('');
+  $('gnone').textContent=L.length?'':'Ninguno encaja del todo con lo que habéis elegido, pero aquí los tenéis todos.';$('gnone').classList.toggle('hide',!!L.length)}
 $('hmore').onclick=()=>{addPl();blip();renderHome();saveCfg()};
 $('hless').onclick=()=>{if(S.players.length<2)return;const p=S.players.pop();GONE.push({name:p.name,av:p.av||null});blip();renderHome();saveCfg()};
 $('htime').onclick=e=>{const b=e.target.closest('[data-ht]');if(!b)return;HF.t=+b.dataset.ht;blip();hfSave();renderMenu()};
