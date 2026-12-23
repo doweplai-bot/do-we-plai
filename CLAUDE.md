@@ -24,7 +24,7 @@ salvo imágenes, fuentes y mapas.
 - **Pantallas**: `<section id="<clave>" class="play hide">` por juego; `#home`, `#setup`, `#zlobby`, `#zjoin`, `#roul`.
 - **Menú**: el catálogo son las tarjetas `.gcard[data-game]` de `#home .games`, que no se ven: `renderMenu()` saca de ellas el juego destacado (`#hero`), las filas por categorías (`#hrows`) y la ficha de cada juego (`#gsh`). Datos de cada juego en `META` (categorías, jugadores mín/máx, minutos, edad) y `OPTS` (título, `sub`, reglas `how`, `groups` de opciones, `min` jugadores).
   Filtros en `HF` (tiempo y peques, `localStorage 'juegos-filtro'`); ningún filtro esconde juegos: los que no encajan salen apagados al final, con el motivo (`gWhy`). Jugadores, ajustes y velada se abren en ventanas `.sheet` (`shOpen(id)`): `#shp`, `#shc`, `#shn`. La velada se empieza desde el destacado `#velb` (ventana `#autom`; `AU.w`: sorteo, a mano o sobre la marcha; `S.auto.pool` son sus juegos (con `S.auto.draw` se sortean al empezar) y se eligen en el cartel `#rgrid`, sin ruleta).
-  Orden del inicio: jugadores, tiempo y peques (`#hctl`) siempre lo primero; luego destacado y velada (`#htwo`), filas y pie con los créditos (`#hcred`).
+  Orden del inicio: buscador (`#hsq`, `hsFind()`; mientras hay texto, `#hrows` enseña los resultados y se oculta `#htwo`); jugadores, tiempo y peques (`#hctl`); luego destacado y velada (`#htwo`), filas y pie con los créditos (`#hcred`).
   🏆 abre «Resultados» (`#shn`), sin botones. Al acabar la velada, `veladaFin()` ofrece la entrega de trofeos (`troOpen`), también en `#velm`.
   El menú de la partida es `menuOpen()` (`#ov.men`). Abrirlo no debe llamar a `nightRecord()`: solo se apuntan los puntos al salir o empezar de nuevo.
 - **Modo con móviles** (`S.zn=true`): la tablet es anfitriona y difunde `gState()` cada 400 ms; los móviles envían `act(a,{...})`, que llega a `onAct(i,d)`.
@@ -39,6 +39,8 @@ salvo imágenes, fuentes y mapas.
 - **¿Verdad o mito?** (`mito`, `S.vm`): frases en `VMD` `[nivel, 1/0, frase, explicación]`; usa también `TGK`/`tgClock`. Prueba: `tests/mito.js`.
 - **El monstruo a trozos** (`monstruo`, `S.mn`), **La línea del tiempo** (`linea`, `S.lt`, sucesos en `LTD` `[nivel, año, texto, emoji]`), **Zoom** (`zoom`, `S.zo`, dibujos en `ZOD`)
   y **La orquesta** (`orquesta`, `S.oq`, instrumentos en `OQI`; el instrumento `k` es del jugador `k % n`) usan también `TGK`/`tgClock`. Prueba: `tests/nuevos.js`.
+- **Dímelo sin cantar** (`sincantar`, `S.lc`): una voz lee la canción y se responde con pulsador. Canciones en `LCD` `[grupo, título, autor, pista 1, pista 2, 'L'?]`.
+  Solo las populares de dominio público (`'L'`) citan la letra; en las demás la pista la cuenta con otras palabras. **No añadir letras con derechos.** Prueba: `tests/sincantar.js`.
 
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
@@ -62,7 +64,7 @@ node tests/<archivo>.js
 - `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo necesita 4 jugadores y sale «FALLO» con 3: es esperado.
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
-- `inicio.js`: menú de juegos (filtros, contador de jugadores, ventanas, ficha y arranque).
+- `inicio.js`: menú de juegos (buscador, filtros, contador de jugadores, ventanas, ficha y arranque).
 - `velada-selector.js`: elegir los juegos de la velada (sorteo y a mano, con tablet y móviles). `menu.js`: menú de la partida.
 - `geo-busca.js`: búsqueda de lugares de Geo 360 con Mapillary lento, vacío, caído o con la clave mala.
 - El resto prueban partidas concretas. `cancion.js`, `cantala.js` y `geo.js` simulan Apple Music y Mapillary con datos falsos.
