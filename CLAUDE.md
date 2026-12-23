@@ -41,6 +41,7 @@ salvo imágenes, fuentes y mapas.
   y **La orquesta** (`orquesta`, `S.oq`, instrumentos en `OQI`; el instrumento `k` es del jugador `k % n`) usan también `TGK`/`tgClock`. Prueba: `tests/nuevos.js`.
 - **Dímelo sin cantar** (`sincantar`, `S.lc`): una voz lee la canción y se responde con pulsador. Canciones en `LCD` `[grupo, título, autor, pista 1, pista 2, 'L'?]`.
   Solo las populares de dominio público (`'L'`) citan la letra; en las demás la pista la cuenta con otras palabras. **No añadir letras con derechos.** Prueba: `tests/sincantar.js`.
+  Al descubrirla suena la muestra de iTunes de la grabación elegida en `LCI` (título → trackId); si no está, se busca por título.
 
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
@@ -72,7 +73,7 @@ node tests/<archivo>.js
 - Para ver la interfaz de verdad, abre `index.html` en Chrome (o sírvela con `npx serve .`).
 
 ## Servicios externos
-- **Música** (Adivina la canción, ¡Cántala!): vistas previas oficiales de 30 s de la API de búsqueda de iTunes (`itunes.apple.com/search`, sin clave). Nunca reproducir letras de canciones.
+- **Música** (Adivina la canción, ¡Cántala!, Dímelo sin cantar): vistas previas oficiales de 30 s de la API de búsqueda de iTunes (`itunes.apple.com/search`, sin clave). Nunca reproducir letras de canciones.
 - **Geo 360**: fotos de Mapillary (API Graph + MapillaryJS 4.1.2 desde unpkg). Necesita un *Client Token* gratuito (`MLY|…`) que el usuario guarda en el juego (`localStorage 'juegos-mly'`). Mantener la atribución del visor (licencia CC BY-SA).
   `ggFind()` pide 6 zonas pequeñas a la vez (`limit` bajo, 7 s por tanda, 3 tandas): las zonas grandes en ciudades densas tardan o fallan. La clave mala llega como error 190 con estado 400 o 500, no 401.
 - **Mapas**: `img/mapa-mundo.svg` y `img/mapa-espana.svg`, generados de Natural Earth (dominio público) con `tools/mapas.py`. Si cambias el SVG de España, actualiza `MPES` en el JS (proyección y recuadro de Canarias).
