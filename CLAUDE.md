@@ -30,6 +30,8 @@ salvo imágenes, fuentes y mapas.
 - **Utilidades**: `$()`, `esc()`, `pick()`, `shuffle()`, `nrm()` (mayúsculas sin tildes), `scH(P,{now,b})` (marcador), `podium(P)`, `show(t,p,botones)` (overlay), `speak(t)` (voz), sonidos `blip tock buzz roll whoosh fanfare applause`, `seenPop(clave,mazo)` (no repetir preguntas entre veladas), `avOf(p,i)` (avatar).
 - **Juegos nuevos (desde Bingo)** usan helpers comunes: `gxP(prefijo,{n,w,sc,ic,t,p,g,f,bar,ph})`, `gxPass`, `gxPl`, `gxBar`, `mkPad` (pizarra de dibujo), `GXA[clave]=(i,a,d)=>{}` para acciones de móviles; en el móvil, botones `data-jx="accion:valor"` y `data-jxt="accion:idInput"`.
 
+- **Juegos de mesa** (Colorines `co`, Dominó `dn`, Enlaza `en`, Conquista `tq`): un objeto `r` por partida (`TGK`), reloj común `tgClock` que se congela con pausa y menú, y botones `data-jtg="accion:valor"` (envía) o `data-jtl` (selección local) en el móvil. Conquista usa las preguntas `DAQ` de ¡Dale al botón!
+
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
 1. Tarjeta `.gcard` en `#home` + clase de color `.gNN` + imagen `img/<clave>.webp`.
@@ -48,9 +50,10 @@ npm install          # instala jsdom
 npm test             # arranque de todos los juegos en modo tablet + todos con 3 móviles simulados
 node tests/<archivo>.js
 ```
-- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!) salen como «FALLO» en este test: es esperado.
+- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista) salen como «FALLO» en este test: es esperado.
 - `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo necesita 4 jugadores y sale «FALLO» con 3: es esperado.
-- `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos.
+- `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
+- `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
 - El resto prueban partidas concretas. `cancion.js`, `cantala.js` y `geo.js` simulan Apple Music y Mapillary con datos falsos.
 - jsdom no tiene canvas ni audio: los avisos «Not implemented» son normales.
 - Para ver la interfaz de verdad, abre `index.html` en Chrome (o sírvela con `npx serve .`).
