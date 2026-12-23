@@ -138,7 +138,7 @@ em.ai{font-style:normal;display:inline-block;padding:0 .02em 0 0;margin:0 -.02em
 #cover h1.ct span{font-size:1em;color:#ffd23f;text-shadow:0 2px 0 #ffb21f,0 6px 0 #ff7a1f,0 10px 0 #e2432f,0 16px 22px rgba(0,0,0,.45)}
 #cover h1.ct{font-size:clamp(56px,11vw,130px);color:#fff;text-shadow:0 5px 0 #2f80ed,0 10px 18px rgba(0,0,0,.4)}
 #cover .cred{font-size:15px;opacity:.8;font-weight:600;margin-top:4px}#cover .cred b{font-weight:800;color:#ffd23f}
-.hcred{text-align:center;opacity:.75;font-weight:600;padding:10px 0 0}.hcred b{color:var(--yel)}
+.hcred{text-align:center;opacity:.75;font-weight:600;padding:10px 0 0}.hcred .legal{display:block;max-width:640px;margin:6px auto 0;font-size:12px;font-weight:600;opacity:.8;line-height:1.35}.hcred b{color:var(--yel)}
 @media (prefers-reduced-motion:reduce){em.ai{animation:none}#cover .row,#cover h1.ct,#cvgo{animation:none}}
 @media (max-height:520px){#cover .in{gap:10px}#cover h1.ct{font-size:clamp(48px,10vh,90px)}#cover .chips{display:none}}
 </style>
@@ -270,7 +270,7 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
     </button>
     <button class="gcard g6" data-game="quick">
       <img loading="lazy" decoding="async" src="img/quick.webp" alt="Cartas de letras y la palabra STOP">
-      <div><h2>Quick Stop</h2><p>Todos a la vez: di una palabra de la categoría con una de tus letras y suéltala. ¡Quien se quede sin letras gana!</p></div>
+      <div><h2>Stop relámpago</h2><p>Todos a la vez: di una palabra de la categoría con una de tus letras y suéltala. ¡Quien se quede sin letras gana!</p></div>
     </button>
     <button class="gcard g7" data-game="coincide">
       <img loading="lazy" decoding="async" src="img/coincide.webp" alt="Dos círculos que coinciden y dos jugadores">
@@ -309,8 +309,8 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
       <div><h2>¿Cuánto vale?</h2><p>Productos reales con su precio de verdad en España. ¿Quién se acerca más sin pasarse?</p></div>
     </button>
     <button class="gcard g16" data-game="tabu">
-      <img loading="lazy" decoding="async" src="img/tabu.webp" alt="Una tarjeta de Tabú y una familia jugando">
-      <div><h2>Tabú</h2><p>Haz que adivinen la palabra… sin decir ninguna de las prohibidas. ¡Que no te pillen!</p></div>
+      <img loading="lazy" decoding="async" src="img/tabu.webp" alt="Una tarjeta de palabras prohibidas y una familia jugando">
+      <div><h2>Palabras prohibidas</h2><p>Haz que adivinen la palabra… sin decir ninguna de las prohibidas. ¡Que no te pillen!</p></div>
     </button>
     <button class="gcard g17" data-game="frente">
       <img loading="lazy" decoding="async" src="img/frente.webp" alt="Un padre con la tablet en la frente">
@@ -334,7 +334,7 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
     </button>
     <button class="gcard g22" data-game="rosco">
       <img loading="lazy" decoding="async" src="img/rosco.webp" alt="">
-      <div><h2>El rosco</h2><p>Una definición por cada letra del abecedario. Acierta todas las que puedas antes de que se acabe el tiempo.</p></div>
+      <div><h2>La rueda de letras</h2><p>Una definición por cada letra del abecedario. Acierta todas las que puedas antes de que se acabe el tiempo.</p></div>
     </button>
     <button class="gcard g23" data-game="harias">
       <img loading="lazy" decoding="async" src="img/harias.webp" alt="">
@@ -378,7 +378,7 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
     </button>
     <button class="gcard g33" data-game="memory">
       <img loading="lazy" decoding="async" src="img/memory.webp" alt="">
-      <div><h2>Memory gigante</h2><p>Encuentra las parejas en la pantalla grande. ¡Ideal para peques y abuelos!</p></div>
+      <div><h2>Parejas gigante</h2><p>Encuentra las parejas en la pantalla grande. ¡Ideal para peques y abuelos!</p></div>
     </button>
     <button class="gcard g34" data-game="mapa">
       <img loading="lazy" decoding="async" src="img/mapa.webp" alt="">
@@ -421,7 +421,7 @@ body.big .page,body.big #zjoin,body.big #helpm>div,body.big #histm>div,body.big 
   </div>
   </aside>
   </div>
-  <footer class="hcred">Do we pl<em class="ai">AI</em>? · Creada por <b>Ignacio Gómez del Agua</b></footer>
+  <footer class="hcred">Do we pl<em class="ai">AI</em>? · Creada por <b>Ignacio Gómez del Agua</b><small class="legal">Juegos inspirados en juegos tradicionales y de mesa de toda la vida. Proyecto independiente y gratuito, sin relación con ninguna marca, editorial ni programa de televisión. Las marcas que se puedan mencionar pertenecen a sus propietarios.</small></footer>
 </section>
 
 <section id="setup" class="page hide">
@@ -1346,7 +1346,7 @@ function histOpen(){const h=histAll(),R=histRecords(h);const vw=Object.entries(R
   <h3>Veladas</h3>${h.map(e=>{const r=Object.entries(e.tot||{}).sort((a,b)=>b[1]-a[1]);return`<details><summary>${fdate(e.start)} · ${r[0]?avN(e,r[0][0])+' '+esc(r[0][0]):''} · ${e.games} partida${e.games===1?'':'s'}</summary><div class="res">${r.map(([n,v],i)=>`<div class="${i?'':'w'}"><span>${i+1}. ${avN(e,n)} ${esc(n)}</span><span>${fmtN(v)}</span></div>`).join('')}</div><p style="margin:6px 0 0;opacity:.85">Juegos: ${(e.log||[]).map(l=>esc((OPTS[l.g]||{}).title||l.g)).join(', ')}</p></details>`}).join('')||'<p>Sin veladas todavía.</p>'}`;
   $('histdel').textContent='Borrar historial';$('histdel').dataset.c='';$('histm').classList.remove('hide')}
 /* ---------- trofeos ---------- */
-const TCAT=[['rapido',['basta','pasala','quick','toca','cancion','emoji','memory'],'⚡','El más rápido','Reflejos de rayo en ¡Rápido!, ¡Pásala!, Quick Stop y ¡Toca primero!'],
+const TCAT=[['rapido',['basta','pasala','quick','toca','cancion','emoji','memory'],'⚡','El más rápido','Reflejos de rayo en ¡Rápido!, ¡Pásala!, Stop relámpago y ¡Toca primero!'],
  ['cerebro',['concurso','cuanto','precio','mom','cifras','conoce','mapa','bingo','geo'],'🧠','Cerebrito de la casa','El que más sabe en los concursos y los juegos de números'],
  ['palabras',['rosco','tabu','frente','nisino','sopa'],'📚','Mago de las palabras','Ni una palabra se le resiste'],
  ['farol',['impo','dvm','detec','quien'],'🎭','Rey del farol','Engaña como nadie… y caza a los mentirosos'],
@@ -1442,7 +1442,7 @@ const OPTS={
  concurso:{title:'¡Concurso!',sub:'Preguntas con cuatro respuestas, por turnos y en secreto.',
   how:[['1. Sale la pregunta','Con cuatro respuestas de colores. Leedla en voz alta.'],['2. Pasa la tablet','Cada jugador elige en secreto su respuesta y se la pasa al siguiente.'],['3. ¡Rápido!','Acertar da 500 puntos y hasta 500 más por rapidez. Cada 5 preguntas, una vale el doble.'],['4. Se revela','Se ve quién eligió cada respuesta y cuál era la buena. Al final, el podio.'],['5. Comodines','Cada jugador tiene tres por partida, a usar antes de responder: 50 % (quita dos respuestas falsas), Público (el público vota) y Doble o nada (duplica los puntos si aciertas, pero resta 500 si fallas).']],
   groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Dificultad','lvl',[['peq','Fácil'],['fam','Medio'],['may','Difícil']]],['Preguntas por partida','n',[[10,'10'],[15,'15'],[20,'20']]],['Tiempo para responder','time',[[10,'10 segundos'],[15,'15 segundos'],[20,'20 segundos']]],['Comodines','jk',[[1,'Sí, tres por jugador'],[0,'Sin comodines']]]],min:1},
- quick:{title:'Quick Stop',sub:'El Stop de toda la vida, pero todos a la vez y sin turnos. Deja la tablet plana en el centro de la mesa.',
+ quick:{title:'Stop relámpago',sub:'El Stop de toda la vida, pero todos a la vez y sin turnos. Deja la tablet plana en el centro de la mesa.',
   how:[['1. Tus letras','Cada jugador tiene sus cartas de letra en su lado de la pantalla.'],['2. Categoría','En el centro sale una categoría. ¡Todos a la vez, sin turnos!'],['3. ¡Dila y suéltala!','Si tienes una palabra de la categoría que empiece por una de tus letras, dila en voz alta y toca esa letra. Sale otra categoría.'],['4. ¡Stop!','Quien se queda antes sin letras gana el punto. Si una palabra no vale, «Anular jugada» le devuelve la letra y otra más de castigo.']],
   groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Letras por jugador','cards',[[3,'3 letras'],[5,'5 letras'],[7,'7 letras']]],['Dificultad','mode',[['easy','Fácil'],['all','Medio'],['hard','Difícil']]],['Puntos para ganar','win',[[3,'3 puntos'],[5,'5 puntos'],[0,'Sin límite']]]],min:2},
  coincide:{title:'¡Coincidimos!',sub:'Intenta pensar como la gran mayoría: cuantas más respuestas compartas con los demás, más puntos.',
@@ -1472,8 +1472,8 @@ const OPTS={
  precio:{title:'¿Cuánto vale?',sub:'Productos reales con su precio de verdad en España, consultado en 2026.',
   how:[['1. El producto','Sale un producto real: una consola, un litro de leche, un sello, Netflix…'],['2. Tu precio','Cada uno escribe en secreto cuánto cree que cuesta, con céntimos si quiere.'],['3. El precio real','Se revela el precio de verdad, con la fecha y de dónde sale.'],['4. Puntos','Sin pasarse: el que más se acerca por debajo gana 3, el segundo 2 y el tercero 1. ¡Clavarlo al céntimo da 2 más!']],
   groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Dificultad','lvl',[['e','Fácil'],['m','Medio'],['h','Difícil']]],['Regla','mode',[['sin','Sin pasarse (clásico)'],['cerca','El más cercano, aunque se pase']]],['Productos','rounds',[[8,'8'],[10,'10'],[15,'15']]]],min:1},
- tabu:{title:'Tabú',sub:'Describe la palabra sin decir las prohibidas.',
-  how:[['1. Tu turno','Coges la tarjeta (o la ves en tu móvil) sin que la vean los demás.'],['2. Describe','Haz que adivinen la palabra de arriba sin decir ninguna de las prohibidas ni la propia palabra.'],['3. Rápido','Tienes un minuto: toca «¡Acertada!» o «Pasar» y sale otra tarjeta.'],['4. ¡Tabú!','Si dices una prohibida, cualquiera grita «¡Tabú!»: pierdes 1 punto. Cada acierto vale 1 punto (o para tu equipo).']],
+ tabu:{title:'Palabras prohibidas',sub:'Describe la palabra sin decir las prohibidas.',
+  how:[['1. Tu turno','Coges la tarjeta (o la ves en tu móvil) sin que la vean los demás.'],['2. Describe','Haz que adivinen la palabra de arriba sin decir ninguna de las prohibidas ni la propia palabra.'],['3. Rápido','Tienes un minuto: toca «¡Acertada!» o «Pasar» y sale otra tarjeta.'],['4. ¡Prohibida!','Si dices una prohibida, cualquiera grita «¡Prohibida!»: pierdes 1 punto. Cada acierto vale 1 punto (o para tu equipo).']],
   groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Dificultad','lvl',[['e','Fácil'],['m','Medio'],['h','Difícil']]],['Tiempo por turno','time',[[45,'45 s'],[60,'1 minuto'],[90,'1 min y medio']]],['Vueltas','laps',[[1,'1 vuelta'],[2,'2 vueltas'],[3,'3 vueltas']]]],min:2},
  frente:{title:'¿Quién soy?',sub:'Con la pantalla en la frente, adivina lo que eres gracias a las pistas.',
   how:[['1. A la frente','En tu turno, ponte la tablet o el móvil en la frente con la pantalla hacia los demás.'],['2. Pistas','Los demás te dan pistas (sin decir la palabra) y tú vas preguntando.'],['3. ¿Acertaste?','Toca la mitad verde si aciertas y la roja para pasar. ¡Todas las que puedas en un minuto!'],['4. Puntos','Cada acierto es 1 punto. Con equipos, se suman al equipo.']],
@@ -1496,7 +1496,7 @@ const OPTS={
  sopa:{title:"Sopa de letras",sub:"Una cuadrícula de 4×4 letras y poco tiempo. ¿Cuántas palabras encuentras?",how:[["1. La cuadrícula", "Todos ven las mismas 16 letras."], ["2. Forma palabras", "Toca letras vecinas (también en diagonal) sin repetir casilla. Mínimo 3 letras."], ["3. Puntos", "3-4 letras: 1 punto; 5: 2; 6: 3; 7: 5; 8 o más: 11. ¡Las palabras que nadie más ha encontrado valen el doble!"], ["4. ¿Existe?", "Al final, si una palabra no existe, tocadla para anularla."]],groups:[['Cómo se juega','net',[[1,'Cada uno con su móvil'],[0,'Una tablet compartida']]],['Tiempo por ronda','time',[[60,'1 minuto'],[120,'2 minutos'],[180,'3 minutos']]],['Rondas','rounds',[[1,'1'],[2,'2'],[3,'3']]]],min:1},
  emoji:{title:"Emojipelis",sub:"Una película, una canción o un refrán contado solo con emojis.",how:[["1. Los emojis", "Salen en la pantalla, por ejemplo 🦁👑."], ["2. ¡Adivina!", "Con móviles, escribe la respuesta (3 intentos). Con una tablet, toca tu nombre y dilo en voz alta."], ["3. Pista", "A mitad de tiempo aparece una pista con las primeras letras."], ["4. Puntos", "El primero que acierta gana 1000 puntos; los siguientes, menos."]],groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Temas','cat',[['mix','Mezcla'],['peli','Películas'],['cancion','Canciones'],['refran','Refranes'],['peq','Cuentos y dibujos (peques)']]],['Rondas','rounds',[[5,'5'],[10,'10'],[15,'15']]],['Tiempo','time',[[30,'30 segundos'],[40,'40 segundos'],[60,'1 minuto']]]],min:2},
  emocion:{title:"Dilo con emoción",sub:"A cada uno le toca decir una frase normal de una forma muy especial.",how:[["1. Tu frase y tu forma", "En secreto ves una frase («Me he comido el último yogur») y cómo decirla: como un pirata, llorando, como un robot…"], ["2. ¡Acción!", "Dila con toda la emoción del mundo."], ["3. ¿Cómo lo ha dicho?", "Los demás eligen entre 4 opciones."], ["4. Puntos", "Acertar da hasta 800 puntos. El actor gana 150 por cada uno que acierte."]],groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Turnos por jugador','laps',[[1,'1'],[2,'2'],[3,'3']]],['Tiempo para adivinar','time',[[15,'15 segundos'],[20,'20 segundos'],[30,'30 segundos']]]],min:3},
- memory:{title:"Memory gigante",sub:"El clásico juego de parejas, en grande para que lo vea toda la familia.",how:[["1. Por turnos", "En tu turno levantas dos cartas."], ["2. ¿Pareja?", "Si son iguales, te las llevas (100 puntos) y vuelves a jugar."], ["3. Si no", "Se dan la vuelta y le toca al siguiente. ¡Memoriza dónde estaban!"], ["4. Fin", "Cuando no quedan cartas, gana quien tiene más parejas."]],groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Tema','theme',[['animales','Animales'],['comida','Comida'],['navidad','Navidad'],['cosas','Cosas y deportes']]],['Cartas','size',[[12,'12 (fácil)'],[20,'20'],[30,'30 (difícil)']]]],min:1},
+ memory:{title:"Parejas gigante",sub:"El clásico juego de parejas, en grande para que lo vea toda la familia.",how:[["1. Por turnos", "En tu turno levantas dos cartas."], ["2. ¿Pareja?", "Si son iguales, te las llevas (100 puntos) y vuelves a jugar."], ["3. Si no", "Se dan la vuelta y le toca al siguiente. ¡Memoriza dónde estaban!"], ["4. Fin", "Cuando no quedan cartas, gana quien tiene más parejas."]],groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Tema','theme',[['animales','Animales'],['comida','Comida'],['navidad','Navidad'],['cosas','Cosas y deportes']]],['Cartas','size',[[12,'12 (fácil)'],[20,'20'],[30,'30 (difícil)']]]],min:1},
  mapa:{title:"¿Dónde está?",sub:"Sale el nombre de una ciudad o un monumento. ¿Sabes dónde está?",how:[["1. El lugar", "Por ejemplo: «¿Dónde está Salamanca?» o «¿Dónde está Machu Picchu?»."], ["2. La chincheta", "Cada uno toca en el mapa dónde cree que está (en su móvil o pasando la tablet, sin mirar)."], ["3. Revelación", "Aparece la estrella en el sitio real y a cuántos kilómetros se ha quedado cada uno."], ["4. Puntos", "Hasta 1000 puntos: cuanto más cerca, más puntos."]],groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Mapa','map',[['es','España'],['mundo','Mundo']]],['Rondas','rounds',[[5,'5'],[8,'8'],[12,'12']]]],min:1},
  geo:{title:'Geo 360',sub:'Apareces en una calle de verdad, en algún lugar del mundo. Mira a tu alrededor… ¿dónde estás?',
   how:[['1. Mira a tu alrededor','En la tablet o la tele aparece una foto 360° a pie de calle. Gírala y avanza por la calle buscando pistas: carteles, matrículas, el lado por el que se conduce, la vegetación…'],['2. La chincheta','Cada uno marca en el mapa dónde cree que está (en su móvil, o pasando la tablet sin que nadie mire).'],['3. Revelación','Aparece el lugar real y a cuántos kilómetros se ha quedado cada uno.'],['4. Puntos','Hasta 5000 puntos por ronda: cuanto más cerca, más puntos.'],['5. Fotos','Las fotos son de Mapillary, hechas por voluntarios de todo el mundo (licencia CC BY-SA). Hace falta una clave gratuita de Mapillary y conexión a internet.']],
@@ -1513,9 +1513,9 @@ const OPTS={
  harias:{title:'¿Tú qué harías?',sub:'¿Cuánto conoces a los tuyos? Adivina qué harían… y qué no harían nunca.',
   how:[['1. El protagonista','Por turnos, a un jugador le toca una situación, real o estrambótica, con cuatro opciones.'],['2. Responde en secreto','Elige qué haría (o qué no haría nunca) sin que nadie lo vea. ¡Con total sinceridad!'],['3. Los demás adivinan','Al resto les salen las cuatro opciones y tienen que adivinar qué ha elegido. Hay tiempo límite.'],['4. Puntos','Acertar da 500 puntos y hasta 500 más por rapidez. El más rápido en acertar se lleva 100 de propina.']],
   groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Dificultad','lvl',[['e','Fácil'],['m','Medio'],['h','Difícil']]],['Tipo de preguntas','mode',[['mix','¿Qué harías? y ¿qué NO harías?'],['si','Solo ¿qué harías?'],['no','Solo ¿qué NO harías?']]],['Turnos por jugador','laps',[[1,'1'],[2,'2'],[3,'3']]],['Tiempo para adivinar','time',[[10,'10 segundos'],[15,'15 segundos'],[20,'20 segundos']]]],min:2},
- rosco:{title:'El rosco',sub:'Una definición por cada letra. ¿Completarás el rosco?',
-  how:[['1. Tu rosco','En tu turno tienes un rosco con las letras de la A a la Z y un tiempo total.'],['2. El presentador','Otro jugador lee las definiciones: «Empieza por A: insecto que fabrica miel». Él ve la respuesta para saber si aciertas.'],['3. Responde','Di la palabra en voz alta. El presentador toca Acierto o Fallo. Si no la sabes, «Pasar palabra» y vuelve al final.'],['4. Puntos','Un punto por acierto. ¡Si completas el rosco entero, 10 puntos de premio!']],
-  groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Dificultad','lvl',[['e','Fácil'],['m','Medio'],['h','Difícil']]],['Tiempo por rosco','time',[[120,'2 minutos'],[150,'2 min y medio'],[200,'3 min y 20 s']]],['Vueltas','laps',[[1,'1 rosco cada uno'],[2,'2 roscos cada uno']]]],min:2}
+ rosco:{title:'La rueda de letras',sub:'Una definición por cada letra. ¿Completarás la rueda?',
+  how:[['1. Tu rueda','En tu turno tienes una rueda con las letras de la A a la Z y un tiempo total.'],['2. El presentador','Otro jugador lee las definiciones: «Empieza por A: insecto que fabrica miel». Él ve la respuesta para saber si aciertas.'],['3. Responde','Di la palabra en voz alta. El presentador toca Acierto o Fallo. Si no la sabes, «Pasar palabra» y vuelve al final.'],['4. Puntos','Un punto por acierto. ¡Si completas la rueda entera, 10 puntos de premio!']],
+  groups:[['Cómo se juega','net',[[0,'Una tablet compartida'],[1,'Cada uno con su móvil']]],['Dificultad','lvl',[['e','Fácil'],['m','Medio'],['h','Difícil']]],['Tiempo por rueda','time',[[120,'2 minutos'],[150,'2 min y medio'],[200,'3 min y 20 s']]],['Vueltas','laps',[[1,'1 rueda cada uno'],[2,'2 ruedas cada uno']]]],min:2}
 };
 function renderSetup(){
   const o=OPTS[S.game],cfg=CFG();
@@ -2582,12 +2582,12 @@ function padP2(st,me){const head=`<div class="lab">Producto ${st.k} de ${st.roun
     return head+'<input id="jpp" inputmode="decimal" autocomplete="off" placeholder="Tu precio en euros" style="font:800 30px Nunito,sans-serif;border-radius:14px;border:0;padding:12px 16px;min-height:64px;color:var(--cink)"><button class="btn big" data-ja="pp">Enviar</button>'}
   const p=(st.pts||[])[me]||0,v=st.ans[me];return head+`<div class="msg"><p class="lab">Precio real</p><div class="big2" style="color:var(--yel)">${fmtE(st.a)}</div><p style="font-weight:800">Tú dijiste ${v==null?'nada':fmtE(v)}${v!=null&&st.mode==='sin'&&v>st.a?' (¡te pasaste!)':''}</p><h2 style="color:${p?'#7ee36b':'#fff'}">${p?'+'+p:'0 puntos'}</h2><p style="font-size:13px;opacity:.7">${esc(st.src)}</p></div>`}
 
-/* ---------- turnos con reloj (Tabú y ¿Quién soy?) ---------- */
+/* ---------- turnos con reloj (Palabras prohibidas y ¿Quién soy?) ---------- */
 let tEnd=0,tT=0;
 function turnTimer(sec,onEnd,barId){cancelAnimationFrame(tT);tEnd=NOW()+sec*1000;let last=99;const f=()=>{const ms=tEnd-NOW(),s=Math.ceil(ms/1000);const b=$(barId);if(b)b.firstChild.style.transform=`scaleX(${Math.max(0,ms/(sec*1000)).toFixed(3)})`;const n=$(barId+'n');if(n){const q=Math.max(0,s);n.textContent=sec>=100?Math.floor(q/60)+':'+String(q%60).padStart(2,'0'):q}if(s<=5&&s<last&&s>0){tick();last=s}if(ms<=0){onEnd();return}tT=requestAnimationFrame(f)};tT=requestAnimationFrame(f)}
 const barH=id=>`<div class="row" style="align-items:center"><div id="${id}" style="flex:1;height:18px;border-radius:99px;background:#3a3f5c;overflow:hidden"><i style="display:block;height:100%;width:100%;background:var(--yel);transform-origin:left"></i></div><b class="lil" id="${id}n" style="font-size:30px;color:var(--yel)"></b></div>`;
 
-/* ---------- Tabú ---------- */
+/* ---------- Palabras prohibidas (clave tabu) ---------- */
 function newTb(){S.players.forEach(p=>{p.out=false;p.score=0});S.tbdeck=[];S.tb2={k:0};S.ov=null;nextTb()}
 function tbCard(){if(!S.tbdeck||!S.tbdeck.length){const L=S.tb.lvl||'m';S.tbdeck=shuffle(TB.map((c,i)=>i).filter(i=>{const t=TB[i][0];return L==='e'?t==='e':L==='m'?t!=='h':t==='h'||(t==='m'&&Math.random()<.3)}))}return seenPop('tb',S.tbdeck)}
 function nextTb(){cancelAnimationFrame(tT);const r=S.tb2,P=S.players,tot=P.length*S.tb.laps;
@@ -2600,15 +2600,15 @@ function renderTb(){const r=S.tb2,P=S.players;if(!r||!r.k)return;const c=TB[r.ca
   $('tbround').textContent=`TURNO ${r.k} DE ${tot}`;$('tbwho').textContent=w;$('tbwho').style.color=COL[r.who%8];$('scores15').innerHTML=scH(P,{now:r.who});
   const card=`<div class="tbcard"><h3>${esc(c[1])}</h3><ul>${c.slice(2).map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;let h='';
   if(r.ph==='ready')h=`<div class="cov"><small style="font-weight:800">Le toca describir a</small><div class="lil" style="color:${COL[r.who%8]}">${esc(w)}</div><p style="font-weight:800;font-size:18px">${S.zn?'La tarjeta saldrá en su móvil.':'Coge la tablet sin que nadie vea la pantalla.'}</p><button class="btn big" data-tb="go">¡Empezar!</button></div>`;
-  else if(r.ph==='play'){h=barH('tbbar')+(S.zn?`<div class="cov" style="min-height:30cqh"><div class="lil" style="color:${COL[r.who%8]}">${esc(w)} describe</div><p style="font-weight:800;font-size:20px">Aciertos: ${r.log.filter(x=>x[1]==='ok').length}. Si dice una palabra prohibida, ¡pulsad «Tabú» en vuestro móvil!</p></div>`:card+`<div class="tbtns"><button class="ok" data-tb="ok">¡Acertada!</button><button class="ps" data-tb="ps">Pasar</button><button class="ko" data-tb="tb">¡Tabú!</button></div>`)}
-  else h=`<div class="res"><div class="w"><span>Turno de ${esc(w)}</span><span>${r.log.filter(x=>x[1]==='ok').length} aciertos</span></div>${r.log.map(([t,v])=>`<div class="${v==='ok'?'w':''}"><span>${esc(t)}</span><span>${v==='ok'?'+1':v==='tb'?'¡Tabú! −1':'pasada'}</span></div>`).join('')}</div><div class="row"><button class="btn big" data-tb="next">Siguiente turno</button></div>`;
+  else if(r.ph==='play'){h=barH('tbbar')+(S.zn?`<div class="cov" style="min-height:30cqh"><div class="lil" style="color:${COL[r.who%8]}">${esc(w)} describe</div><p style="font-weight:800;font-size:20px">Aciertos: ${r.log.filter(x=>x[1]==='ok').length}. Si dice una palabra prohibida, ¡pulsad «¡Prohibida!» en vuestro móvil!</p></div>`:card+`<div class="tbtns"><button class="ok" data-tb="ok">¡Acertada!</button><button class="ps" data-tb="ps">Pasar</button><button class="ko" data-tb="tb">¡Prohibida!</button></div>`)}
+  else h=`<div class="res"><div class="w"><span>Turno de ${esc(w)}</span><span>${r.log.filter(x=>x[1]==='ok').length} aciertos</span></div>${r.log.map(([t,v])=>`<div class="${v==='ok'?'w':''}"><span>${esc(t)}</span><span>${v==='ok'?'+1':v==='tb'?'¡Prohibida! −1':'pasada'}</span></div>`).join('')}</div><div class="row"><button class="btn big" data-tb="next">Siguiente turno</button></div>`;
   $('tbbody').innerHTML=h;if(r.ph==='play')turnTimerPaint('tbbar',S.tb.time)}
 function turnTimerPaint(id,sec){const b=$(id);if(b)b.firstChild.style.transform=`scaleX(${Math.max(0,(tEnd-NOW())/(sec*1000)).toFixed(3)})`;const n=$(id+'n');if(n)n.textContent=Math.max(0,Math.ceil((tEnd-NOW())/1000))}
 $('tbbody').onclick=e=>{const b=e.target.closest('[data-tb]');if(!b||S.ov)return;const a=b.dataset.tb,r=S.tb2;if(a==='go')tbStart();else if(a==='next')nextTb();else if(r.ph==='play')tbMark(a)};
 function stTb(){const r=S.tb2;if(!r||!r.k)return{};const c=TB[r.card];return{tph:r.ph,who:r.who,word:c[1],forb:c.slice(2),left:r.ph==='play'?Math.max(0,(tEnd-NOW())/1000):S.tb.time,dur:S.tb.time,hits:r.log.filter(x=>x[1]==='ok').length,log:r.ph==='end'?r.log:[]}}
 function padTb(st,me,P){const mine=st.who===me;
   if(st.tph==='ready')return mine?`<div class="msg"><h2>¡Te toca describir!</h2><p style="font-weight:800">Que nadie mire tu móvil.</p></div><button class="jbig y" data-ja="tbgo">¡Empezar!</button>`:`<div class="msg"><p class="lab">Describe</p><div class="big2">${nm(P,st.who)}</div><p style="font-weight:800">Prepárate para adivinar.</p></div>`;
-  if(st.tph==='play')return mine?`<div id="zjbar"><i></i></div><div class="tbcard"><h3>${esc(st.word)}</h3><ul>${st.forb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="tbtns"><button class="ok" data-jtb="ok">¡Acertada!</button><button class="ps" data-jtb="ps">Pasar</button></div>`:`<div id="zjbar"><i></i></div><div class="msg"><p class="lab">${nm(P,st.who)} describe · ${st.hits} aciertos</p><p style="font-weight:800;font-size:20px">¡Adivina en voz alta! Si dice una palabra prohibida…</p></div><button class="jbig" data-ja="tbbuzz">¡TABÚ!</button>`;
+  if(st.tph==='play')return mine?`<div id="zjbar"><i></i></div><div class="tbcard"><h3>${esc(st.word)}</h3><ul>${st.forb.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div><div class="tbtns"><button class="ok" data-jtb="ok">¡Acertada!</button><button class="ps" data-jtb="ps">Pasar</button></div>`:`<div id="zjbar"><i></i></div><div class="msg"><p class="lab">${nm(P,st.who)} describe · ${st.hits} aciertos</p><p style="font-weight:800;font-size:20px">¡Adivina en voz alta! Si dice una palabra prohibida…</p></div><button class="jbig" data-ja="tbbuzz">¡PROHIBIDA!</button>`;
   return`<div class="msg"><h2>¡Tiempo!</h2><p style="font-weight:800">${nm(P,st.who)} ha conseguido ${st.hits} acierto${st.hits===1?'':'s'}.</p></div>`}
 
 /* ---------- ¿Quién soy? ---------- */
@@ -2976,7 +2976,7 @@ function padEm(st,me,P,rank){const w=nm(P,st.who);
   if(st.eph==='reveal')return`<div class="msg"><h2>${esc(st.opts[st.ok])}</h2><p style="font-weight:800">${st.pts[me]?'+'+st.pts[me]+' puntos':'¡Esta vez no!'}</p><div class="scores">${rank()}</div></div>`;
   return'<div class="msg"><p>…</p></div>'}
 
-/* ---------- Memory gigante ---------- */
+/* ---------- Parejas gigante (clave memory) ---------- */
 function newMe(){S.players.forEach(p=>{p.out=false;p.score=0});const n=S.me.size/2,set=shuffle(MEM[S.me.theme]||MEM.animales).slice(0,n);S.me2={cards:shuffle([...set,...set]),gone:{},up:[],turn:0,busy:false,qid:gxQid()};S.ov=null;whoosh();renderMe();gSend(true)}
 function meFlip(i){const r=S.me2;if(!r||r.busy||r.gone[i]||r.up.includes(i)||i<0||i>=r.cards.length)return;r.up.push(i);blip();
   if(r.up.length===2){const[a,b]=r.up;if(r.cards[a]===r.cards[b]){r.gone[a]=r.gone[b]=r.turn+1;S.players[r.turn].score+=100;r.up=[];fan0();
@@ -3466,7 +3466,7 @@ function padHx(st,me,P,rank){const w=nm(P,st.who),head=`<div class="q">${st.neg?
     return`<div class="msg"><h2 style="color:${a.pts?'#7ee36b':'var(--red)'}">${a.pts?'¡Acertaste! +'+a.pts:a.o<0?'¡Sin respuesta!':'¡Fallaste!'}</h2><p style="font-weight:800">${w} eligió: «${esc(st.opts[st.pick])}»${st.fast===me?' · ⚡ ¡El más rápido!':''}</p><div class="scores">${rank()}</div></div>`}
   return'<div class="msg"><p>Preparando la ronda…</p></div>'}
 
-/* ---------- El rosco ---------- */
+/* ---------- La rueda de letras (clave rosco) ---------- */
 const roNorm=w=>nrm(w);
 function roBuild(){const L=S.ro.lvl||'m',fb={e:['e','m'],m:['m','e'],h:['h','m']}[L];return RL.map(l=>{let c=[];for(const lv of fb){c=RD.filter(x=>x[0]===l&&x[1]===lv);if(c.length)break}const x=pick(c);const ans=x[3],first=roNorm(ans)[0];return{l,d:x[2],a:ans,cont:first!==l,st:0}})}
 function newRo(){S.players.forEach(p=>{p.out=false;p.score=0});S.ro2={k:0};S.ov=null;nextRo()}
@@ -3485,19 +3485,19 @@ function renderRo(){const r=S.ro2,P=S.players;if(!r||!r.k)return;const w=P[r.who
   if(r.ph==='ready'){c=`<small>Le toca a</small><div class="tm" style="color:${COL[r.who%8]}">${esc(w)}</div><div class="df">${esc(pr)} presenta${S.zn?' desde su móvil':': coge la tablet sin que '+esc(w)+' la vea'}.</div><button class="btn" data-ro="go">¡Empezar!</button>`}
   else if(r.ph==='play'){c=`<div id="rbar" style="display:none"><i></i></div><div class="tm" id="rbarn"></div><small>${x.cont?'CONTIENE LA '+x.l:'EMPIEZA POR '+x.l}</small><div class="df">${esc(x.d)}</div>${S.zn?'':`<div class="an">${esc(x.a)}</div>`}`;
     if(!S.zn)ctl=`<div class="rbt"><button class="ok" data-ro="ok">Acierto</button><button class="ko" data-ro="ko">Fallo</button><button class="ps" data-ro="ps">Pasar palabra</button></div><p style="font-weight:800;font-size:14px;opacity:.8">La respuesta (en verde) es solo para ${esc(pr)}.</p>`}
-  else{c=`<small>¡Fin del rosco!</small><div class="tm">${r.hits}</div><div class="df">${r.full?'¡ROSCO COMPLETO! +10 de premio':'aciertos de '+esc(w)}</div><button class="btn" data-ro="next">${r.k>=tot?'Ver resultados':'Siguiente rosco'}</button>`;
+  else{c=`<small>¡Fin de la rueda!</small><div class="tm">${r.hits}</div><div class="df">${r.full?'¡RUEDA COMPLETA! +10 de premio':'aciertos de '+esc(w)}</div><button class="btn" data-ro="next">${r.k>=tot?'Ver resultados':'Siguiente rueda'}</button>`;
     ctl=`<div class="res" style="max-height:40vh;overflow:auto">${r.R.filter(y=>y.st!==1).map(y=>`<div><span>${y.l}: ${esc(y.a)}</span><span>${y.st===2?'fallo':'sin contestar'}</span></div>`).join('')||'<div class="w"><span>¡Todas acertadas!</span><span></span></div>'}</div>`}
   $('rcen').innerHTML=c;$('rctl').innerHTML=ctl;if(r.ph==='play')turnTimerPaint('rbar',S.ro.time)}
 $('rosco').addEventListener('click',e=>{const b=e.target.closest('[data-ro]');if(!b||S.ov)return;const a=b.dataset.ro,r=S.ro2;if(a==='go')roStart();else if(a==='next')nextRo();else if(r.ph==='play')roMark(a)});
 function stRo(){const r=S.ro2;if(!r||!r.k)return{};const x=r.R[r.cur];return{rph:r.ph,who:r.who,pres:r.pres,l:x.l,cont:x.cont,d:x.d,a:x.a,hits:r.hits,full:r.full,st:r.R.map(y=>y.st).join(''),left:r.ph==='play'?Math.max(0,(tEnd-NOW())/1000):S.ro.time,dur:S.ro.time,rk:r.k+'-'+r.ph+'-'+r.cur}}
 function padRo(st,me,P){const lab=`${st.cont?'Contiene la':'Empieza por'} ${st.l}`;
-  if(st.rph==='ready')return(st.pres===me||st.who===me)?`<div class="msg"><h2>${st.who===me?'¡Tu rosco!':'¡Presentas tú!'}</h2><p style="font-weight:800">${st.who===me?'Responde en voz alta. '+nm(P,st.pres)+' leerá las definiciones.':'Leerás las definiciones a '+nm(P,st.who)+' y verás las respuestas. ¡Que no mire tu móvil!'}</p></div><button class="jbig y" data-ja="rgo">¡Empezar!</button>`:`<div class="msg"><p class="lab">Rosco de</p><div class="big2">${nm(P,st.who)}</div></div>`;
+  if(st.rph==='ready')return(st.pres===me||st.who===me)?`<div class="msg"><h2>${st.who===me?'¡Tu rueda!':'¡Presentas tú!'}</h2><p style="font-weight:800">${st.who===me?'Responde en voz alta. '+nm(P,st.pres)+' leerá las definiciones.':'Leerás las definiciones a '+nm(P,st.who)+' y verás las respuestas. ¡Que no mire tu móvil!'}</p></div><button class="jbig y" data-ja="rgo">¡Empezar!</button>`:`<div class="msg"><p class="lab">Rueda de</p><div class="big2">${nm(P,st.who)}</div></div>`;
   if(st.rph==='play'){if(st.pres===me)return`<div id="zjbar"><i></i></div><div class="lab">${lab} · ${st.hits} aciertos</div><div class="jcard">${esc(st.d)}</div><div class="jcard" style="background:#3cbf5c;color:#fff">${esc(st.a)}</div><div class="tbtns"><button class="ok" data-jro="ok">Acierto</button><button class="ko" data-jro="ko">Fallo</button></div><button class="ps" style="min-height:60px;font:400 22px 'Lilita One';border-radius:14px" data-jro="ps">Pasar palabra</button>`;
     if(st.who===me)return`<div id="zjbar"><i></i></div><div class="msg"><h2>${lab}</h2><p style="font-weight:800;font-size:20px">Escucha la definición y responde en voz alta.</p><p class="lab">${st.hits} aciertos</p></div>`;
     return`<div id="zjbar"><i></i></div><div class="lab">${lab}</div><div class="jcard">${esc(st.d)}</div><p class="lab">${nm(P,st.who)} lleva ${st.hits} aciertos. ¡Chis, no sopléis!</p>`}
-  return`<div class="msg"><h2>${st.full?'¡ROSCO COMPLETO!':'¡Fin del rosco!'}</h2><p style="font-weight:800">${nm(P,st.who)}: ${st.hits} aciertos${st.full?' + 10 de premio':''}.</p></div>`}
+  return`<div class="msg"><h2>${st.full?'¡RUEDA COMPLETA!':'¡Fin de la rueda!'}</h2><p style="font-weight:800">${nm(P,st.who)}: ${st.hits} aciertos${st.full?' + 10 de premio':''}.</p></div>`}
 
-/* ---------- Quick Stop ---------- */
+/* ---------- Stop relámpago (clave quick) ---------- */
 function kdraw(){if(!S.kdeck.length){const src=S.k.mode==='easy'?EASY:S.k.mode==='hard'?HARD:EASY.concat(HARD);S.kdeck=shuffle(src).filter(c=>c!==S.kcat)}return S.kdeck.pop()}
 const kfresh=h=>{const free=LET.filter(l=>!h.includes(l));return free[Math.random()*free.length|0]};
 function newK(){S.players.forEach(p=>p.out=false);S.hands=S.players.map(()=>shuffle(LET).slice(0,S.k.cards));S.kcat=kdraw();S.klast=null;S.ov=null;render();$('kmsg').textContent=''}

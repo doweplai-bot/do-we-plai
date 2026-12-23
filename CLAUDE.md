@@ -12,7 +12,7 @@ manifest.webmanifest  ← app instalable (PWA)
 img/                  ← ilustraciones de cada juego (<juego>.webp, 510×319) y mapas SVG (Natural Earth)
 icons/  fonts/  og.png← icono, fuentes locales (Lilita One, Nunito) e imagen para compartir
 tests/                ← pruebas con jsdom (ver abajo)
-tools/                ← scripts auxiliares (cartas imprimibles de Quick Stop, mapas)
+tools/                ← scripts auxiliares (cartas imprimibles de Stop relámpago, mapas)
 ```
 
 No hay framework ni build: se edita `index.html` directamente. Mantén todo en ese único archivo

@@ -11,15 +11,15 @@ LET=list('ABCDEFGHIJLMNOPRSTUV')
 RED,BLUE,INK,YEL,GRN,ORG=map(HexColor,['#e8382c','#1f2b7a','#1b1b2e','#ffd23f','#2f9a3a','#e8781a'])
 W,H=A4;CW,CH=63*mm,88*mm;MX=(W-3*CW)/2;MY=(H-3*CH)/2
 B='Helvetica-Bold';R='Helvetica'
-c=canvas.Canvas('/home/claude/pdfgen/Quick Stop - cartas imprimibles.pdf',pagesize=A4)
-c.setTitle('Quick Stop - cartas imprimibles');c.setAuthor('Juegos en familia')
+c=canvas.Canvas('/home/claude/pdfgen/Stop relámpago - cartas imprimibles.pdf',pagesize=A4)
+c.setTitle('Stop relámpago - cartas imprimibles');c.setAuthor('Juegos en familia')
 
 def center_lines(lines,x,y,font,size,lead):
     for i,l in enumerate(lines): c.drawCentredString(x,y-i*lead,l)
 
 # hoja de reglas
 c.setFillColor(BLUE);c.rect(0,H-60*mm,W,60*mm,0,1)
-c.setFillColor(YEL);c.setFont(B,40);c.drawString(20*mm,H-32*mm,'Quick Stop');
+c.setFillColor(YEL);c.setFont(B,40);c.drawString(20*mm,H-32*mm,'Stop relámpago');
 c.setFillColor(white);c.setFont(B,15);c.drawString(20*mm,H-44*mm,'Cartas para imprimir y jugar sin tablet')
 y=H-75*mm
 def h(t):
