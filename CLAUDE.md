@@ -32,6 +32,7 @@ salvo imágenes, fuentes y mapas.
   - Dentro de Claude usa `claude.use('room')`; fuera (GitHub Pages) usa PeerJS (id `juegosenfamilia-concurso-<CÓDIGO>`).
   - **Cuidado:** `gState()` ya usa las claves `g`, `code`, `ph`, `players`, `ov`, `paused`… El objeto que devuelve cada `stX()` no puede usar esas claves (un `g:` rompió Sopa de letras).
 - **Compartir wifi** (`#zwifi` en la sala, ventana `#shw`): QR `WIFI:…` dibujado en la tablet (`wfStr`). Los datos se escriben a mano y viven solo en `localStorage 'juegos-wifi'`: nunca en `S` ni en `gState`. Prueba: `tests/wifi.js`.
+- **Ajustes guardados** (`juegos-cfg`): al cargar se mezclan con los de serie, porque los guardados antes de añadir una opción no la tienen (Estatuas se quedó sin canciones por eso). Prueba: `tests/ajustes.js`.
 - **Reloj**: usa siempre `NOW()` (no `performance.now()`): la pausa congela el tiempo. `turnTimer(seg, alAcabar, idBarra)` y `turnTimerPaint(idBarra, total)`.
 - **Utilidades**: `$()`, `esc()`, `pick()`, `shuffle()`, `nrm()` (mayúsculas sin tildes), `scH(P,{now,b})` (marcador), `podium(P)`, `show(t,p,botones)` (overlay), `speak(t)` (voz), sonidos `blip tock buzz roll whoosh fanfare applause`, `seenPop(clave,mazo)` (no repetir preguntas entre veladas), `avOf(p,i)` (avatar).
 - **Juegos nuevos (desde Bingo)** usan helpers comunes: `gxP(prefijo,{n,w,sc,ic,t,p,g,f,bar,ph})`, `gxPass`, `gxPl`, `gxBar`, `mkPad` (pizarra de dibujo), `GXA[clave]=(i,a,d)=>{}` para acciones de móviles; en el móvil, botones `data-jx="accion:valor"` y `data-jxt="accion:idInput"`.

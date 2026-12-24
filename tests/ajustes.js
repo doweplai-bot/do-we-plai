@@ -1,0 +1,7 @@
+/* Unos ajustes guardados con una versión antigua no dejan opciones vacías: node tests/ajustes.js */
+const {JSDOM}=require('jsdom'),fs=require('fs');const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8').replace('/* ---------- pintado general ---------- */','window.EV=c=>eval(c);\n/* ---------- pintado general ---------- */');
+const mk=c=>new JSDOM(html,{url:'http://localhost/',runScripts:'dangerously',beforeParse(w){w.HTMLCanvasElement.prototype.getContext=()=>null;w.scrollTo=()=>{};if(c)w.localStorage.setItem('juegos-cfg',JSON.stringify(c))}}).window;
+let bad=0;const ok=(t,c,x='')=>{if(!c)bad++;console.log('  '+(c?'OK   ':'FALLO')+' '+t+' '+x)};
+const L=html.match(/\[('tb',[^\]]*)\]\.forEach/)[1].replace(/'/g,'').split(',');const A=mk(),viejo={players:['Ana','Leo','Eva']};L.forEach(k=>viejo[k]={net:0});viejo.et={net:0,mode:'pts',rounds:12,pose:0};const B=mk(viejo);
+const F=B.EV("Object.keys(OPTS).flatMap(g=>OPTS[g].groups.filter(x=>x[1]&&(CFG()[g]||{})[x[1]]===undefined).map(x=>g+'.'+x[1]))"),F0=A.EV("Object.keys(OPTS).flatMap(g=>OPTS[g].groups.filter(x=>x[1]&&(CFG()[g]||{})[x[1]]===undefined).map(x=>g+'.'+x[1]))");
+ok('ninguna opción se queda vacía',F.every(x=>F0.includes(x)),F.filter(x=>!F0.includes(x)).join());ok('lo guardado se respeta',B.EV('S.et.mode+S.et.rounds+S.et.pose')==='pts120');ok('Estatuas tiene canciones',B.EV('etPool().length')>40,B.EV('etPool().length'));process.exit(bad?1:0);
