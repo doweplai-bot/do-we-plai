@@ -228,7 +228,7 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 @media (max-width:600px){#autom{padding:0;place-items:end center}#autom>div{border-radius:26px 26px 0 0;padding:16px 16px 0}#aug{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#aug em{font-size:14px}#autom #auq button{padding:8px 11px;font-size:16px}#autom .au2 button{padding:8px 11px;font-size:15px}#aug small{font-size:11px;padding:2px 7px}.auf .btn{flex:1 1 100%}#aus{flex:1 1 100%}}
 /* por qué juego va la velada: vive en la barra de arriba del juego abierto (velBadge), para no tapar a los jugadores */
 #autob{flex:none;align-self:center;background:#7ee36b;color:#14172a;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:800;white-space:nowrap}@media (max-width:600px){#autob span{display:none}}</style>
-<div id="autob" class="hide"></div>
+<div id="autob" class="hide"></div><button id="yob" class="hide"></button>
 <div id="rcvm" class="hide" role="dialog" aria-label="Recuperar partida"><div><div style="font-size:60px;line-height:1">📡</div><h2>¿Recuperamos la partida?</h2><p>Había una partida con móviles a medias:</p><p id="rcvp" style="font-weight:800"></p><button class="btn big" id="rcvgo">Sí, recuperarla</button><button class="ghost" id="rcvno">No, empezar de cero</button></div></div>
 <div id="rcvst" class="hide"></div>
 <style>#rcvm{position:fixed;top:0;right:0;bottom:0;left:0;z-index:64;background:rgba(5,8,30,.85);display:grid;place-items:center;padding:16px}#rcvm>div{background:#fffaf0;color:#1b1b2e;border-radius:26px;padding:22px;max-width:520px;display:grid;gap:10px;text-align:center}#rcvm h2{color:#e2432f;margin:0}#rcvm p{margin:0}
@@ -284,7 +284,7 @@ if(!String.prototype.matchAll)String.prototype.matchAll=function(x){var a=[];thi
     <details name="faq"><summary>¿Cuánto cuesta jugar?</summary><div><p>Nada. Todos los juegos son gratis, sin anuncios y sin registrarse.</p></div></details>
     <details name="faq"><summary>¿Cómo se mantiene la web?</summary><div><p>Do we plAI? funciona de forma altruista: nadie cobra por ella y no hay publicidad. Si os lo pasáis bien y os apetece echar una mano, <b>se agradece mucho cualquier ayuda</b>, por pequeña que sea. Es totalmente voluntaria: se juega igual con ella que sin ella.</p><p><a class="bmc" href="https://buymeacoffee.com/edustick" target="_blank" rel="noopener" aria-label="¿Me invitas a un café? Buy Me a Coffee, se abre en otra página"><i aria-hidden="true">☕</i><span>¿Me invitas a un café?</span></a></p></div></details>
     <details name="faq"><summary>¿Qué necesito para jugar?</summary><div><p>Una tablet, un ordenador o un móvil con navegador. Muchos juegos van con un solo aparato que os vais pasando. Si lo conectáis a la tele, todavía mejor.</p></div></details>
-    <details name="faq"><summary>¿Cómo se conectan los móviles?</summary><div><p>Elegid un juego «con móviles» en la tablet. Saldrá un código QR: cada uno lo escanea con la cámara de su móvil, o entra en esta web y toca «Tengo un código». No hay que instalar nada.</p></div></details>
+    <details name="faq"><summary>¿Cómo se conectan los móviles?</summary><div><p>Elegid un juego «con móviles» en la tablet. Saldrá un código QR: cada uno lo escanea con la cámara de su móvil, o entra en esta web y toca «Tengo un código». No hay que instalar nada. Quien tiene la tablet también puede jugar en ella: en la sala, «Yo también juego en este aparato». Así, para dos personas bastan dos aparatos.</p></div></details>
     <details name="faq"><summary>¿Qué es una velada?</summary><div><p>Varios juegos seguidos con un solo marcador, por equipos o cada uno por su cuenta, y entrega de trofeos al final. Los juegos los elegís vosotros o salen por sorteo.</p></div></details>
     <details name="faq"><summary>¿Funciona sin internet?</summary><div><p>Los juegos de una sola tablet, casi todos, una vez que hayáis abierto la web con conexión. Hace falta internet para jugar con móviles, para la música, para Geo 360 y para descargar el detector de caras la primera vez.</p></div></details>
     <details name="faq"><summary>¿Qué pasa con mis datos, la cámara y el micrófono?</summary><div><p>No hay cuentas. Los nombres, los ajustes y los resultados se guardan solo en vuestro aparato. La cámara y el micrófono se encienden solo en los juegos que los usan y con vuestro permiso; las fotos y las voces no se suben a ninguna web ni se guardan.</p></div></details>
@@ -1340,7 +1340,7 @@ body.tv #teambar{font-size:26px}
 </style>
 <section id="zlobby" class="page hide">
   <div class="row"><button class="ghost" id="zlhome" data-zlhome>← Volver al menú de juegos</button><button class="ghost" id="zlback">⚙️ Opciones del juego</button></div>
-  <header class="sthd"><div id="zlimg"></div><div><h1 id="zltitle"></h1><p class="sub">Cada jugador entra desde su móvil. La tablet hace de pantalla principal.</p></div></header>
+  <header class="sthd"><div id="zlimg"></div><div><h1 id="zltitle"></h1><p class="sub">Cada jugador entra desde su móvil. Este aparato es el tablero, y también se puede jugar en él.</p></div></header>
   <div class="lob">
     <div class="panel">
       <h2>Código de la sala</h2>
@@ -1353,6 +1353,9 @@ body.tv #teambar{font-size:26px}
     <div class="panel">
       <h2>Jugadores conectados</h2>
       <div id="zplist"></div>
+      <div id="yow"><button class="btn" id="yobt">🙋 Yo también juego en este aparato</button>
+        <div id="yof" class="hide"><button id="yoav" aria-label="Cambiar avatar">🦊</button><input id="yon" maxlength="14" autocomplete="off" placeholder="¿Cómo te llamas?" aria-label="Tu nombre"><button class="btn" id="yok">Entrar</button></div>
+        <p id="yoi"></p></div>
       <p id="zstat"></p>
       <p id="znet" style="font-size:.8em;opacity:.7;margin:4px 0 0"></p>
       <div class="panel" style="background:rgba(255,255,255,.06);margin:10px 0">
@@ -1392,6 +1395,13 @@ body.tv #teambar{font-size:26px}
 @media (max-height:520px) and (min-width:600px){#zjoin .f{max-width:880px;grid-template-columns:1fr 1fr;gap:6px 18px;align-items:center}#zjoin .jcard2{grid-column:1;grid-row:1/7}#zjoin .f>:not(.jcard2){grid-column:2}}
 @media (max-height:570px){#zjoin .jhead p{display:none}#zjoin .f{gap:6px}#zjoin .jcard2{padding:8px 12px;gap:6px}#zjoin .jback2{padding:7px 14px}}
 body.big #zjoin{min-height:calc(100vh/1.2);min-height:calc(100dvh/1.2)}@media (max-width:720px),(max-height:900px){body.big #zjoin:has(#zjplay.hide){zoom:1.04;min-height:calc(100vh/1.04);min-height:calc(100dvh/1.04)}}
+/* «Yo también juego en este aparato»: el mando (#zjoin) se pone encima del tablero, o a su lado (yosp) si hay que mirar las dos cosas */
+#zjoin.yo{position:fixed;top:0;right:0;bottom:0;left:0;z-index:8;min-height:0!important;zoom:1!important;overflow:auto;overscroll-behavior:contain;background:radial-gradient(circle at 70% 40%,var(--bg2),var(--bg) 70%)}#zjoin.yo #zjbody{min-height:min-content}
+#yotb{flex:none;margin-left:auto;background:var(--yel);color:var(--cink);border-radius:99px;padding:8px 14px;font-weight:800;font-size:15px;min-height:40px;white-space:nowrap}#zjoin.yo #zjread{margin-left:0}#zjoin.yo #zjme{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#yob{flex:none!important;align-self:center;background:rgba(255,255,255,.16);color:#fff;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:800;white-space:nowrap;min-height:36px}#yob.on{background:var(--yel);color:var(--cink);animation:yoP 1s infinite ease-in-out}@keyframes yoP{50%{box-shadow:0 0 0 5px rgba(255,210,63,.4)}}@media (prefers-reduced-motion:reduce){#yob.on{animation:none}}
+body.yosp #zjhead,body.yosp #zjbody>.q,body.yosp #zjbody>.lab:first-child{display:none}body.yosp #zjbody .jbig{flex:1;min-height:140px!important}
+@media (orientation:portrait){body.yosp #zjoin.yo{top:56%;padding:8px}body.yosp .play,body.yosp #tocam{height:56vh}body.yosp .play>.side,body.yosp #tocam>.krow{display:none}body.yosp #tocam{grid-template-rows:minmax(0,1fr)}body.yosp #zjbtns{grid-template:1fr 1fr/1fr 1fr}body.yosp #zjbtns .za{padding:6px 8px 6px 62px;min-height:0;font-size:clamp(16px,3.4vw,26px)}body.yosp .play .zop{display:none}body.yosp #zjbody .mqm{width:min(100%,54vh)}body.yosp #zjbody>.jcard{padding:8px;font-size:17px!important}}@media (orientation:landscape){body.yosp #zjoin.yo{left:60%}body.yosp .play,body.yosp #tocam{width:60vw;box-sizing:border-box}}
+#yow{margin-top:12px}#yof{display:flex;flex-wrap:wrap;gap:10px;align-items:center}#yof.hide{display:none}#yoav{width:54px;height:54px;border-radius:50%;border:3px solid var(--yel);background:#fff;font-size:32px;padding:0;flex:none}#yon{flex:1 1 150px;min-width:0;box-sizing:border-box;font:800 20px Nunito,sans-serif;border:0;border-radius:14px;padding:12px 14px;min-height:52px;background:#fff;color:var(--cink)}#yoi{margin:8px 0 0;font-weight:700;font-size:15px;opacity:.9}#yoi:empty{display:none}
 #zjhead{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:800}
 #zjhead b{font:400 26px "Lilita One";color:var(--yel)}
 #zjbody{flex:1;display:flex;flex-direction:column;gap:10px;min-height:0}
@@ -1438,7 +1448,7 @@ body.big #zjoin{min-height:calc(100vh/1.2);min-height:calc(100dvh/1.2)}@media (m
     <button class="jback" id="zjback">← Volver al menú</button>
   </div>
   <div id="zjplay" class="hide" style="display:contents">
-    <div id="zjhead"><span id="zjme"></span><button id="zjread" aria-label="Leer en voz alta">🔈</button><button id="zjhelp" aria-label="Reglas del juego">?</button><b id="zjsc">0</b></div>
+    <div id="zjhead"><span id="zjme"></span><button id="yotb" class="hide">📋 Tablero</button><button id="zjread" aria-label="Leer en voz alta">🔈</button><button id="zjhelp" aria-label="Reglas del juego">?</button><b id="zjsc">0</b></div>
     <div id="zjbody"></div>
   </div>
 </section>
@@ -2005,7 +2015,7 @@ function show(t,p,btns){
 function menuOpen(){stop();S.left=S.b.time;const A=S.auto;S.ov={t:'Menú',p:'Partida en pausa',men:1,btns:[['▶','Seguir jugando','','resume','go'],['📖','Reglas','Cómo se juega','','','data-help'],['🔁','Empezar de nuevo','Otra partida desde cero','again'],['⚙️','Opciones','Rondas, tiempo, dificultad…','setup'],
   A?['🔀','Cambiar de juego','Volver a los juegos de la velada','roul']:['🎲','Otro juego al azar','Que decida la ruleta','roul'],['🚪',A?'Terminar la velada':'Salir al inicio',A?'Los puntos quedan guardados':'Los puntos van al marcador de la velada','home','out']]};paintOv()}
 function menuPaint(o){const g=GCB[S.game];$('ovb').innerHTML=`<div class="mnh"><img src="${g.img}" alt=""><div><h2>${esc(OPTS[S.game].title)}</h2><p>${S.auto?`Velada · juego ${Math.min(S.auto.k+1,S.auto.n)} de ${S.auto.n}`:o.p}</p></div></div><div class="mnb">${o.btns.map(([i,l,d,a,c,x])=>`<button class="${c||''}" ${a?`data-a="${a}"`:x}><i aria-hidden="true">${i}</i><span><b>${l}</b>${d?`<small>${d}</small>`:''}</span></button>`).join('')}</div>`;$('ovb').querySelector('.go').focus({preventScroll:true})}
-function paintOv(){const o=S.ov;$('ov').classList.toggle('hide',!o);$('ov').classList.toggle('men',!!(o&&o.men));if(!o)return;if(o.men)return menuPaint(o);$('ovt').textContent=o.t;$('ovp').textContent=o.p;$('ovb').innerHTML=o.btns.map(([l,a],i)=>`<button class="${i?'ghost':'btn'}" data-a="${a}">${esc(l)}</button>`).join('');const b0=$('ovb').querySelector('button');if(b0)b0.focus()}
+function paintOv(){const o=S.ov;setTimeout(yoPaint,0);$('ov').classList.toggle('hide',!o);$('ov').classList.toggle('men',!!(o&&o.men));if(!o)return;if(o.men)return menuPaint(o);$('ovt').textContent=o.t;$('ovp').textContent=o.p;$('ovb').innerHTML=o.btns.map(([l,a],i)=>`<button class="${i?'ghost':'btn'}" data-a="${a}">${esc(l)}</button>`).join('');const b0=$('ovb').querySelector('button');if(b0)b0.focus()}
 $('ovb').onclick=e=>{const a=(e.target.closest('[data-a]')||{dataset:{}}).dataset.a;if(!a)return;S.ov=null;paintOv();
   if(a==='round')NEW();
   else if(a==='cont'){S.left=S.b.time;render()}
@@ -2291,7 +2301,7 @@ async function netJoin(code,onState,onLost){
       c.on('open',()=>{clearTimeout(to);up=true;ok({send:d=>c.open&&c.send(d),close:()=>{up=false;peer.destroy()}})});
       c.on('data',d=>d&&typeof d==='object'&&onState(d));c.on('close',lost);c.on('error',e=>{JD.err=String(e&&(e.type||e.message)||'error').slice(0,40);lost()});
       c.on('iceStateChanged',s=>{if(JD.ice[JD.ice.length-1]!==s)JD.ice.push(s);if(s==='failed')lost()})})})}
-function netClose(){if(S.zn&&!S._restoring)hostClear();clearInterval(zBint);clearInterval(jHi);try{NET&&NET.close()}catch(e){}NET=null;if(S.zn){S.zn=false}if(S.lp){S.players=S.lp;S.lp=null}}
+function netClose(){if(S.zn&&!S._restoring)hostClear();clearInterval(zBint);clearInterval(jHi);try{NET&&NET.close()}catch(e){}NET=null;if(S.zn){S.zn=false}if(S.lp){S.players=S.lp;S.lp=null}yoOff()}
 
 /* anfitrión (tablet) */
 let zCode='',gLast='',gSent=0;
@@ -2308,7 +2318,7 @@ function gState(){
 let hsT=0;
 function hostSave(){if(inClaude()||!S.zn||!zCode)return;const now=Date.now();if(now-hsT<1500)return;hsT=now;try{const{hist,ov,...rest}=S;localStorage.setItem('juegos-host',JSON.stringify({t:now,code:zCode,np:NP,s:{...rest,running:false,players:null}}))}catch(e){}}
 function hostClear(){try{localStorage.removeItem('juegos-host')}catch(e){}}
-function gSend(force){hostSave();if(!S.zn||!NET)return;const st=gState(),k=JSON.stringify(st,noT),now=Date.now();if(force||k!==gLast||now-gSent>2000){gLast=k;gSent=now;NET.send(st)}}
+function gSend(force){hostSave();if(!S.zn||!NET)return;const st=gState(),k=JSON.stringify(st,noT),now=Date.now();if(force||k!==gLast||now-gSent>2000){gLast=k;gSent=now;NET.send(st);yoFeed(st)}}
 function zB(){gSend(true)}
 const stB=()=>({cat:S.cat,cur:S.cur,used:S.used,running:S.running,left:S.running?Math.max(0,(deadline-NOW())/1000):S.b.time,dur:S.b.time});
 const stP=()=>({syl:S.syl,cur:S.cur,running:S.running,lives:S.players.map(p=>p.lives)});
@@ -2403,6 +2413,7 @@ function renderLobby(){
   else{$('zhow').textContent='En cada móvil, abrid este mismo juego, tocad «Unirme con mi móvil» y escribid el código.';$('zurl').textContent='';$('zqr').innerHTML='';$('zqr').dataset.c=''}
   if(S.tvd>=NP.length)S.tvd=0;
   $('zplist').innerHTML=NP.length?NP.map((p,i)=>`<span style="border:3px solid ${COL[i%12]};display:inline-flex;gap:6px;align-items:center"><span style="font-size:1.4em">${avOf(p,i)}</span>${esc(p.name)}${S.tm.on?`<button data-tm="${i}" style="background:${TEAMC[teamOf(p,i)]};color:#14172a">${TEAMN[teamOf(p,i)]}</button>`:''}${S.tv?`<button data-tvp="${i}" style="background:${i===S.tvd?'var(--yel)':'rgba(255,255,255,.15)'};color:${i===S.tvd?'#14172a':'#fff'}">${i===S.tvd?'mando':'dar mando'}</button>`:''}</span>`).join(''):'<span style="opacity:.6">Esperando jugadores…</span>';
+  yoLobby();
   $('ztv').textContent=S.tv?'Activado':'Desactivado';$('ztv').style.background=S.tv?'var(--yel)':'';$('ztv').style.color=S.tv?'var(--cink)':'';
   $('ztvh').textContent=S.tv?(NP.length?`El mando lo lleva ${NP[S.tvd].name}: desde su móvil podrá empezar, pasar de ronda y todo lo demás. Toca otro nombre para cambiarlo.`:'El primero que entre llevará el mando desde su móvil.'):'Para proyectar esta pantalla en la tele: sin botones, todo más grande y uno de los móviles hace de mando.';
   const min=lobMin(),okN=NP.length>=min,skip=S.auto&&okN?RK().filter(k=>OPTS[k].min>NP.length):[];
@@ -2410,16 +2421,57 @@ function renderLobby(){
   $('zroul').disabled=!NP.length;$('zroul').style.opacity=NP.length?1:.5;
   $('zstart').disabled=!okN;$('zstart').style.opacity=okN?1:.5;$('zstart').textContent='¡Empezar!';
 }
-$('ztv').onclick=()=>{S.tv=!S.tv;blip();render();gSend(true)};
+$('ztv').onclick=()=>{S.tv=!S.tv;if(S.tv&&yoIn())yoOut();blip();render();gSend(true)};
 $('zplist').onclick=e=>{const t=e.target.closest('[data-tm]');if(t){const i=+t.dataset.tm,p=NP[i];S.tm.of[p.name]=(teamOf(p,i)+1)%S.tm.n;blip();renderLobby();saveCfg();return}const p=e.target.closest('[data-tvp]');if(!p||!S.tv)return;S.tvd=+p.dataset.tvp;blip();renderLobby();gSend(true)};
 $('zroul').onclick=()=>{if(NP.length)goRoul()};
 $('zstart').onclick=()=>{if(S.auto){if(NP.length<lobMin())return;goRoul();return}if(NP.length<OPTS[S.game].min)return;S.screen='play';NEW();render();gSend(true)};
 $('zlback').onclick=()=>{netClose();S.screen='setup';render()};
 document.querySelectorAll('[data-zlhome]').forEach(b=>b.onclick=()=>{S.auto=null;netClose();S.screen='home';render()});
 
+/* ---------- «Yo también juego en este aparato» ----------
+   El aparato que dirige es además un jugador: su mando es el mismo de los móviles (JS, renderPad), pero los mensajes no salen a la red.
+   YOM: el mando no se abre solo, porque se juega delante de la pantalla. YOX: secretos; tampoco se abre solo, por si el aparato está en la mesa.
+   YOS: hay que mirar el tablero mientras se contesta, así que salen los dos a la vez. */
+const YOM=/^(dragon|globo|burbujas|caras|pollito|risa|estatuas|bomba)$/,YOX=/^(colorines|domino|quick|lobo|impo|detec|amigo|tabu|mimica|dictado|emocion|rosco|sombrero|isla|quiendiria|harias|dibuja|habitacion)$/,
+  YOS={geo:s=>s.gph==='look',zoom:s=>s.zph==='play',misterio:s=>s.oph==='play',toca:()=>true};
+const YOAV={bomba:'En este juego quien desactiva ve la bomba y los demás, el manual. Si juegas aquí, tendrás las dos cosas delante: mejor usa otro aparato.',frente:'Cuando adivines tú, ponte este aparato en la frente sin mirar la pantalla.'};
+const YO={on:false,v:false,act:false,key:'',seen:'',t:0};
+const yoIn=()=>S.zn&&NP.some(p=>p.id===YOID),jOn=()=>S.screen==='join'||yoIn();
+function yoOff(){if(!YO.on)return;YO.on=YO.v=YO.act=false;YO.key=YO.seen='';clearTimeout(YO.t);cancelAnimationFrame(jRaf);JS.id=JPID;JS.st=null;jLastHtml='';$('zjbody').innerHTML='';yoPaint()}
+function yoOut(){const i=NP.findIndex(p=>p.id===YOID);if(i>=0&&S.screen==='lobby'){NP.splice(i,1);yoOff();renderLobby();gSend(true)}}
+const yoTxt=()=>$('zjbody').textContent.replace(/[\d\s]+/g,'');
+function yoFeed(st){if(!yoIn())return yoOff();const p=NP.find(x=>x.id===YOID);YO.on=true;JS.id=YOID;JS.name=p.name;JS.st=st=JSON.parse(JSON.stringify(st));JS.lastOv=st.ov?st.ov.t+st.ov.p:'';/* el tablero ya hace sonar los avisos */
+  if(st.ph!=='play'){YO.v=YO.act=false;YO.key='';yoPaint();return}
+  $('zjform').classList.add('hide');$('zjplay').classList.remove('hide');onState(st);renderPad();yoPaint()}
+/* ¿hay algo que tocar en el mando? */
+const yoCan=()=>{const s=JS.st,f=s&&YOS[s.g];return!!(f&&f(s))&&s.g==='toca'||!!$('zjbody').querySelector('button:not(:disabled),input,textarea,canvas,.mqm.on,[data-jbm]')};
+function yoPaint(){const e=$('zjoin'),b=$('yob'),live=YO.on&&yoIn()&&S.screen==='play'&&JS.st&&JS.st.ph==='play'&&JS.st.g===S.game;
+  if(live){const s=JS.st,can=yoCan(),key=s.g+(s.qid||''),auto=!YOM.test(s.g)&&!YOX.test(s.g);
+    if(can&&(!YO.act||key!==YO.key)){clearTimeout(YO.t);YO.t=0;if(auto)YO.v=true}
+    else if(!can&&YO.act&&YO.v&&!YO.t)YO.t=setTimeout(()=>{YO.t=0;if(!yoCan()){YO.v=false;yoPaint()}},1100);
+    YO.act=can;YO.key=key}
+  const free=live&&!S.ov&&!pauseAt,on=free&&YO.v,sp=on&&!!YOS[S.game]&&YOS[S.game](JS.st);
+  if(S.screen!=='join')e.classList.toggle('hide',!on);e.classList.toggle('yo',!!on);document.body.classList.toggle('yosp',!!sp);$('yotb').classList.toggle('hide',!on||!!sp);
+  if(on)YO.seen=yoTxt();
+  const m=live&&document.querySelector(`#${S.game} [data-menu]`),bar=m&&m.parentElement;b.classList.toggle('hide',!bar||!!sp);if(!bar)return;
+  const x=$('autob').parentElement===bar?$('autob'):m;if(x.nextElementSibling!==b)x.after(b);
+  const hot=!on&&(YO.act||YOX.test(S.game)&&yoTxt()!==YO.seen),l=hot?'📱 ¡Mira tu mando!':'📱 Mi mando';if(b.textContent!==l)b.textContent=l;b.classList.toggle('on',hot)}
+$('yob').onclick=e=>{e.stopPropagation();clearTimeout(YO.t);YO.t=0;YO.v=true;blip();yoPaint();$('zjoin').scrollTop=0};
+$('yotb').onclick=()=>{clearTimeout(YO.t);YO.t=0;YO.v=false;blip();yoPaint()};
+let yoA='';
+function yoLobby(){const y=yoIn(),p=y&&NP.find(x=>x.id===YOID),full=!y&&NP.length>=12;if(y)$('yof').classList.add('hide');$('yow').classList.toggle('hide',!NET||!!S.tv||full);
+  $('yobt').textContent=y?'Dejar de jugar en este aparato':'🙋 Yo también juego en este aparato';$('yobt').className=y?'ghost':'btn';$('yobt').classList.toggle('hide',!y&&!$('yof').classList.contains('hide'));
+  $('yoi').textContent=(y?`Juegas aquí como ${p.name}. Cuando te toque, saldrá tu mando; con «Mi mando» y «Tablero» cambias de uno a otro.`:'Así no hace falta otro aparato solo para el tablero.')+(!S.auto&&YOAV[S.game]?' '+YOAV[S.game]:'')}
+$('yobt').onclick=()=>{blip();if(yoIn())return yoOut();if(!yoA)try{yoA=localStorage.getItem('juegos-av')||''}catch(e){}if(!AVS.includes(yoA))yoA=pick(AVS);$('yoav').textContent=yoA;
+  if(!$('yon').value){let n='';try{n=localStorage.getItem('juegos-name')||''}catch(e){}$('yon').value=n||(S.lp&&S.lp[0]?S.lp[0].name:'')}$('yof').classList.remove('hide');yoLobby();$('yon').focus()};
+$('yoav').onclick=()=>avOpen('Elige tu avatar',yoA,a=>{yoA=a;$('yoav').textContent=a});
+$('yok').onclick=()=>{const n=$('yon').value.trim().slice(0,14);if(!n)return $('yon').focus();if(S.screen!=='lobby'||!NET)return;try{ac()}catch(e){}try{localStorage.setItem('juegos-name',n);localStorage.setItem('juegos-av',yoA)}catch(e){}JS.sent={};onHostMsg({t:'hi',id:YOID,name:n,av:yoA})};
+$('yon').addEventListener('keydown',e=>{if(e.key==='Enter')$('yok').click()});
+
 /* jugador (móvil) */
 let jHi=0,JS={st:null,id:'',name:'',sent:{},nq:Math.random()*NQ.length|0,tEnd:0,tDur:1,t0:0,lastOv:''},jRaf=0;
 try{JS.id=localStorage.getItem('juegos-pid')||'';if(!JS.id){JS.id='p'+Math.random().toString(36).slice(2,10);localStorage.setItem('juegos-pid',JS.id)}}catch(e){JS.id='p'+Math.random().toString(36).slice(2,10)}
+const JPID=JS.id,YOID=JPID+'-yo';
 $('tojoin').onclick=()=>{S.screen='join';render()};
 $('zjlast').onclick=()=>{const b=$('zjlast');$('zjc').value=b.dataset.c;$('zjn').value=b.dataset.n;if(AVS.includes(b.dataset.a))JS.av=b.dataset.a;$('zjgo').click()};
 $('zjavb').onclick=()=>avOpen('Elige tu avatar',JS.av,a=>{JS.av=a;renderJoin()});
@@ -2434,7 +2486,8 @@ function renderJoin(){
   if(on)renderPad();
 }
 function joinRetry(now){if(!JS.want)return;clearTimeout(JS.rt);JS.tries=(JS.tries||0)+1;if(JS.tries>(JS.was?30:4)){$('zjerr').innerHTML=esc(JS.was?'Se ha perdido la conexión. Comprueba el wifi y vuelve a tocar «Entrar».':'La sala existe, pero no consigo conectar con la tablet. Vuelve a tocar «Entrar» y, si sigue igual, manda una captura de esta pantalla.')+'<br><small style="display:block;margin-top:6px;opacity:.75;font-size:.8em;word-break:break-word">'+esc(jdTxt())+'</small>';JS.tries=0;return}$('zjerr').textContent=JS.was?'Reconectando…':'Conectando… (intento '+(JS.tries+1)+')';JS.rt=setTimeout(()=>{if(!NET&&JS.want)$('zjgo').click()},now?100:2500)}
-const act=(a,x={})=>{NET&&NET.send({t:'act',id:JS.id,a,...x});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}};
+const jSend=d=>{if(yoIn()){const c=JSON.parse(JSON.stringify(d));setTimeout(()=>onHostMsg(c),0)}else if(NET)NET.send(d)};
+const act=(a,x={})=>{jSend({t:'act',id:JS.id,a,...x});try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}};
 $('zjgo').onclick=async()=>{
   const code=$('zjc').value.trim().toUpperCase(),name=$('zjn').value.trim().slice(0,14);
   if(!/^[A-Z]{4}$/.test(code))return $('zjerr').textContent='El código tiene 4 letras.';
@@ -2532,7 +2585,7 @@ function padZ(st,me,P,rank){
 }
 $('zjbody').onclick=e=>{
   const t=e.target.closest('button');if(!t||!JS.st)return;const st=JS.st;
-  if(t.dataset.tvb!=null){NET&&NET.send({t:'act',id:JS.id,a:'tv',n:+t.dataset.tvb,l:t.dataset.tvl});blip();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}return}
+  if(t.dataset.tvb!=null){jSend({t:'act',id:JS.id,a:'tv',n:+t.dataset.tvb,l:t.dataset.tvl});blip();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}return}
   if(t.dataset.jl){act('letter',{L:t.dataset.jl});blip()}
   else if(t.dataset.jk){act('drop',{L:t.dataset.jk});blip()}
   else if(t.dataset.jv!=null){act('vote',{v:+t.dataset.jv});blip()}
@@ -5422,7 +5475,7 @@ async function camOn(m){if(CAM.s&&CAM.m===m&&CAM.s.getTracks().every(t=>t.readyS
   try{s=await navigator.mediaDevices.getUserMedia({audio:false,video:{facingMode:m,width:{ideal:m==='user'?640:1280},height:{ideal:m==='user'?480:960}}})}catch(e){return q===CAM.q?false:null}
   if(q!==CAM.q){s.getTracks().forEach(t=>t.stop());return null}CAM.s=s;CAM.m=m;const v=camV();v.srcObject=s;try{await v.play()}catch(e){}return q===CAM.q||null}
 function camOff(){CAM.q++;if(CAM.s){CAM.s.getTracks().forEach(t=>t.stop());CAM.s=null;if(CAM.v)CAM.v.srcObject=null}}
-const camNeed=()=>S.screen==='join'?!!(NET&&JS.st&&JS.st.g==='misterio'&&JS.st.oph==='foto'&&JS.fm&&JS.fm.st==='cam'):S.screen==='play'&&(/^(pollito|risa|burbujas|caras)$/.test(S.game)?!(S.ov&&!S.ov.men):S.game==='misterio'?!!S.fm2&&S.fm2.ph==='cam':S.game==='puzle'&&!!S.pz2&&S.pz2.ph==='cam');
+const camNeed=()=>S.screen==='join'||yoIn()&&S.game==='misterio'?!!(NET&&JS.st&&JS.st.g==='misterio'&&JS.st.oph==='foto'&&JS.fm&&JS.fm.st==='cam'):S.screen==='play'&&(/^(pollito|risa|burbujas|caras)$/.test(S.game)?!(S.ov&&!S.ov.men):S.game==='misterio'?!!S.fm2&&S.fm2.ph==='cam':S.game==='puzle'&&!!S.pz2&&S.pz2.ph==='cam');
 let camW=0;setInterval(()=>{if(CAM.s&&!camNeed()){if(++camW>1){camW=0;camOff()}}else camW=0},700);
 /* dibuja la imagen recortada al tamaño del lienzo; mir = como un espejo */
 function camDraw(x,src,W,H,mir){const w=src.videoWidth||src.naturalWidth||src.width,h=src.videoHeight||src.naturalHeight||src.height;if(!w||!h)return false;const k=Math.max(W/w,H/h),a=W/k,b=H/k;x.save();if(mir){x.translate(W,0);x.scale(-1,1)}x.drawImage(src,(w-a)/2,(h-b)/2,a,b,0,0,W,H);x.restore();return true}
@@ -5568,8 +5621,8 @@ function stFm(){const r=S.fm2;if(!r||!r.ph)return{};const rev=r.ph==='rev';retur
 /* móvil: hacer la foto, marcar el punto, ponerle nombre y enviarla */
 function fmJ(st){if(!JS.fm||JS.fm.q!==st.qid)JS.fm={q:st.qid,st:'ini',x:.5,y:.5,err:''};return JS.fm}
 /* fuera del juego no queda ninguna foto en memoria, ni en la tablet ni en el móvil */
-setInterval(()=>{if(!(S.screen==='play'&&S.game==='misterio'))for(const k in FMF)delete FMF[k];const st=JS.st;if(JS.fm&&!(S.screen==='join'&&st&&st.g==='misterio'&&st.oph==='foto'))JS.fm=null},2000);
-let fmJr=0;function fmJLoop(){cancelAnimationFrame(fmJr);const f=()=>{const J=JS.fm,x=camCtx('jfmcv');if(S.screen!=='join'||!J||!/cam|ok/.test(J.st))return;if(x){const W=x.canvas.width;if(J.st==='cam'){if(CAM.v)camDraw(x,CAM.v,W,W)}else if(J.im)fmMark(x,W,J.im,J.x,J.y)}fmJr=requestAnimationFrame(f)};fmJr=requestAnimationFrame(f)}
+setInterval(()=>{if(!(S.screen==='play'&&S.game==='misterio'))for(const k in FMF)delete FMF[k];const st=JS.st;if(JS.fm&&!(jOn()&&st&&st.g==='misterio'&&st.oph==='foto'))JS.fm=null},2000);
+let fmJr=0;function fmJLoop(){cancelAnimationFrame(fmJr);const f=()=>{const J=JS.fm,x=camCtx('jfmcv');if(!jOn()||!J||!/cam|ok/.test(J.st))return;if(x){const W=x.canvas.width;if(J.st==='cam'){if(CAM.v)camDraw(x,CAM.v,W,W)}else if(J.im)fmMark(x,W,J.im,J.x,J.y)}fmJr=requestAnimationFrame(f)};fmJr=requestAnimationFrame(f)}
 async function fmJTake(u){const J=JS.fm;if(!J)return;try{if(!u)throw 0;J.im=await fmImg(u);J.url=u;J.st='ok';J.err='';J.x=J.y=.5}catch(e){J.st='ini';J.err='foto'}camOff();tgPad();fmJLoop()}
 function padFm(st,me,P,rank){if(!st.oph)return tgMsg('…','');const o=st.oph;
   if(o==='rev')return nwEnd(`${esc(st.w)}${st.pts[me]?`<br>+${st.pts[me]} puntos`:''}`,rank);
@@ -5872,16 +5925,16 @@ function renderPz(){const r=S.pz2,P=S.players;if(!r||!r.ph)return;if(/see|go|res
   gxP('xpz',o);r.last=-1}
 nwOn('puzle',{cam:()=>pzCam(),flip:r=>pzCam(r.side==='user'?'environment':'user'),back:r=>{if(r.ph==='cam'){r.ph='foto';r.cd=0;camOff();renderPz()}},art:()=>pzArt(),shot:r=>{if(r.ph==='cam'&&!r.cd){r.cl=0;r.cd=NOW()+3000;blip()}},p:(r,v)=>{if(r.ph==='go'&&!S.zn){r.sel=r.sel===+v?null:+v;blip();renderPz()}},c:(r,v)=>{if(!S.zn&&r.sel!=null)pzPut(r.turn,r.sel,+v)},eye:()=>pzEye(),next:r=>{if(r.ph==='res')r.k>=S.pz.rounds?gxEnd():pzNext()}});
 $('puzle').addEventListener('change',async e=>{const f=e.target.id==='xpzfile'&&e.target.files[0];if(f)pzTake(await fmFile(f))});
-GXA.puzle=(i,a,d)=>{const r=S.pz2;if(!r||!S.zn||d.qid!==r.qid)return;if(a==='pzi'){if(PZF.u&&!PZF.to)PZF.to=setTimeout(()=>{PZF.to=0;if(PZF.u&&NET&&S.game==='puzle')(NET.one||NET.send)({pzimg:PZF.u,id:PZF.id})},150)}else if(a==='pzp'){const[p,c]=String(d.v).split('-').map(Number);pzPut(i,p,c)}};
+GXA.puzle=(i,a,d)=>{const r=S.pz2;if(!r||!S.zn||d.qid!==r.qid)return;if(a==='pzi'){if(PZF.u&&!PZF.to)PZF.to=setTimeout(()=>{PZF.to=0;if(PZF.u&&NET&&S.game==='puzle'){const m={pzimg:PZF.u,id:PZF.id};(NET.one||NET.send)(m);if(yoIn())pzGot(m)}},150)}else if(a==='pzp'){const[p,c]=String(d.v).split('-').map(Number);pzPut(i,p,c)}};
 function stPz(){const r=S.pz2;if(!r||!r.ph)return{};const go=r.ph==='go';return{oph:r.ph,qid:r.qid,n:r.n,im:r.im&&PZF.u?r.im:'',D:go?r.D:null,H:go?r.H:null,ko:go&&r.ko>=0?[r.ki,r.ko]:null,w:r.w,ex:r.ex,left:go?tgLeft(r):null,dur:r.dur||1}}
 /* llega la foto al móvil */
-function pzGot(d){const st=JS.st;if(!fmOk(d.pzimg)||!st||st.g!=='puzle')return;PZJ.id=String(d.id);PZJ.u=d.pzimg;pzCss(d.pzimg);if(S.screen==='join')tgPad()}
+function pzGot(d){const st=JS.st;if(!fmOk(d.pzimg)||!st||st.g!=='puzle')return;PZJ.id=String(d.id);PZJ.u=d.pzimg;pzCss(d.pzimg);if(jOn())tgPad()}
 function padPz(st,me,P,rank){if(!st.oph)return tgMsg('…','');if(st.im&&PZJ.id!==st.im&&Date.now()-PZJ.t>4000){PZJ.t=Date.now();setTimeout(()=>act('pzi',{qid:st.qid}),0)}
   if(st.oph==='res')return nwEnd(st.w?`¡Puzle completo!<br>+${st.ex} para todos`:'¡Se acabó el tiempo!',rank);if(st.oph==='see')return tgMsg('👀','¡Memorízala!','Mira la foto en la tablet. Enseguida te llegan tus piezas.');if(st.oph!=='go')return tgMsg('📷','¡A por la foto!','Poneos todos delante de la tablet.');
   if(PZJ.id!==st.im)return tgMsg('🧩','Llegan tus piezas…','');const L=tgL(st),h=st.H[me]||[],s=h.includes(+L.sel)&&L.sel!=null?+L.sel:null,ko=st.ko&&st.ko[0]===me;
   return`${nwBar}<div class="lab">${ko?'<span class="nwe">¡Ahí no va!</span>':!h.length?'¡No te quedan piezas! Ayuda a los demás.':s==null?'Toca una pieza':'¿En qué hueco va?'}</div>${pzBd(st.n,st.D,{ko:ko?st.ko[1]:-1,at:s==null?'':`data-jtg="pzp:${s}-`})}${pzTr(st.n,h,s,'data-jtl="')}`}
 /* fuera del juego no queda ninguna foto en memoria */
-setInterval(()=>{const a=S.screen==='play'&&S.game==='puzle',b=S.screen==='join'&&JS.st&&JS.st.g==='puzle';if(!a)PZF.u=PZF.id='',PZF.s=null;if(!b)PZJ.id=PZJ.u='',PZJ.t=0;if(!a&&!b){const s=$('pzcss');if(s&&s.textContent)s.textContent=''}},2000);
+setInterval(()=>{const a=S.screen==='play'&&S.game==='puzle',b=jOn()&&JS.st&&JS.st.g==='puzle';if(!a)PZF.u=PZF.id='',PZF.s=null;if(!b)PZJ.id=PZJ.u='',PZJ.t=0;if(!a&&!b){const s=$('pzcss');if(s&&s.textContent)s.textContent=''}},2000);
 
 /* ---------- ¿Quién lo diría? (clave quiendiria; S.ql, S.ql2) ---------- */
 const QLQ=['¿Qué haces un domingo por la mañana?','¿Qué te llevarías a una isla desierta?','¿Qué pides en un restaurante?','¿Qué es lo primero que haces al despertarte?','Te toca la lotería. ¿Qué haces?','¿Qué te pone de los nervios?','¿Cómo sería tu día perfecto?','Hay una araña en el baño. ¿Qué haces?','¿Qué superpoder elegirías y para qué?','¿Qué le dices a alguien que llega tarde?','¿Cuál es tu canción para la ducha?','Se ha roto un vaso. ¿Qué dices?','¿Qué llevas siempre en el bolso o en los bolsillos?','¿Qué harías si fueras presidente por un día?','Llaman a la puerta a las once de la noche. ¿Qué haces?','¿Qué cocinas cuando te toca a ti?','¿Qué haces cuando nadie te ve?','¿Cómo contestas al teléfono?','¿Qué regalo no te gustaría recibir?','Se va la luz en casa. ¿Qué dices?','¿Qué es lo que más te gusta de la Navidad?','Cuéntanos tus vacaciones ideales.','¿Qué haces cuando pierdes en un juego?','¿Qué película pondrías esta noche?','Hay que madrugar mañana. ¿Qué dices?','¿Qué consejo le darías a un marciano recién llegado?','¿Cómo celebras tu cumpleaños?','¿Qué haces en un atasco?','¿Qué opinas de recoger la cocina?','Preséntate en tres frases.','¿Qué te da mucha risa?','¿Qué te da miedo?','Hace mucho frío. ¿Qué dices y qué haces?','¿Qué haces mientras esperas al médico?','¿Qué no puede faltar en tu nevera?','Has perdido las llaves. ¿Qué haces?'];
@@ -6487,7 +6540,7 @@ function render(){
   $('basta').classList.toggle('hide',!(sc==='play'&&S.game==='basta'));$('pasala').classList.toggle('hide',!(sc==='play'&&S.game==='pasala'));$('conoce').classList.toggle('hide',!(sc==='play'&&S.game==='conoce'));$('nisino').classList.toggle('hide',!(sc==='play'&&S.game==='nisino'));$('concurso').classList.toggle('hide',!(sc==='play'&&S.game==='concurso'));$('quick').classList.toggle('hide',!(sc==='play'&&S.game==='quick'));$('coincide').classList.toggle('hide',!(sc==='play'&&S.game==='coincide'));$('mente').classList.toggle('hide',!(sc==='play'&&S.game==='mente'));$('obvio').classList.toggle('hide',!(sc==='play'&&S.game==='obvio'));['impo','cuanto','dvm','quien','mom','precio','tabu','frente','toca','detec','dibuja','cifras','rosco','harias','lobo','cancion','canta','geo','bingo','probable','telefono','sopa','emoji','emocion','memory','mapa','dale','colorines','domino','enlaza','conquista','mito','monstruo','linea','zoom','orquesta','sincantar','reves','bomba','sombrero','reloj','tesoro','estatuas','historias','isla','amigo','pollito','risa','misterio','sigue','subasta','mimica','dictado','cuatro','quiendiria','habitacion','globo','dragon','burbujas','caras','cuadros','puzle'].forEach(g=>$(g).classList.toggle('hide',!(sc==='play'&&S.game===g)));$('zlobby').classList.toggle('hide',sc!=='lobby');$('roul').classList.toggle('hide',sc!=='roulette');$('zjoin').classList.toggle('hide',sc!=='join');
   if(sc==='home')renderHome();else if(sc==='setup')renderSetup();else if(sc==='lobby')renderLobby();else if(sc==='roulette')renderRoul();else if(sc==='join')renderJoin();else ({basta:renderBasta,pasala:renderPasala,conoce:renderQuiz,nisino:renderNS,concurso:renderZ,quick:renderK,coincide:renderW,mente:renderM,obvio:renderO,impo:renderI,cuanto:renderC,dvm:renderD,quien:renderQ,mom:renderMo,precio:renderP,tabu:renderTb,frente:renderFr,toca:renderTc,detec:renderDt,dibuja:renderDb,cifras:renderCf,rosco:renderRo,harias:renderHx,lobo:renderLw,cancion:renderSg,canta:renderCt,geo:renderGg,bingo:renderBg,probable:renderMp,telefono:renderTf,sopa:renderSp,emoji:renderEj,emocion:renderEm,memory:renderMe,mapa:renderMq,dale:renderDa,colorines:renderCo,domino:renderDn,enlaza:renderEn,conquista:renderTq,mito:renderVm,monstruo:renderMn,linea:renderLt,zoom:renderZo,orquesta:renderOq,sincantar:renderLc,reves:renderRv,bomba:renderBo,sombrero:renderSm,reloj:renderRi,tesoro:renderTe,estatuas:renderEt,historias:renderHs,isla:renderIs,amigo:renderAm,pollito:renderPg,risa:renderRs,misterio:renderFm,sigue:renderSk,subasta:renderSu,mimica:renderMy,dictado:renderDq,cuatro:renderCr,quiendiria:renderQl,habitacion:renderHc,globo:renderGb,dragon:renderDg,burbujas:renderBb,caras:renderCx,cuadros:renderCd,puzle:renderPz})[S.game]();
   velBadge()
-  paintOv();document.body.classList.toggle('tv',!!(S.zn&&S.tv&&(sc==='play'||sc==='lobby'||sc==='roulette')));
+  paintOv();yoPaint();document.body.classList.toggle('tv',!!(S.zn&&S.tv&&(sc==='play'||sc==='lobby'||sc==='roulette')));
 }
 addEventListener('keydown',e=>{if(S.screen!=='play'||S.ov)return;if(S.game==='basta'){const k=e.key.toUpperCase();if(LET.includes(k))tapLetter(k);else if(e.key===' '){e.preventDefault();$('core').click()}}else if(S.game==='pasala'&&(e.key===' '||e.key==='Enter')){e.preventDefault();$('bomb').click()}else if(S.game==='nisino'&&e.key===' '){e.preventDefault();$('nbig').click()}});
 

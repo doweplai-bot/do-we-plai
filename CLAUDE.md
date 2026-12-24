@@ -32,6 +32,8 @@ salvo imágenes, fuentes y mapas.
 - **Modo con móviles** (`S.zn=true`): la tablet es anfitriona y difunde `gState()` cada 400 ms; los móviles envían `act(a,{...})`, que llega a `onAct(i,d)`.
   - Dentro de Claude usa `claude.use('room')`; fuera (GitHub Pages) usa PeerJS (id `juegosenfamilia-concurso-<CÓDIGO>`).
   - **Cuidado:** `gState()` ya usa las claves `g`, `code`, `ph`, `players`, `ov`, `paused`… El objeto que devuelve cada `stX()` no puede usar esas claves (un `g:` rompió Sopa de letras).
+- **«Yo también juego en este aparato»** (`#yow` en la sala; prueba `tests/yojuego.js`): quien dirige es además un jugador de `NP` con id `YOID`. Usa el mismo mando de los móviles (`#zjoin.yo` sobre el tablero, `JS`, `renderPad`): `gSend` se lo pasa con `yoFeed` y `act()` llega a `onHostMsg` sin salir a la red (`jSend`).
+  El mando sale solo cuando hay algo que tocar y vuelve al tablero al terminar (`yoPaint`). Excepciones: `YOM` (se juega ante la pantalla) y `YOX` (secretos), que solo avisan en el botón «Mi mando»; `YOS` (Geo 360, Zoom, Foto misteriosa, ¡Toca primero!) enseña las dos cosas a la vez. **Al añadir un juego, mirar si va en alguna de esas listas.** En código de móviles, usar `jOn()` y no `S.screen==='join'`. No se combina con el modo tele.
 - **Compartir wifi** (`#zwifi` en la sala, ventana `#shw`): QR `WIFI:…` dibujado en la tablet (`wfStr`). Los datos se escriben a mano y viven solo en `localStorage 'juegos-wifi'`: nunca en `S` ni en `gState`. Prueba: `tests/wifi.js`.
 - **Ajustes guardados** (`juegos-cfg`): al cargar se mezclan con los de serie, porque los guardados antes de añadir una opción no la tienen (Estatuas se quedó sin canciones por eso). Prueba: `tests/ajustes.js`.
 - **Navegadores antiguos** (prueba `tests/antiguos.js`): nada de `?.`, `??` ni sintaxis posterior a 2018 en `index.html`: un navegador que no la entienda no ejecuta nada y la portada se queda congelada. Usar `nn(a,b)` y `foc(id)`. En CSS, `top/right/bottom/left` en vez de `inset`, y `vh` antes de cada `dvh`.
@@ -129,5 +131,5 @@ Si algo «sigue fallando» tras publicar, recarga la web en todos los dispositiv
 
 ## Ideas pendientes (propuestas y no hechas)
 Las doce uvas (Nochevieja; el usuario la descartó el 24-12-2026),
-Pack de Navidad, modo Nochevieja, modo daltónico, compartir el podio como imagen,
+Pack de Navidad, modo Nochevieja, modo daltónico (el usuario lo descartó el 24-12-2026), compartir el podio como imagen,
 perfiles de familia con estadísticas, editor de contenido propio, copia de seguridad (exportar e importar), modo clase, versión en inglés.
