@@ -47,6 +47,11 @@ salvo imágenes, fuentes y mapas.
   Habla al revés (`reves`, `S.rv`; graba con `MediaRecorder`, los audios solo viven en `RVA`: **ni se guardan ni se envían**), Desactivad la bomba (`bomba`, `S.bo`; cada módulo de `BOG` inventa su manual `man` y su solución `sol`, que nunca va a los móviles), El sombrero (`sombrero`, `S.sm`, mínimo 4),
   El reloj interno (`reloj`, `S.ri`; cada móvil mide su tiempo), El tesoro de casa (`tesoro`, `S.te`, retos en `TED`), Estatuas (`estatuas`, `S.et`), Historias encadenadas (`historias`, `S.hs`), La isla (`isla`, `S.is`, reglas en `ISR`) y El amigo invisible (`amigo`, `S.am`; sin puntos, fuera de veladas y ruleta: `GK` y `auList`).
   Ayudantes: `data-jt1="accion:valor"` y `data-jt1t="accion:idInput"` (el móvil envía una sola vez por `qid`), `nwIn` (campo de texto en la tablet que no se pierde al abrir el menú), `r.mudo` (reloj sin tictac final) y `nwQuiet` (sin música de fondo).
+- **Juegos con cámara** (24-12-2026; usan `TGK`/`tgClock`; prueba `tests/camara.js`): `CAM`, `camOn('user'|'environment')` (true, false sin permiso, null si ya no hace falta), `camOff`, `camNeed` (cuándo puede seguir encendida; si no, se apaga sola), `camDraw` y `camLoop`.
+  **Privacidad:** la imagen se analiza en el aparato; nunca meter imágenes en `S` (se guarda en `localStorage`) ni en `gState`.
+  Un, dos, tres, pollito inglés (`pollito`, `S.pg`; `pgDiff` mide el movimiento por carriles descontando los cambios de luz; hasta 4 por carrera, umbrales en `pgT`),
+  No te rías (`risa`, `S.rs`; sonrisas con MediaPipe Face Landmarker 0.10.14, unos 14 MB, desde jsDelivr y Google Storage, guardado por `sw.js` en la caché aparte `CARAS`; umbrales en `rsThr`; sin detector, los demás hacen de jueces; chistes en `RSJ` `'pregunta|respuesta'`)
+  y Foto misteriosa (`misterio`, `S.fm`; las fotos viven solo en `FMF`; el móvil la envía con `act('fmf')`; nombres falsos en `FMW`).
 
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
@@ -66,7 +71,7 @@ npm install          # instala jsdom
 npm test             # arranque de todos los juegos en modo tablet + todos con 3 móviles simulados
 node tests/<archivo>.js
 ```
-- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas) salen como «FALLO» en este test: es esperado.
+- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas, Foto misteriosa) salen como «FALLO» en este test: es esperado.
 - `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo y El sombrero necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
