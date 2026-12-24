@@ -35,7 +35,8 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-of
 .btn:active{transform:translateY(3px);box-shadow:0 1px 0 #b8901a}
 .ghost{background:rgba(255,255,255,.12);padding:10px 16px;font-weight:800}
 .hide{display:none!important}
-body.tv .play .btn,body.tv .play .ghost,body.tv .play .no,body.tv .play .top,body.tv .play .chips,body.tv .play .pbtns,body.tv .play .mm button,body.tv .play .cat button,body.tv #ov .row,body.tv #zstart,body.tv #zlback,body.tv [data-zlhome],body.tv #ztv{display:none!important}
+body.tv .play .btn,body.tv .play .ghost,body.tv .play .no,body.tv .play .top,body.tv .play .chips,body.tv .play .pbtns,body.tv .play .mm button,body.tv .play .cat button,body.tv #ov .row,body.tv #zstart,body.tv #zlback,body.tv [data-zlhome]{display:none!important}
+#tvx{position:fixed;left:50%;bottom:max(14px,env(safe-area-inset-bottom));transform:translate(-50%,160%);z-index:57;background:#1c2766;color:#fff;border-radius:22px;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:center;font-weight:800;font-size:18px;width:max-content;max-width:calc(100vw - 60px);box-shadow:0 10px 34px rgba(0,0,0,.5);transition:transform .25s,visibility .25s;visibility:hidden}#tvx.on{transform:translate(-50%,0);visibility:visible}#tvx button{border-radius:99px;padding:10px 18px;min-height:48px;font-weight:800;font-size:17px}
 body.tv .sc{font-size:22px;padding:10px 14px}body.tv .sc em{font-size:30px}body.tv .who{font-size:clamp(40px,4.6vw,70px)!important}
 body.tv #ov .box{max-width:900px;padding:44px}body.tv #ov h2{font-size:clamp(60px,8vw,110px)}body.tv #ov p{font-size:30px}
 body.tv .res>div,body.tv .wg button,body.tv .og button,body.tv .qa div,body.tv .mt,body.tv .sent3 button,body.tv .za,body.tv #zplist span{animation:tvIn .55s cubic-bezier(.2,1.4,.4,1) both}
@@ -228,7 +229,7 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 @media (max-width:600px){#autom{padding:0;place-items:end center}#autom>div{border-radius:26px 26px 0 0;padding:16px 16px 0}#aug{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}#aug em{font-size:14px}#autom .opts button{padding:10px 13px;font-size:16px}.auk,#aujw,#autw{padding:14px}#aug small{font-size:11px;padding:2px 7px}.auf .btn{flex:1 1 100%}#aus{flex:1 1 100%}}
 /* por qué juego va la velada: vive en la barra de arriba del juego abierto (velBadge), para no tapar a los jugadores */
 #autob{flex:none;align-self:center;background:#7ee36b;color:#14172a;border-radius:99px;padding:6px 14px;font-size:14px;font-weight:800;white-space:nowrap}@media (max-width:600px){#autob span{display:none}}</style>
-<div id="autob" class="hide"></div><button id="yob" class="hide"></button><div id="rxl" aria-hidden="true"></div><div id="xvm" class="xvd hide" role="dialog" aria-label="Salir de la sala"><div></div></div>
+<div id="autob" class="hide"></div><button id="yob" class="hide"></button><div id="rxl" aria-hidden="true"></div><div id="tvx" role="group" aria-label="Modo tele"><span id="tvxt"></span><button class="ghost" id="tvxm">Cambiar mando</button><button class="btn" id="tvxo">Quitar modo tele</button></div><div id="xvm" class="xvd hide" role="dialog" aria-label="Salir de la sala"><div></div></div>
 <div id="rcvm" class="hide" role="dialog" aria-label="Recuperar partida"><div><div style="font-size:60px;line-height:1">📡</div><h2>¿Recuperamos la partida?</h2><p>Había una partida con móviles a medias:</p><p id="rcvp" style="font-weight:800"></p><button class="btn big" id="rcvgo">Sí, recuperarla</button><button class="ghost" id="rcvno">No, empezar de cero</button></div></div>
 <div id="rcvst" class="hide"></div>
 <style>#rcvm{position:fixed;top:0;right:0;bottom:0;left:0;z-index:64;background:rgba(5,8,30,.85);display:grid;place-items:center;padding:16px}#rcvm>div{background:#fffaf0;color:#1b1b2e;border-radius:26px;padding:22px;max-width:520px;display:grid;gap:10px;text-align:center}#rcvm h2{color:#e2432f;margin:0}#rcvm p{margin:0}
@@ -2034,11 +2035,13 @@ function show(t,p,btns){
   if(btns.some(b=>b[1]==='again')){nightRecord();if(S.tm.on)p+=' '+teamWinText();btns=[btns[0],['¡Girar la ruleta!','roul'],...btns.slice(1)];if(S.fx.sfx)setTimeout(applause,1000)}
   if(endOv&&S.auto){const A=S.auto;if(!A.done.includes(S.game))A.done.push(S.game);A.k=A.done.length;A.n=Math.min(A.n,A.k+autoLeft().length);if(A.k>=A.n){p+=' ¡Se acabó la velada!';btns=[['🏆 ¡Entrega de trofeos!','autotro'],['Volver al menú','autobye']]}else btns=[[`Elegir el siguiente (${A.k+1} de ${A.n})`,'roul'],['Repetir este juego','again'],['Terminar la velada','autoend']]}
   S.ov={t,p,btns};paintOv()}
-function menuOpen(){stop();S.left=S.b.time;const A=S.auto;S.ov={t:'Menú',p:'Partida en pausa',men:1,btns:[['▶','Seguir jugando','','resume','go'],['📖','Reglas','Cómo se juega','','','data-help'],['🔁','Empezar de nuevo','Otra partida desde cero','again'],['⚙️','Opciones','Rondas, tiempo, dificultad…','setup'],
-  A?['🔀','Cambiar de juego','Volver a los juegos de la velada','roul']:['🎲','Otro juego al azar','Que decida la ruleta','roul'],['🚪',A?'Terminar la velada':'Salir al inicio',A?'Los puntos quedan guardados':'Los puntos van al marcador de la velada','home','out']]};paintOv()}
+/* al abrir el menú se guarda lo que quedaba de reloj; «Seguir jugando» (y poner o quitar el modo tele) lo retoma */
+let TTP=null;
+function menuOpen(){const zq=S.game==='concurso'&&S.zn&&S.running&&S.q&&S.q.ph==='answer';TTP=zq?{z:zEnd-NOW()}:TRN&&performance.now()-TRN.on<400?{t:TRN,left:tEnd-NOW()}:null;stop();S.left=S.b.time;const A=S.auto;S.ov={t:'Menú',p:'Partida en pausa',men:1,btns:[['▶','Seguir jugando','','resume','go'],['📖','Reglas','Cómo se juega','','','data-help'],['🔁','Empezar de nuevo','Otra partida desde cero','again'],['⚙️','Opciones','Rondas, tiempo, dificultad…','setup'],
+  A?['🔀','Cambiar de juego','Volver a los juegos de la velada','roul']:['🎲','Otro juego al azar','Que decida la ruleta','roul'],...(S.zn?[yoIn()?['📺','Modo tele','No se puede mientras juegues en este aparato: se vería tu mando','','','disabled']:['📺',S.tv?'Quitar el modo tele':'Modo tele',S.tv?'Vuelven los botones a esta pantalla':'Todo más grande y un móvil hace de mando','tv']]:[]),['🚪',A?'Terminar la velada':'Salir al inicio',A?'Los puntos quedan guardados':'Los puntos van al marcador de la velada','home','out']]};paintOv()}
 function menuPaint(o){const g=GCB[S.game];$('ovb').innerHTML=`<div class="mnh"><img src="${g.img}" alt=""><div><h2>${esc(OPTS[S.game].title)}</h2><p>${S.auto?`Velada · juego ${Math.min(S.auto.k+1,S.auto.n)} de ${S.auto.n}`:o.p}</p></div></div><div class="mnb">${o.btns.map(([i,l,d,a,c,x])=>`<button class="${c||''}" ${a?`data-a="${a}"`:x}><i aria-hidden="true">${i}</i><span><b>${l}</b>${d?`<small>${d}</small>`:''}</span></button>`).join('')}</div>`;$('ovb').querySelector('.go').focus({preventScroll:true})}
 function paintOv(){const o=S.ov;setTimeout(yoPaint,0);$('ov').classList.toggle('hide',!o);$('ov').classList.toggle('men',!!(o&&o.men));if(!o)return;if(o.men)return menuPaint(o);$('ovt').textContent=o.t;$('ovp').textContent=o.p;$('ovb').innerHTML=o.btns.map(([l,a],i)=>`<button class="${i?'ghost':'btn'}" data-a="${a}">${esc(l)}</button>`).join('');const b0=$('ovb').querySelector('button');if(b0)b0.focus()}
-$('ovb').onclick=e=>{const a=(e.target.closest('[data-a]')||{dataset:{}}).dataset.a;if(!a)return;S.ov=null;paintOv();
+$('ovb').onclick=e=>{const a=(e.target.closest('[data-a]')||{dataset:{}}).dataset.a;if(!a)return;S.ov=null;paintOv();const K=TTP;TTP=null;if(a==='tv')tvSet(!S.tv);
   if(a==='round')NEW();
   else if(a==='cont'){S.left=S.b.time;render()}
   else if(a==='again'){nightRecord();S.players.forEach(p=>p.score=0);S.starter=0;NEW()}
@@ -2049,7 +2052,7 @@ $('ovb').onclick=e=>{const a=(e.target.closest('[data-a]')||{dataset:{}}).datase
   else if(a==='autobye'){stop();S.auto=null;netClose();S.screen='home';render()}
   else if(a==='autoend')veladaFin()
   else if(a==='next')nextNS();
-  else{if(S.game==='concurso'&&S.q&&S.q.ph==='answer')S.q.ph='pass';if(S.game==='toca'&&S.tc2&&S.tc2.ph!=='done'){S.tc2.k--;nextTc()}if(S.game==='tabu'&&S.tb2&&S.tb2.ph==='play')S.tb2.ph='end';if(S.game==='frente'&&S.fr2&&S.fr2.ph==='play')S.fr2.ph='end';if(S.game==='dibuja'&&S.db2&&S.db2.ph==='play')S.db2.ph='end';if(S.game==='geo'&&S.gg2&&S.gg2.ph==='look'&&S.gg.time)turnTimer(S.gg2.rem||10,ggTimeUp,'xggbar');if(S.game==='geo')setTimeout(()=>{try{GGV&&GGV.resize()}catch(e){}},50);if(S.game==='canta'&&S.ct2&&S.ct2.ph==='show')turnTimer(S.ct2.rem||5,ctTimeout,'ctbar');if(S.game==='canta'&&S.ct2&&S.ct2.ph==='reveal')ctPlay();if(S.game==='cancion'&&S.sg2&&S.sg2.ph==='play'){turnTimer(S.sg2.rem||5,sgReveal,'sgbar');sgResume()}if(S.game==='lobo'&&S.lw2&&S.lw2.ph==='day')turnTimer(S.lw.deb,lwVote,'lwbar');if(S.game==='harias'&&S.hx2&&S.hx2.ph==='guess'){if(S.zn)turnTimer(S.hx.time,hxReveal,'hxbar');else{S.hx2.ph='pass'}}if(S.game==='rosco'&&S.ro2&&S.ro2.ph==='play')turnTimer(S.ro2.rem||1,roEnd,'rbar');if(S.game==='cifras'&&S.cf2&&S.cf2.ph==='think')cfThink();render()}
+  else{if(S.game==='concurso'&&S.q&&S.q.ph==='answer'){if(S.zn){zEnd=NOW()+Math.max(1000,K&&K.z||0);S.running=true;zLoop()}else S.q.ph='pass'}if(S.game==='toca'&&S.tc2&&S.tc2.ph!=='done'){S.tc2.k--;nextTc()}if(S.game==='geo'&&S.gg2&&S.gg2.ph==='look'&&S.gg.time)turnTimer(S.gg2.rem||10,ggTimeUp,'xggbar');if(S.game==='geo')setTimeout(()=>{try{GGV&&GGV.resize()}catch(e){}},50);if(S.game==='canta'&&S.ct2&&S.ct2.ph==='show')turnTimer(S.ct2.rem||5,ctTimeout,'ctbar');if(S.game==='canta'&&S.ct2&&S.ct2.ph==='reveal')ctPlay();if(S.game==='cancion'&&S.sg2&&S.sg2.ph==='play'){turnTimer(S.sg2.rem||5,sgReveal,'sgbar');sgResume()}if(S.game==='lobo'&&S.lw2&&S.lw2.ph==='day')turnTimer(S.lw.deb,lwVote,'lwbar');if(S.game==='harias'&&S.hx2&&S.hx2.ph==='guess'){if(S.zn)turnTimer(S.hx.time,hxReveal,'hxbar');else{S.hx2.ph='pass'}}if(S.game==='rosco'&&S.ro2&&S.ro2.ph==='play')turnTimer(S.ro2.rem||1,roEnd,'rbar');if(S.game==='cifras'&&S.cf2&&S.cf2.ph==='think')cfThink();if(K&&K.t&&TRN===K.t)turnTimer(Math.max(1,K.left/1000),TRN.fn,TRN.id,TRN.sec);render()}
 };
 document.querySelectorAll('[data-menu]').forEach(b=>b.onclick=menuOpen);
 document.querySelectorAll('[data-full]').forEach(b=>b.onclick=()=>{try{const d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else{const fp=(d.requestFullscreen||d.webkitRequestFullscreen).call(d);if(fp&&fp.catch)fp.catch(()=>{})}}catch(e){}});
@@ -2362,6 +2365,7 @@ function onHostMsg(d){
   if(d.t==='hi'){const name=String(d.name||'Jugador').trim().slice(0,14)||'Jugador';
     if(i<0){if(S.screen!=='lobby'||NP.length>=12)return gSend(true);const av=AVS.includes(d.av)?d.av:null;NP.push({id,name,score:0,out:false,lives:3,av});blip()}else{NP[i].name=name;if(AVS.includes(d.av))NP[i].av=d.av}
     if(S.screen==='lobby')renderLobby();gSend(true);return}
+  if(i>=0&&d.a==='tvoff'){if(S.tv&&i===S.tvd)tvSet(false);return}
   if(i>=0&&d.a==='tv'&&S.tv&&i===S.tvd){const b=document.querySelector(`[data-tvn="${d.n|0}"]`);const label=b&&(b.textContent||'').replace(/\s+/g,' ').trim().slice(0,40);if(b&&label===d.l)b.click();gSend(true);return}
   if(i>=0&&/^x[vynpl]$/.test(d.a))return xvMsg(i,d.a);
   if(i>=0&&d.a==='rx')return rxShow(i,d.v|0);
@@ -2443,13 +2447,21 @@ function renderLobby(){
   $('zplist').innerHTML=NP.length?NP.map((p,i)=>`<span style="border:3px solid ${COL[i%12]};display:inline-flex;gap:6px;align-items:center"><span style="font-size:1.4em">${avOf(p,i)}</span>${esc(p.name)}${lvBtn(p,i)}${S.tm.on?`<button data-tm="${i}" style="background:${TEAMC[teamOf(p,i)]};color:#14172a">${TEAMN[teamOf(p,i)]}</button>`:''}${S.tv?`<button data-tvp="${i}" style="background:${i===S.tvd?'var(--yel)':'rgba(255,255,255,.15)'};color:${i===S.tvd?'#14172a':'#fff'}">${i===S.tvd?'mando':'dar mando'}</button>`:''}</span>`).join(''):'<span style="opacity:.6">Esperando jugadores…</span>';
   yoLobby();
   $('ztv').textContent=S.tv?'Activado':'Desactivado';$('ztv').style.background=S.tv?'var(--yel)':'';$('ztv').style.color=S.tv?'var(--cink)':'';
-  $('ztvh').textContent=S.tv?(NP.length?`El mando lo lleva ${NP[S.tvd].name}: desde su móvil podrá empezar, pasar de ronda y todo lo demás. Toca otro nombre para cambiarlo.`:'El primero que entre llevará el mando desde su móvil.'):'Para proyectar esta pantalla en la tele: sin botones, todo más grande y uno de los móviles hace de mando.';
+  $('ztvh').textContent=S.tv?(NP.length?`El mando lo lleva ${NP[S.tvd].name}: desde su móvil podrá empezar, pasar de ronda y todo lo demás. Toca otro nombre para cambiarlo.`:'El primero que entre llevará el mando desde su móvil.'):'Para proyectar esta pantalla en la tele: sin botones, todo más grande y uno de los móviles hace de mando. También se puede poner y quitar durante la partida, desde el menú.';
   const min=lobMin(),okN=NP.length>=min,skip=S.auto&&okN?RK().filter(k=>OPTS[k].min>NP.length):[];
   if(NET)$('zstat').textContent=NP.length?`${NP.length} jugador${NP.length===1?'':'es'} conectado${NP.length===1?'':'s'}.${okN?'':' Hacen falta al menos '+min+'.'}${skip.length&&!S.auto.draw?` Con ${NP.length} no se puede jugar a: ${skip.map(k=>OPTS[k].title).join(', ')}.`:''}`:'Cuando entre alguien, aparecerá aquí.';
   $('zroul').disabled=!NP.length;$('zroul').style.opacity=NP.length?1:.5;
   $('zstart').disabled=!okN;$('zstart').style.opacity=okN?1:.5;$('zstart').textContent='¡Empezar!';
 }
-$('ztv').onclick=()=>{S.tv=!S.tv;if(S.tv&&yoIn())yoOut();blip();render();gSend(true)};
+$('ztv').onclick=()=>{if(!S.tv&&yoIn())yoOut();tvSet(!S.tv)};
+/* modo tele: se pone y se quita cuando se quiera. En la sala, con su botón; en la partida, desde el menú. Con él puesto, al tocar la pantalla,
+   mover el ratón o pulsar una tecla salen unos segundos los botones para quitarlo (#tvx); el móvil con el mando también puede (a:'tvoff') */
+let tvxT=0;const tvOn=()=>!!(S.zn&&S.tv&&/^(play|lobby|roulette)$/.test(S.screen));
+function tvSet(v){S.tv=!!v;if(S.tvd>=NP.length)S.tvd=0;blip();render();if(!S.tv)tvxHide();else tvxShow();gSend(true)}
+function tvxHide(){clearTimeout(tvxT);$('tvx').classList.remove('on')}
+function tvxShow(){if(!tvOn())return tvxHide();const p=NP[S.tvd];$('tvxt').textContent=p?'📺 El mando lo lleva '+p.name:'📺 Modo tele';$('tvxm').classList.toggle('hide',NP.length<2);$('tvx').classList.add('on');clearTimeout(tvxT);tvxT=setTimeout(tvxHide,6000)}
+$('tvxo').onclick=()=>tvSet(false);$('tvxm').onclick=()=>{S.tvd=(S.tvd+1)%Math.max(1,NP.length);blip();if(S.screen==='lobby')renderLobby();tvxShow();gSend(true)};
+['pointerdown','mousemove','keydown'].forEach(n=>document.addEventListener(n,e=>{if(tvOn()&&!(e.target.closest&&e.target.closest('#tvx')))tvxShow()}));
 $('zplist').onclick=e=>{const l=e.target.closest('[data-lv]');if(l){lvNext(NP[+l.dataset.lv]);blip();renderLobby();gSend(true);return}const t=e.target.closest('[data-tm]');if(t){const i=+t.dataset.tm,p=NP[i];S.tm.of[p.name]=(teamOf(p,i)+1)%S.tm.n;blip();renderLobby();saveCfg();return}const p=e.target.closest('[data-tvp]');if(!p||!S.tv)return;S.tvd=+p.dataset.tvp;blip();renderLobby();gSend(true)};
 $('zroul').onclick=()=>{if(NP.length)goRoul()};
 $('zstart').onclick=()=>{if(S.auto){if(NP.length<lobMin())return;goRoul();return}if(NP.length<OPTS[S.game].min)return;S.screen='play';NEW();render();gSend(true)};
@@ -2591,8 +2603,8 @@ function renderPad(){
     if(st.ov)h+=`<div class="jov"><b>${esc(st.ov.t)}</b>${esc(st.ov.p)}</div>`;
     h+=({basta:padB,pasala:padP,conoce:padC,nisino:padN,concurso:padZ,quick:padK,coincide:padW,mente:padM,obvio:padO,impo:padI,cuanto:padC2,dvm:padD,quien:padQ,mom:padMo,precio:padP2,tabu:padTb,frente:padFr,toca:padTc,detec:padDt,dibuja:padDb,cifras:padCf,rosco:padRo,harias:padHx,lobo:padLw,cancion:padSg,canta:padCt,geo:padGg,bingo:padBg,probable:padMp,telefono:padTf,sopa:padSp,emoji:padEj,emocion:padEm,memory:padMe,mapa:padMq,dale:padDa,colorines:padCo,domino:padDn,enlaza:padEn,conquista:padTq,mito:padVm,monstruo:padMn,linea:padLt,zoom:padZo,orquesta:padOq,sincantar:padLc,reves:padRv,bomba:padBo,sombrero:padSm,reloj:padRi,tesoro:padTe,estatuas:padEt,historias:padHs,isla:padIs,amigo:padAm,pollito:padPg,risa:padRs,misterio:padFm,sigue:padSk,subasta:padSu,mimica:padMy,dictado:padDq,cuatro:padCr,quiendiria:padQl,habitacion:padHc,globo:padGb,dragon:padDg,burbujas:padBb,caras:padCx,cuadros:padCd,puzle:padPz})[st.g](st,me,P,rank);
   }
-  if(me>=0&&st.tv&&st.tvd===me&&st.tvc&&st.tvc.length)h+=`<div class="jtv"><b>Tienes el mando de la tele</b><div>${st.tvc.map(([n,l,on,m])=>`<button data-tvb="${n}" data-tvl="${esc(l)}" class="${m?'m':''}${on?' on':''}">${esc(l)}</button>`).join('')}</div></div>`;
-  else if(me>=0&&st.tv&&st.tvd===me&&st.ph==='lobby')h+='<div class="jtv"><b>Tienes el mando de la tele. Espera a que entren todos.</b></div>';
+  if(me>=0&&st.tv&&st.tvd===me&&st.tvc&&st.tvc.length)h+=`<div class="jtv"><b>Tienes el mando de la tele</b><div>${st.tvc.map(([n,l,on,m])=>`<button data-tvb="${n}" data-tvl="${esc(l)}" class="${m?'m':''}${on?' on':''}">${esc(l)}</button>`).join('')}<button class="m" data-tvoff>📺 Quitar modo tele</button></div></div>`;
+  else if(me>=0&&st.tv&&st.tvd===me)h+=`<div class="jtv"><b>Tienes el mando de la tele.${st.ph==='lobby'?' Espera a que entren todos.':''}</b><div><button class="m" data-tvoff>📺 Quitar modo tele</button></div></div>`;
   if(h!==jLastHtml){const keep={};b.querySelectorAll('textarea,input').forEach(e=>e.id&&(keep[e.id]=e.value));const f=document.activeElement&&document.activeElement.id;
     b.innerHTML=h;jLastHtml=h;gxAfter(b);for(const k in keep){const e=document.getElementById(k);if(e)e.value=keep[k]}if(f&&document.getElementById(f))document.getElementById(f).focus()}
   if(st.kc&&me>=0&&P[me].lv==='e')kcCut(b,st.kc);rxPaint(st,me);
@@ -2651,6 +2663,7 @@ function padZ(st,me,P,rank){if(st.pv&&st.pv[me])st=Object.assign({},st,st.pv[me]
 }
 $('zjbody').onclick=e=>{
   const t=e.target.closest('button');if(!t||!JS.st)return;const st=JS.st;
+  if(t.dataset.tvoff!=null){act('tvoff');blip();return}
   if(t.dataset.tvb!=null){jSend({t:'act',id:JS.id,a:'tv',n:+t.dataset.tvb,l:t.dataset.tvl});blip();try{navigator.vibrate&&navigator.vibrate(30)}catch(e){}return}
   if(t.dataset.jl){act('letter',{L:t.dataset.jl});blip()}
   else if(t.dataset.jk){act('drop',{L:t.dataset.jk});blip()}
@@ -3204,7 +3217,8 @@ function padP2(st,me){const head=`<div class="lab">Producto ${st.k} de ${st.roun
 
 /* ---------- turnos con reloj (Palabras prohibidas y ¿Quién soy?) ---------- */
 let tEnd=0,tT=0;
-function turnTimer(sec,onEnd,barId){cancelAnimationFrame(tT);tEnd=NOW()+sec*1000;let last=99;const f=()=>{const ms=tEnd-NOW(),s=Math.ceil(ms/1000);const b=$(barId);if(b)b.firstChild.style.transform=`scaleX(${Math.max(0,ms/(sec*1000)).toFixed(3)})`;const n=$(barId+'n');if(n){const q=Math.max(0,s);n.textContent=sec>=100?Math.floor(q/60)+':'+String(q%60).padStart(2,'0'):q}if(s<=5&&s<last&&s>0){tick();last=s}if(ms<=0){onEnd();return}tT=requestAnimationFrame(f)};tT=requestAnimationFrame(f)}
+let TRN=null;
+function turnTimer(sec,onEnd,barId,tot){cancelAnimationFrame(tT);tot=tot||sec;const me=TRN={fn:onEnd,id:barId,sec:tot,on:performance.now()};tEnd=NOW()+sec*1000;let last=99;const f=()=>{me.on=performance.now();const ms=tEnd-NOW(),s=Math.ceil(ms/1000);const b=$(barId);if(b)b.firstChild.style.transform=`scaleX(${Math.max(0,ms/(tot*1000)).toFixed(3)})`;const n=$(barId+'n');if(n){const q=Math.max(0,s);n.textContent=tot>=100?Math.floor(q/60)+':'+String(q%60).padStart(2,'0'):q}if(s<=5&&s<last&&s>0){tick();last=s}if(ms<=0){if(TRN===me)TRN=null;onEnd();return}tT=requestAnimationFrame(f)};tT=requestAnimationFrame(f)}
 const barH=id=>`<div class="row" style="align-items:center"><div id="${id}" style="flex:1;height:18px;border-radius:99px;background:#3a3f5c;overflow:hidden"><i style="display:block;height:100%;width:100%;background:var(--yel);transform-origin:left"></i></div><b class="lil" id="${id}n" style="font-size:30px;color:var(--yel)"></b></div>`;
 
 /* ---------- Palabras prohibidas (clave tabu) ---------- */
