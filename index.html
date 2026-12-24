@@ -2841,7 +2841,7 @@ $('zjbody').onclick=e=>{
   else if(t.dataset.jro!=null){act('rk',{v:t.dataset.jro});blip()}
   else if(t.dataset.jc){dbPen.c=t.dataset.jc;if(dbPen.c==='#ffffff')dbPen.w=Math.max(dbPen.w,20);t.parentNode.querySelectorAll('[data-jc]').forEach(x=>x.classList.toggle('on',x===t))}
   else if(t.dataset.jw){dbPen.w=+t.dataset.jw}
-  else if(t.dataset.jx){JS.jd=[];jdLocal();jdBuf=[];act('dclr')}
+  else if(t.dataset.jclr){JS.jd=[];jdLocal();jdBuf=[];act('dclr')}
   else if(t.dataset.jdok!=null){jdFlush();act('dok',{v:+t.dataset.jdok});blip()}
   else if(t.dataset.jfr!=null){act('frk',{v:t.dataset.jfr});blip()}
   else if(t.dataset.jdt!=null){JS.dsent2=st.dk;act('dv',{v:+t.dataset.jdt});blip();renderPad()}
@@ -3520,7 +3520,7 @@ function dbHit(g){const r=S.db2,P=S.players;P[g].score++;P[r.who].score++;r.log.
 function dbPass(){const r=S.db2;r.log.push([r.w,-1]);r.w=dbWord(r.who);r.strokes=[];tock();renderDb()}
 function dbDraw(){const cv=$('dbcv');if(!cv)return;const W=cv.clientWidth,H=cv.clientHeight;if(!W)return;if(cv.width!==W*2){cv.width=W*2;cv.height=H*2}const x=cv.getContext&&cv.getContext('2d');if(!x)return;x.setTransform(2,0,0,2,0,0);x.clearRect(0,0,W,H);x.lineCap='round';x.lineJoin='round';
   (S.db2.strokes||[]).forEach(s=>{const p=s.p;if(p.length<2)return;x.strokeStyle=s.c;x.lineWidth=s.w*W/600;x.beginPath();x.moveTo(p[0]*W/1000,p[1]*H/1000);if(p.length===2)x.lineTo(p[0]*W/1000+.1,p[1]*H/1000);for(let i=2;i<p.length;i+=2)x.lineTo(p[i]*W/1000,p[i+1]*H/1000);x.stroke()})}
-const palH=(pre)=>`<div class="pal">${DCOLS.map(c=>`<button data-${pre}c="${c}" class="${dbPen.c===c?'on':''}" style="background:${c}" aria-label="Color"></button>`).join('')}<button class="tl" data-${pre}w="4">Fino</button><button class="tl" data-${pre}w="10">Medio</button><button class="tl" data-${pre}w="24">Gordo</button><button class="tl" data-${pre}c="#ffffff">Goma</button><button class="tl" data-${pre}x="1">Borrar todo</button></div>`;
+const palH=(pre)=>`<div class="pal">${DCOLS.map(c=>`<button data-${pre}c="${c}" class="${dbPen.c===c?'on':''}" style="background:${c}" aria-label="Color"></button>`).join('')}<button class="tl" data-${pre}w="4">Fino</button><button class="tl" data-${pre}w="10">Medio</button><button class="tl" data-${pre}w="24">Gordo</button><button class="tl" data-${pre}c="#ffffff">Goma</button><button class="tl" data-${pre}clr="1">Borrar todo</button></div>`;
 function renderDb(){const r=S.db2,P=S.players;if(!r||!r.k)return;const w=P[r.who].name,tot=P.length*S.db.laps;
   $('dbround').textContent=`TURNO ${r.k} DE ${tot}`;$('dbwho').textContent=w;$('dbwho').style.color=COL[r.who%12];$('scores18').innerHTML=scH(P,{now:r.who});let h='';
   if(r.ph==='ready')h=`<div class="cov"><small style="font-weight:800">Dibuja</small><div class="lil" style="color:${COL[r.who%12]}">${esc(w)}</div><p style="font-weight:800;font-size:18px">${S.zn?'Verás la palabra en tu móvil y dibujarás allí.':'Coge la tablet. Tu palabra saldrá tapada: mantén pulsado «Ver palabra» para leerla.'}</p><button class="btn big" data-db="go">¡Empezar!</button></div>`;
@@ -3535,7 +3535,7 @@ $('dbbody').addEventListener('pointerdown',e=>{if(e.target.closest('[data-db=pee
 ['pointerup','pointercancel','pointerleave'].forEach(t=>$('dbbody').addEventListener(t,e=>{if(e.target.closest&&e.target.closest('[data-db=peek]')&&$('dbpk'))$('dbpk').textContent=''},true));
 $('dbbody').onclick=e=>{const b=e.target.closest('button');if(!b||S.ov)return;const r=S.db2;
   if(b.dataset.dc){dbPen.c=b.dataset.dc;if(dbPen.c==='#ffffff')dbPen.w=Math.max(dbPen.w,20);b.parentNode.querySelectorAll('[data-dc]').forEach(x=>x.classList.toggle('on',x===b));return}
-  if(b.dataset.dw){dbPen.w=+b.dataset.dw;return}if(b.dataset.dx){r.strokes=[];dbDraw();return}
+  if(b.dataset.dw){dbPen.w=+b.dataset.dw;return}if(b.dataset.dclr){r.strokes=[];dbDraw();return}
   if(b.dataset.dbg!=null){dbHit(+b.dataset.dbg);return}const a=b.dataset.db;if(a==='go')dbStart();else if(a==='pass')dbPass();else if(a==='next')nextDb()};
 addEventListener('resize',()=>{if(S.game==='dibuja'&&S.screen==='play')dbDraw()});
 function stDb(){const r=S.db2;if(!r||!r.k)return{};return{dph:r.ph,who:r.who,word:r.w,dk:r.k+'-'+r.ph+'-'+r.log.length,left:r.ph==='play'?Math.max(0,(tEnd-NOW())/1000):S.db.time,dur:S.db.time}}
