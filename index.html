@@ -205,6 +205,7 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 <div id="autom" class="hide" role="dialog" aria-label="Nueva velada"><div><div class="row" style="justify-content:space-between"><h2 style="margin:0;color:var(--yel)">Nueva velada</h2><button class="ghost" id="aux">✕</button></div>
 <p id="auw" style="margin:0;font-weight:800;color:var(--yel)">Tenéis una velada en marcha: el marcador empezará de cero. La anterior queda en el historial.</p>
 <div id="aujw" role="group" aria-label="Jugadores"><b>¿Cuántos jugáis?</b><div class="opts" id="auj"></div><span id="auja" aria-hidden="true"></span></div>
+<div id="autw" role="group" aria-label="Equipos"><b>¿Jugáis por equipos?</b><div class="opts" id="autm"></div><div id="autp"></div></div>
 <div class="opts" id="auq" role="group" aria-label="Quién elige los juegos"></div>
 <p style="margin:0;font-weight:700" id="aup"></p>
 <div id="auh">
@@ -217,7 +218,7 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 <div class="auf"><span id="aus" aria-live="polite"></span><button class="btn big" id="augo">¡Empezar la velada!</button></div></div></div>
 <style>#autom{position:fixed;inset:0;z-index:61;background:rgba(5,8,30,.8);display:grid;place-items:center;padding:16px}#autom>div{background:#1c2766;border-radius:26px;padding:20px 20px 0;max-width:860px;width:100%;max-height:94dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;display:grid;gap:12px}
 #auh{display:grid;gap:10px}.au2{display:flex;flex-wrap:wrap;gap:10px 28px}#autom #auc,#autom #aut,#autom #auq{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}#auc button,#aut button,#auq button{flex:none}#auc::-webkit-scrollbar,#aut::-webkit-scrollbar,#auq::-webkit-scrollbar{display:none}#autom b{font-size:18px}#autom .opts{margin-top:6px}#autom .opts button{padding:8px 15px}.aulh{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}
-#aujw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--bg);border-radius:20px;padding:8px 16px}#autom #auj{margin:0}#auja{display:flex;padding-left:4px}#auja .cav{border-color:var(--bg)}#autom #aun,#autom #auj{align-items:center;flex-wrap:nowrap}#autom #aun button,#autom #auj button{width:48px;height:46px;padding:0;font:400 28px/1 "Lilita One",sans-serif}#aun button:disabled,#auj button:disabled{opacity:.35}#aun output,#auj output{min-width:46px;text-align:center;font:400 32px/1 "Lilita One",sans-serif;color:var(--yel)}#aug{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+#aujw{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;background:var(--bg);border-radius:20px;padding:8px 16px}#autom #auj{margin:0}#auja{display:flex;padding-left:4px}#auja .cav{border-color:var(--bg)}#autw{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;background:var(--bg);border-radius:20px;padding:10px 16px}#autom #autm{margin:0}#autm button:disabled{opacity:.35}#autp{flex:1 1 100%;display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-weight:700}#autp:empty{display:none}#autp button{border-radius:99px;padding:8px 14px;min-height:44px;font-size:16px;font-weight:800;color:#14172a}#autp .ghost{color:#fff}#autp small{flex:1 1 100%;font-size:15px}#autom #aun,#autom #auj{align-items:center;flex-wrap:nowrap}#autom #aun button,#autom #auj button{width:48px;height:46px;padding:0;font:400 28px/1 "Lilita One",sans-serif}#aun button:disabled,#auj button:disabled{opacity:.35}#aun output,#auj output{min-width:46px;text-align:center;font:400 32px/1 "Lilita One",sans-serif;color:var(--yel)}#aug{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
 #aug button{background:none;padding:0;text-align:left;display:block;border-radius:14px;align-self:start}#aug span{position:relative;display:block}#aug img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;filter:brightness(.5)}#aug button:disabled img{filter:grayscale(.8) brightness(.55)}
 #aug i{position:absolute;right:6px;top:6px;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font:400 18px/1 "Lilita One",sans-serif;background:rgba(20,23,42,.75);border:3px solid #fff;color:#fff}#aug em{font:400 16px/1.15 "Lilita One",sans-serif;display:block;margin-top:6px}#aug small{position:absolute;left:6px;bottom:6px;background:var(--cink);border-radius:99px;padding:2px 9px;font-size:13px;font-weight:800}
 #aug [aria-pressed=true] img{filter:none;outline:4px solid var(--yel);outline-offset:-4px}#aug [aria-pressed=true] i{background:var(--yel);border-color:var(--cink);color:var(--cink)}#aug button:disabled{opacity:.75}
@@ -1680,6 +1681,8 @@ function musicStop(){if(!mus)return;clearInterval(mus.iv);try{mus.g.disconnect()
 /* ---------- menú principal ---------- */
 const TEAMC=['#ff4b3e','#3ec1ff','#7ee36b','#ffd23f'],TEAMN=['Rojo','Azul','Verde','Amarillo'];
 const teamOf=(p,i)=>{const t=S.tm.of[p.name];return t!=null&&t<S.tm.n?t:i%S.tm.n};
+/* equipo de alguien por su nombre, para el marcador de la velada */
+const teamN=n=>{const i=(S.lp||S.players).findIndex(p=>p.name===n);return S.tm.of[n]!=null&&S.tm.of[n]<S.tm.n?S.tm.of[n]:i>=0?i%S.tm.n:0};
 function teamSums(){const t=[...Array(S.tm.n)].map(()=>0);S.players.forEach((p,i)=>t[teamOf(p,i)]+=p.score||0);return t}
 function teamWinText(){const t=teamSums(),mx=Math.max(...t),w=t.map((v,i)=>v===mx?i:-1).filter(i=>i>=0);return w.length>1?'¡Empate entre equipos!':`¡Gana el equipo ${TEAMN[w[0]]} con ${mx} puntos!`}
 function nightRecord(){if(S.rec)return;S.rec=true;const N=S.night;N.log=N.log||[];N.av=N.av||{};let any=0;const sc={};S.players.forEach((p,i)=>{sc[p.name]=(sc[p.name]||0)+p.score;N.av[p.name]=avOf(p,i);if(p.score){N.tot[p.name]=(N.tot[p.name]||0)+p.score;any=1}});
@@ -1726,6 +1729,7 @@ function trophies(N){const L=N.log||[],T=[],names=[...new Set(L.flatMap(l=>Objec
   r=top(streak,2);if(r)T.push({e:'🔥',t:'Racha imparable',d:`${r.v} partidas seguidas ganando`,who:r.who});
   r=top(wins,1);if(r)T.push({e:'🏆',t:'Coleccionista de victorias',d:`Ha ganado ${r.v} partida${r.v===1?'':'s'}`,who:r.who});
   r=top(N.tot,1);if(r)T.push({e:'👑',t:'Campeón de la velada',d:`${fmtN(r.v)} puntos en total`,who:r.who,big:1});
+  if(r&&S.tm.on){const E={};Object.entries(N.tot).forEach(([n,v])=>{const k=teamN(n);E[k]=(E[k]||0)+v});r=top(E,1);if(r)T.push({e:'🤝',t:'Equipo campeón',d:`${fmtN(r.v)} puntos entre todos`,who:r.who.flatMap(k=>['Equipo '+TEAMN[k],...Object.keys(N.tot).filter(n=>teamN(n)===+k)]),big:1})}
   return T}
 let TR=null;
 function troOpen(){const T=trophies(S.night);if(!T.length){show('Entrega de trofeos','Todavía no hay puntos en esta velada. ¡Jugad alguna partida y volved!',[['Vale','resume']]);return}TR={T,k:0,shown:false};stop&&0;$('troph').classList.remove('hide');troPaint()}
@@ -1739,7 +1743,7 @@ function confetti(){const c=$('conf');c.innerHTML=[...Array(70)].map(()=>`<i sty
 const GONE=[];/* jugadores quitados con «−», para que «+» los devuelva */
 function renderNight(){const e=Object.entries(S.night.tot).sort((a,b)=>b[1]-a[1]);
   let h=e.length?e.map(([n,v],i)=>`<div class="${i===0?'w':''}"><span>${i+1}. ${esc(n)}${i===0?' · líder':''}</span><span>${v}</span></div>`).join(''):'<div><span>Todavía no hay puntos. ¡A jugar!</span><span></span></div>';
-  if(S.tm.on&&e.length){const t=[...Array(S.tm.n)].map(()=>0);e.forEach(([n,v])=>{const i=(S.lp||S.players).findIndex(p=>p.name===n);const tt=S.tm.of[n]!=null&&S.tm.of[n]<S.tm.n?S.tm.of[n]:(i>=0?i%S.tm.n:0);t[tt]+=v});h+=t.map((v,i)=>`<div style="background:${TEAMC[i]}55"><span>Equipo ${TEAMN[i]}</span><span>${v}</span></div>`).join('')}
+  if(S.tm.on&&e.length){const t=[...Array(S.tm.n)].map(()=>0);e.forEach(([n,v])=>t[teamN(n)]+=v);h+=t.map((v,i)=>`<div style="background:${TEAMC[i]}55"><span>Equipo ${TEAMN[i]}</span><span>${v}</span></div>`).join('')}
   $('nlist').innerHTML=h+(S.night.games?`<div style="background:none;opacity:.8"><span>Partidas jugadas</span><span>${S.night.games}</span></div>`:'');
   const top=e.filter(x=>x[1]===(e[0]||[])[1]),ng=S.night.games;$('velt').textContent=ng?'Velada en marcha':'Nueva velada';$('hauto').textContent=ng?'¡Nueva velada!':'¡Empezar!';
   $('velp').textContent=!ng?'Varios juegos, un solo marcador y entrega de trofeos al final.':(top.length>1?'Empate en cabeza':top.length?'Va ganando '+top[0][0]:'Sin puntos todavía')+(e.length?` con ${fmtN(e[0][1])} puntos`:'')+` · ${ng} partida${ng===1?'':'s'}`;$('velm').classList.toggle('hide',!(S.night.log&&S.night.log.length));
@@ -1778,6 +1782,8 @@ const auB=(k,v,l,on)=>`<button data-${k}="${v}" aria-pressed="${!!on}">${l}</but
 function auPaint(){const man=AU.w==='man',lib=AU.w==='lib',L=auList(),P=auPool(),n=man?P.length:Math.min(AU.n,P.length),a=document.activeElement,fk=a&&a.closest('#autom')&&[...a.attributes].find(x=>x.name.startsWith('data-'));
   $('auw').classList.toggle('hide',!S.night.games);$('auh').classList.toggle('hide',lib);$('aunw').classList.toggle('hide',man);
   const J=S.players.length;$('auj').innerHTML=`<button data-aj="-1" aria-label="Un jugador menos"${J<2?' disabled':''}>−</button><output aria-live="polite">${J}</output><button data-aj="1" aria-label="Un jugador más"${J>11?' disabled':''}>+</button>`;$('auja').innerHTML=S.players.map((p,i)=>`<i class="cav" style="background:${COL[i%12]};font-style:normal">${avOf(p,i)}</i>`).join('');
+  $('autm').innerHTML=[[0,'No'],[2,'2 equipos'],[3,'3'],[4,'4']].map(([v,l])=>`<button data-aeq="${v}" aria-pressed="${v?S.tm.on&&S.tm.n===v:!S.tm.on}"${v>2?` aria-label="${v} equipos"`:''}${v>J?' disabled':''}>${l}</button>`).join('');
+  $('autp').innerHTML=!S.tm.on?'':AU.m&&!lib?'<small>Los equipos se reparten en la sala, cuando entren los móviles: tocad el color de cada jugador para cambiarlo.</small>':S.players.map((p,i)=>`<button data-aep="${i}" style="background:${TEAMC[teamOf(p,i)]}" aria-label="${esc(p.name)}, equipo ${TEAMN[teamOf(p,i)]}. Cambiar de equipo">${esc(p.name)} · ${TEAMN[teamOf(p,i)]}</button>`).join('')+'<button class="ghost" data-aez="1">🔀 Repartir al azar</button><small>Tocad un nombre para cambiarlo de equipo. Los puntos se suman por equipo.</small>';
   $('auq').innerHTML=[['az','🎲 Al azar'],['man','👆 Los elegimos'],['lib','🏃 Sobre la marcha']].map(([v,l])=>auB('aw',v,l,AU.w===v)).join('');
   $('aup').textContent=lib?'Elegís un juego cada vez en el menú y los puntos se van sumando. La entrega de trofeos, cuando queráis, desde el inicio.':man?'Tocad los juegos que queráis. Luego, entre partida y partida, elegís cuál toca.':'Sorteamos los juegos de la velada entre los marcados. Tocad los que no queráis para quitarlos.';
   $('aun').innerHTML=`<button data-an="${n-1}" aria-label="Un juego menos"${n<=1?' disabled':''}>−</button><output aria-live="polite">${n}</output><button data-an="${n+1}" aria-label="Un juego más"${n>=P.length?' disabled':''}>+</button>`;$('aum').innerHTML=[[0,'📋 Una tablet'],[1,'📱 Con móviles']].map(([v,l])=>auB('am',v,l,AU.m===v)).join('');
@@ -1795,7 +1801,11 @@ $('autom').onclick=e=>{if(e.target.id==='autom'||e.target.id==='aux')return auCl
   if(b.id==='augo'){const lib=AU.w==='lib',pool=auPool();if(!lib&&!pool.length)return;auClose();S.night={tot:{},games:0,log:[],av:{}};saveCfg();if(lib){S.auto=null;fanfare();renderHome();return}
     S.auto={n:AU.w==='man'?pool.length:Math.min(AU.n,pool.length),k:0,done:[],pool,draw:AU.w==='az'?AU.n:0};pool.forEach(g=>{const c=CFG2(g);if(c&&'net' in c)c.net=AU.m});
     if(AU.m){S.game=pool[0];openLobby();S.autoLobby=1}else goRoul();return}
-  if(d.aj){d.aj>0?addPl():delPl();renderHome();saveCfg()}else if(d.aw)AU.w=d.aw;else if(d.an)AU.n=+d.an;else if(d.am!=null)AU.m=+d.am;else if(d.at)AU.t=+d.at;else if(d.ak)AU.k=AU.k?0:1;
+  if(d.aj){d.aj>0?addPl():delPl();if(S.tm.on&&S.tm.n>S.players.length){S.tm.n=Math.max(2,S.players.length);S.tm.on=S.players.length>1}renderHome();saveCfg()}
+  else if(d.aeq!=null){S.tm.on=+d.aeq>0;if(S.tm.on)S.tm.n=+d.aeq;renderHome();saveCfg()}
+  else if(d.aep!=null){const i=+d.aep,p=S.players[i];S.tm.of[p.name]=(teamOf(p,i)+1)%S.tm.n;renderHome();saveCfg()}
+  else if(d.aez){shuffle(S.players.map(p=>p.name)).forEach((n,i)=>S.tm.of[n]=i%S.tm.n);renderHome();saveCfg()}
+  else if(d.aw)AU.w=d.aw;else if(d.an)AU.n=+d.an;else if(d.am!=null)AU.m=+d.am;else if(d.at)AU.t=+d.at;else if(d.ak)AU.k=AU.k?0:1;
   else if(d.ac!=null){if(!d.ac)AU.c.clear();else AU.c.has(d.ac)?AU.c.delete(d.ac):AU.c.add(d.ac)}
   else if(d.ag){if(AU.w==='man'){const i=AU.s.indexOf(d.ag);i>=0?AU.s.splice(i,1):AU.s.push(d.ag)}else AU.x.has(d.ag)?AU.x.delete(d.ag):AU.x.add(d.ag)}
   else if(b.id==='aux0'){if(AU.w==='man')AU.s=[];else AU.x.clear()}
