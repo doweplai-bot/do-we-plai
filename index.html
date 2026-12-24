@@ -818,7 +818,7 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 #mito .gxt{color:#fff}#mito .gxw[data-ph=rev] .gxt{font-size:clamp(20px,3.2cqw,36px);opacity:.9}
 .vmst{display:inline-block;font:400 clamp(44px,9cqw,96px)/1 "Lilita One",sans-serif;padding:.12em .4em .16em;border-radius:.25em;border:.08em solid #fff;color:#fff;transform:rotate(-4deg);animation:pop .5s}.vmst.ok{background:#2fa84f}.vmst.no{background:var(--red)}
 #zjbody .vmst{font-size:clamp(44px,14vw,76px);justify-self:center}
-.vmm{grid-column:1/-1;width:100%;max-width:760px;margin:auto}.vmm.two{max-width:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}.vmm div{padding:6px 10px}.vmm div span{text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vmm button{min-width:0;min-height:46px;font-size:19px;padding:8px 12px}.vmm .fi{background:#ff9f43;color:#1b1b2e}.vmm .fi:disabled{opacity:.2}
+.vmm{grid-column:1/-1;width:100%;max-width:760px;margin:auto}.vmm.two{max-width:none;grid-template-columns:repeat(auto-fit,minmax(min(100%,430px),1fr))}.vmm div{padding:6px 10px}.vmm div span{text-align:left;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.vmm button{min-width:0;min-height:46px;font-size:19px;padding:8px 12px}.vmm .fi{background:#ff9f43;color:#1b1b2e}.vmm .fi:disabled{opacity:.2}#mito .gxw{height:100cqh;justify-content:safe center;overflow:hidden auto}#mito .gxw>*{flex-shrink:0}@media (max-width:560px){#mito .vmm{gap:5px}#mito .vmm div{display:flex;gap:6px;padding:4px 8px}#mito .vmm div span{flex:1 1 0;font-size:14px}#mito .vmm button{flex:none;width:auto;min-width:0;font-size:13px;min-height:40px;padding:6px 8px}}
 .vmw .av{border-radius:50%}
 .vmw{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;max-width:860px;margin:auto}.vmw>div{background:rgba(255,255,255,.08);border:3px solid rgba(255,255,255,.12);border-radius:20px;padding:12px;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;align-content:flex-start;font-weight:800;font-size:18px}.vmw>div.ok{border-color:#7ee36b}.vmw>div.no{opacity:.75}.vmw b{flex:1 1 100%;font:400 20px "Lilita One"}.vmw span{display:flex;align-items:center;gap:6px}
 .vms{color:var(--yel);font:400 clamp(20px,2.6cqw,28px) "Lilita One",sans-serif;margin:0}
@@ -1055,8 +1055,8 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
 #rhub{position:absolute;inset:42%;border-radius:50%;background:#14172a;border:6px solid var(--yel);display:grid;place-items:center;font:400 22px "Lilita One";color:var(--yel)}
 #rres h1{font-size:clamp(40px,6vw,72px);color:var(--yel);text-shadow:0 5px 0 var(--red)}
 #rres p{font-size:20px;font-weight:800}
-#teambar{position:fixed;top:max(8px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:7;display:flex;gap:6px;background:rgba(10,12,30,.85);border-radius:99px;padding:6px 8px;font-weight:800;pointer-events:none}
-#teambar span{border-radius:99px;padding:4px 12px;color:#14172a}
+#teambar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;flex:none;font-weight:800;font-size:16px}#teambar.hide{display:none}.side>#teambar{order:1}#roul #teambar{margin:8px 0;justify-content:flex-start}.side2>#teambar{flex-direction:column;align-items:stretch;gap:3px;text-align:center;font-size:12px}#toca #teambar{font-size:13px;gap:3px}@media (max-width:760px),(orientation:portrait) and (max-width:900px){.side>#teambar{flex-basis:100%;justify-content:flex-start;order:2;font-size:12.5px;gap:4px}.side>#teambar span{padding:2px 8px}}
+#teambar span{border-radius:99px;padding:3px 11px;color:#14172a;white-space:nowrap}
 body.tv #teambar{font-size:26px}
 .pin .tb{min-width:0;opacity:1;font-size:14px;font-weight:800;border-radius:99px;padding:4px 10px;color:#14172a;min-height:36px}
 #zplist button{border-radius:99px;font-weight:800;padding:6px 14px;min-height:40px}
@@ -2891,7 +2891,10 @@ $('rspin').onclick=()=>{if(rBusy)return;if(S.auto)return progRandom();const K=GK
 const veladaFin=()=>{stop();S.auto=null;netClose();S.screen='home';render();if((S.night.log||[]).length){show('¡Fin de la velada!','Los puntos están contados. ¿Quién se lleva los trofeos?',[['🏆 ¡Entrega de trofeos!','autotro'],['Ahora no','autobye']]);fan0()}};
 $('rplay').onclick=()=>{if(S.rpick<0)return;S.game=RK()[S.rpick];S.rpick=-1;S.screen='play';NEW();render();gSend(true)};
 $('rback').onclick=()=>{if(S.auto&&S.auto.k)return veladaFin();if(S.zn){const A=S.auto;if(A&&A.src){A.pool=A.src;A.draw=A.dn}S.screen='lobby';render();gSend(true)}else{S.auto=null;S.screen='home';render()}};
-setInterval(()=>{const b=$('teambar'),on=S.tm.on&&(S.screen==='play'||S.screen==='roulette');b.classList.toggle('hide',!on);if(!on)return;const t=teamSums();b.innerHTML=t.map((v,i)=>`<span style="background:${TEAMC[i]}">${TEAMN[i]} ${v}</span>`).join('')},500);
+setInterval(()=>teamBar(),500);
+/* puntos por equipos: dentro del marcador de abajo (o junto al menú, en los juegos que no lo tienen), sin tapar nada */
+const TBAR=$('teambar');
+function teamBar(){const b=TBAR,pl=S.screen==='play',g=pl&&$(S.game),m=g&&g.querySelector('[data-menu]'),h=!S.tm.on?null:S.screen==='roulette'?$('rsub'):pl?g&&g.querySelector(':scope>.side')||m&&m.parentElement:null;b.classList.toggle('hide',!h);if(!h)return;if(h.id==='rsub'){if(h.nextElementSibling!==b)h.after(b)}else if(b.parentElement!==h)h.append(b);const x=teamSums().map((v,i)=>`<span style="background:${TEAMC[i]}">${TEAMN[i]} ${v}</span>`).join('');if(b._x!==x){b._x=x;b.innerHTML=x}}
 
 /* ---------- ¿Cuánto vale? ---------- */
 function parseEuro(x){let t=String(x??'').replace(/[€\s]/g,'');if(!t)return null;

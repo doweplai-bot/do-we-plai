@@ -75,6 +75,7 @@ node tests/<archivo>.js
 - `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo y El sombrero necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
+- `equipos.js`: en todos los juegos, los puntos por equipos (`teamBar()`, `#teambar`) van dentro del marcador `.side` o junto al botón Menú, nunca flotando.
 - `inicio.js`: menú de juegos (buscador, filtros, contador de jugadores, ventanas, ficha y arranque).
 - `velada-selector.js`: elegir los juegos de la velada (sorteo y a mano, con tablet y móviles). `menu.js`: menú de la partida.
 - `geo-busca.js`: búsqueda de lugares de Geo 360 con Mapillary lento, vacío, caído o con la clave mala.
