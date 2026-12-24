@@ -17,7 +17,7 @@ async function sala(g,n,name='Yo'){const H=mk(),Ps=[...Array(n)].map(()=>mk());a
 (async()=>{for(const g of process.argv[2].split(',')){errs=[];
  if(g==='sala'){const {H,Ps,h,$}=await sala('concurso',1);const see=()=>!$('zjoin').classList.contains('hide');
   ok('sala: dos jugadores con dos aparatos',/^2 jugadores/.test(tx($('zstat')))&&!$('zstart').disabled&&!see(),tx($('zstat')));
-  $('yobt').click();ok('sala: se puede salir',/^1 jugador/.test(tx($('zstat'))));$('yobt').click();$('yok').click();$('ztv').click();ok('modo tele: sin mando en la pantalla grande',/^1 jugador/.test(tx($('zstat')))&&$('yow').classList.contains('hide'));$('ztv').click();$('yobt').click();$('yok').click();
+  $('yobt').click();ok('sala: se puede salir',/^1 jugador/.test(tx($('zstat'))));$('yobt').click();$('yok').click();$('ztv').click();ok('modo tele: sin mando en la pantalla grande',/^1 jugador/.test(tx($('zstat')))&&!$('yow').classList.contains('hide')&&!H.document.querySelector('#zjoin.yo:not(.hide)'));$('ztv').click();$('yobt').click();$('yok').click();
   $('zstart').click();for(let i=0;i<60&&!h.querySelector('#zjbody [data-jo]');i++)await sleep(100);await sleep(50);ok('concurso: el mando sale solo al preguntar',see()&&$('zjoin').classList.contains('yo'));
   $('yotb').click();ok('se puede volver al tablero',!see()&&/mando/.test($('yob').textContent)&&!$('yob').classList.contains('hide')&&$('yob').parentElement===h.querySelector('#concurso [data-menu]').parentElement);$('yob').click();ok('y otra vez al mando',see());
   h.querySelector('#concurso [data-pause]').click();await sleep(450);ok('en pausa, el tablero',!see());$('pzgo').click();await sleep(450);
