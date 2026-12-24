@@ -31,6 +31,7 @@ salvo imágenes, fuentes y mapas.
 - **Modo con móviles** (`S.zn=true`): la tablet es anfitriona y difunde `gState()` cada 400 ms; los móviles envían `act(a,{...})`, que llega a `onAct(i,d)`.
   - Dentro de Claude usa `claude.use('room')`; fuera (GitHub Pages) usa PeerJS (id `juegosenfamilia-concurso-<CÓDIGO>`).
   - **Cuidado:** `gState()` ya usa las claves `g`, `code`, `ph`, `players`, `ov`, `paused`… El objeto que devuelve cada `stX()` no puede usar esas claves (un `g:` rompió Sopa de letras).
+- **Compartir wifi** (`#zwifi` en la sala, ventana `#shw`): QR `WIFI:…` dibujado en la tablet (`wfStr`). Los datos se escriben a mano y viven solo en `localStorage 'juegos-wifi'`: nunca en `S` ni en `gState`. Prueba: `tests/wifi.js`.
 - **Reloj**: usa siempre `NOW()` (no `performance.now()`): la pausa congela el tiempo. `turnTimer(seg, alAcabar, idBarra)` y `turnTimerPaint(idBarra, total)`.
 - **Utilidades**: `$()`, `esc()`, `pick()`, `shuffle()`, `nrm()` (mayúsculas sin tildes), `scH(P,{now,b})` (marcador), `podium(P)`, `show(t,p,botones)` (overlay), `speak(t)` (voz), sonidos `blip tock buzz roll whoosh fanfare applause`, `seenPop(clave,mazo)` (no repetir preguntas entre veladas), `avOf(p,i)` (avatar).
 - **Juegos nuevos (desde Bingo)** usan helpers comunes: `gxP(prefijo,{n,w,sc,ic,t,p,g,f,bar,ph})`, `gxPass`, `gxPl`, `gxBar`, `mkPad` (pizarra de dibujo), `GXA[clave]=(i,a,d)=>{}` para acciones de móviles; en el móvil, botones `data-jx="accion:valor"` y `data-jxt="accion:idInput"`.
@@ -45,7 +46,7 @@ salvo imágenes, fuentes y mapas.
   Al descubrirla suena la muestra de iTunes de la grabación elegida en `LCI` (título → trackId); si no está, se busca por título.
 - **Los nueve de diciembre de 2026** (código seguido tras Dímelo sin cantar; todos usan `TGK`/`tgClock`; prueba `tests/nuevos2.js`):
   Habla al revés (`reves`, `S.rv`; graba con `MediaRecorder`, los audios solo viven en `RVA`: **ni se guardan ni se envían**), Desactivad la bomba (`bomba`, `S.bo`; cada módulo de `BOG` inventa su manual `man` y su solución `sol`, que nunca va a los móviles), El sombrero (`sombrero`, `S.sm`, mínimo 4),
-  El reloj interno (`reloj`, `S.ri`; cada móvil mide su tiempo), El tesoro de casa (`tesoro`, `S.te`, retos en `TED`), Estatuas (`estatuas`, `S.et`), Historias encadenadas (`historias`, `S.hs`), La isla (`isla`, `S.is`, reglas en `ISR`) y El amigo invisible (`amigo`, `S.am`; sin puntos, fuera de veladas y ruleta: `GK` y `auList`).
+  El reloj interno (`reloj`, `S.ri`; cada móvil mide su tiempo), El tesoro de casa (`tesoro`, `S.te`, retos en `TED`), Estatuas (`estatuas`, `S.et`; muestras de iTunes de las canciones bailables `ETS`, precargadas en `ETA`; sin red, música sintetizada), Historias encadenadas (`historias`, `S.hs`), La isla (`isla`, `S.is`, reglas en `ISR`) y El amigo invisible (`amigo`, `S.am`; sin puntos, fuera de veladas y ruleta: `GK` y `auList`).
   Ayudantes: `data-jt1="accion:valor"` y `data-jt1t="accion:idInput"` (el móvil envía una sola vez por `qid`), `nwIn` (campo de texto en la tablet que no se pierde al abrir el menú), `r.mudo` (reloj sin tictac final) y `nwQuiet` (sin música de fondo).
 - **Juegos con cámara** (24-12-2026; usan `TGK`/`tgClock`; prueba `tests/camara.js`): `CAM`, `camOn('user'|'environment')` (true, false sin permiso, null si ya no hace falta), `camOff`, `camNeed` (cuándo puede seguir encendida; si no, se apaga sola), `camDraw` y `camLoop`.
   **Privacidad:** la imagen se analiza en el aparato; nunca meter imágenes en `S` (se guarda en `localStorage`) ni en `gState`. El aviso verde (`privH`, texto en `OPTS.<clave>.priv`) sale en la ficha, las opciones y antes de encender la cámara: si cambia lo que se hace con la imagen, hay que cambiarlo.
@@ -55,6 +56,12 @@ salvo imágenes, fuentes y mapas.
 - **Sigue la canción** (`sigue`, `S.sk`; prueba `tests/sigue.js`): suena una muestra de iTunes (canciones `SGD`, `sgMeta`), se corta, un sorteo elige quién canta el trozo que falta y luego se oye su voz encima.
   Usa Web Audio (no `SAUD`) para que todo vaya con el mismo reloj: `skRun` lleva las etapas con `ac().currentTime`, `skCuts` elige dónde cortar, `skCut` descuenta el retraso del altavoz y `S.sk.lag` guarda el ajuste a mano.
   La canción y la voz viven solo en `SKA` (memoria): ni se guardan ni se envían. No enseñar nunca la letra. Amazon Music no sirve: su API web está en beta cerrada y no reproduce.
+- **Los diez de Nochebuena** (24-12-2026; todos con `TGK`/`tgClock`; prueba `tests/nuevos3.js`): La subasta (`subasta`, `S.su`, temas `SUD`), Mímica (`mimica`, `S.my`, `MYL`; mínimo 3),
+  Dibuja lo que te digo (`dictado`, `S.dq`, figuras `DQF`; mínimo 3; los dibujos de los móviles no se reenvían), Cuatro en raya por equipos (`cuatro`, `S.cr`, preguntas `DAQ`), ¿Quién lo diría? (`quiendiria`, `S.ql`, `QLQ`; mínimo 3),
+  La habitación cerrada (`habitacion`, `S.hc`; cada candado de `HCG` inventa su enunciado, pistas y solución, que nunca va a los móviles), El globo (`globo`, `S.gb`), El dragón duerme (`dragon`, `S.dg`, misiones `DGM`), Explota burbujas (`burbujas`, `S.bb`) y Pon esta cara (`caras`, `S.cx`, caras `CXT`; fotos solo en `CXF`, en memoria).
+  La partida va en `S.<xx>2`. Botones de la tablet: `nwOn(clave,{accion:(r,v)=>…})` con `data-nb="accion:valor"` (`nwB` los pinta).
+  Micrófono: `MIC`, `micOn`, `micOff`, `micCal` (mide el ruido de la casa) y `micDb`. **Solo mide el volumen: no graba ni envía nada**, y así lo dice el aviso verde.
+- **Cuadraditos** (`cuadros`, `S.cd`, partida en `S.cd2`; prueba en `tests/nuevos3.js`): puntos y rayas. Numeración de líneas y cuadrados en `cdXY`, `cdBx` y `cdSd`; el tablero es el SVG `cdBd`, igual en tablet y móviles.
 
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
@@ -75,7 +82,8 @@ npm test             # arranque de todos los juegos en modo tablet + todos con 3
 node tests/<archivo>.js
 ```
 - `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas, Foto misteriosa) salen como «FALLO» en este test: es esperado.
-- `moviles.js [juego1,juego2]`: lobby + 3 móviles simulados (PeerJS falso). Hombre lobo y El sombrero necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
+- `nuevos3.js [juego]`: los diez de Nochebuena, de cinco en cinco.
+- `moviles.js [juego1,juego2]` (sin argumentos se reparte en cuatro procesos: en uno no caben en memoria): lobby + 3 móviles simulados (PeerJS falso). Hombre lobo y El sombrero necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
 - `equipos.js`: en todos los juegos, los puntos por equipos (`teamBar()`, `#teambar`) van dentro del marcador `.side` o junto al botón Menú, nunca flotando.
@@ -109,6 +117,6 @@ haz commit y `git push`: Pages se reconstruye en un minuto. `og:image` ya apunta
 Si algo «sigue fallando» tras publicar, recarga la web en todos los dispositivos (pueden tener la versión anterior abierta).
 
 ## Ideas pendientes (propuestas y no hechas)
-Mímica, Conecta 4 por equipos,
+Las doce uvas (Nochevieja; el usuario la descartó el 24-12-2026),
 Pack de Navidad, modo Nochevieja, modo daltónico, compartir el podio como imagen,
 perfiles de familia con estadísticas, editor de contenido propio, copia de seguridad (exportar e importar), modo clase, versión en inglés.

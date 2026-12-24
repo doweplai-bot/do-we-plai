@@ -1,3 +1,6 @@
+/* sin argumentos reparte todos los juegos entre cuatro procesos: en uno solo no caben en memoria */
+if(!process.argv[2]){const {spawn}=require('child_process'),L=[...new Set([...require('fs').readFileSync(require('path').join(__dirname,'..','index.html'),'utf8').matchAll(/data-game="(\w+)"/g)].map(m=>m[1]))];
+  for(let k=0;k<4;k++){const p=spawn(process.execPath,[__filename,L.filter((g,i)=>i%4===k).join(',')],{stdio:'inherit'});p.on('close',c=>{if(c)process.exitCode=1})}return}
 const {JSDOM}=require('jsdom');const fs=require('fs');
 let html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8').replace('</head>','<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head>');
 const bus=new Map();

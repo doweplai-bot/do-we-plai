@@ -1,7 +1,7 @@
 /* Sigue la canción: partidas completas en tablet y con móviles. El audio, las canciones y el micrófono se simulan.
    node tests/sigue.js [tablet|moviles]  (sin argumentos lanza los dos a la vez) */
 const [,,G]=process.argv;
-if(!G){const {spawn}=require('child_process');['tablet','moviles'].forEach(a=>{const p=spawn(process.execPath,[__filename,a]);let o='';p.stdout.on('data',d=>o+=d);p.on('close',c=>{console.log(o.trimEnd());if(c)process.exitCode=1})});return}
+if(!G){const {spawn}=require('child_process');['tablet','moviles'].forEach(a=>{const p=spawn(process.execPath,[__filename,a],{stdio:['ignore','pipe','ignore']});let o='';p.stdout.on('data',d=>o+=d);p.on('close',c=>{console.log(o.trimEnd());if(c)process.exitCode=1})});return}
 const {JSDOM}=require('jsdom'),fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8').replace('</head>','<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head>')
   .replace('/* ---------- pintado general ---------- */','window.T={S,JS,SKA,skCuts,skEnv,skCut,gState,saveCfg};\n/* ---------- pintado general ---------- */');

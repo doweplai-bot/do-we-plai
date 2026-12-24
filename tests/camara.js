@@ -1,7 +1,7 @@
 /* Juegos con cámara: Un, dos, tres, pollito inglés · No te rías · Foto misteriosa. La cámara, las caras y las fotos se simulan.
    node tests/camara.js [pollito|risa|misterio]  (sin argumentos los lanza todos a la vez) */
 const [,,G]=process.argv;
-if(!G){const {spawn}=require("child_process");["pollito","risa","misterio"].forEach(a=>{const p=spawn(process.execPath,[__filename,a]);let o="";p.stdout.on("data",d=>o+=d);p.on("close",c=>{console.log(o.trimEnd());if(c)process.exitCode=1})});return}
+if(!G){const {spawn}=require("child_process");["pollito","risa","misterio"].forEach(a=>{const p=spawn(process.execPath,[__filename,a],{stdio:['ignore','pipe','ignore']});let o="";p.stdout.on("data",d=>o+=d);p.on("close",c=>{console.log(o.trimEnd());if(c)process.exitCode=1})});return}
 const {JSDOM}=require('jsdom'),fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8').replace('</head>','<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head>')
   .replace('const NOW=()=>(pauseAt||performance.now())-pauseAcc','const NOW=()=>((pauseAt||performance.now())-pauseAcc)*(window.VEL||1)').replace('/* ---------- pintado general ---------- */','window.T={S,JS,NOW,tgLeft,CAM,PGM,pgDiff,RSF,rsStep,rsFaces,FMF,fmW,fmOk,RSJ,FMW};\n/* ---------- pintado general ---------- */');

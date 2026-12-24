@@ -1,7 +1,7 @@
 /* Monstruo, Línea del tiempo, Zoom y Orquesta: partidas completas con 3 móviles y con una tablet, reglas y reloj.
    node tests/nuevos.js [monstruo|linea|zoom|orquesta]  (sin argumentos los lanza todos, de dos en dos procesos) */
 const [,,G]=process.argv;
-if(!G){const {spawn}=require("child_process"),q=["monstruo","linea","zoom","orquesta"];let bad=0;const go=()=>{const a=q.shift();if(!a)return;const p=spawn(process.execPath,[__filename,a]);let o="";p.stdout.on("data",d=>o+=d);p.on("close",c=>{console.log(o.trimEnd());if(c)bad=1;process.exitCode=bad;go()})};go();go();return}
+if(!G){const {spawn}=require("child_process"),q=["monstruo","linea","zoom","orquesta"];let bad=0;const go=()=>{const a=q.shift();if(!a)return;const p=spawn(process.execPath,[__filename,a],{stdio:['ignore','pipe','ignore']});let o="";p.stdout.on("data",d=>o+=d);p.on("close",c=>{console.log(o.trimEnd());if(c)bad=1;process.exitCode=bad;go()})};go();go();return}
 const {JSDOM}=require('jsdom'),fs=require('fs');
 const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8').replace('</head>','<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head>')
   .replace('const NOW=()=>(pauseAt||performance.now())-pauseAcc','const NOW=()=>((pauseAt||performance.now())-pauseAcc)*(window.VEL||1)').replace('/* ---------- pintado general ---------- */','window.T={S,JS,PADS,LTD,ZOA,NOW,tgLeft,ltOk,ltPut,ltRes,zoAns,zoBuzz,zoRev,oqTap,oqN,mnTab};\n/* ---------- pintado general ---------- */');
