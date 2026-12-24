@@ -52,6 +52,9 @@ salvo imágenes, fuentes y mapas.
   Un, dos, tres, pollito inglés (`pollito`, `S.pg`; `pgDiff` mide el movimiento por carriles descontando los cambios de luz; hasta 4 por carrera, umbrales en `pgT`),
   No te rías (`risa`, `S.rs`; sonrisas con MediaPipe Face Landmarker 0.10.14, unos 14 MB, desde jsDelivr y Google Storage, guardado por `sw.js` en la caché aparte `CARAS`; umbrales en `rsThr`; sin detector, los demás hacen de jueces; chistes en `RSJ` `'pregunta|respuesta'`)
   y Foto misteriosa (`misterio`, `S.fm`; las fotos viven solo en `FMF`; el móvil la envía con `act('fmf')`; nombres falsos en `FMW`).
+- **Sigue la canción** (`sigue`, `S.sk`; prueba `tests/sigue.js`): suena una muestra de iTunes (canciones `SGD`, `sgMeta`), se corta, un sorteo elige quién canta el trozo que falta y luego se oye su voz encima.
+  Usa Web Audio (no `SAUD`) para que todo vaya con el mismo reloj: `skRun` lleva las etapas con `ac().currentTime`, `skCuts` elige dónde cortar, `skCut` descuenta el retraso del altavoz y `S.sk.lag` guarda el ajuste a mano.
+  La canción y la voz viven solo en `SKA` (memoria): ni se guardan ni se envían. No enseñar nunca la letra. Amazon Music no sirve: su API web está en beta cerrada y no reproduce.
 
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):

@@ -1,0 +1,47 @@
+/* Sigue la canción: partidas completas en tablet y con móviles. El audio, las canciones y el micrófono se simulan.
+   node tests/sigue.js [tablet|moviles]  (sin argumentos lanza los dos a la vez) */
+const [,,G]=process.argv;
+if(!G){const {spawn}=require('child_process');['tablet','moviles'].forEach(a=>{const p=spawn(process.execPath,[__filename,a]);let o='';p.stdout.on('data',d=>o+=d);p.on('close',c=>{console.log(o.trimEnd());if(c)process.exitCode=1})});return}
+const {JSDOM}=require('jsdom'),fs=require('fs');
+const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'utf8').replace('</head>','<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script></head>')
+  .replace('/* ---------- pintado general ---------- */','window.T={S,JS,SKA,skCuts,skEnv,skCut,gState,saveCfg};\n/* ---------- pintado general ---------- */');
+const bus=new Map();function Em(){const h={};return{on(e,f){(h[e]=h[e]||[]).push(f)},emit(e,...a){(h[e]||[]).forEach(f=>f(...a))}}}
+function mkPeer(){return class{constructor(id){this.id=id||'anon'+Math.random();const em=Em();this.on=em.on;this._em=em;bus.set(this.id,this);setTimeout(()=>em.emit('open',this.id),5)}
+ connect(id){const t=bus.get(id),a=Em(),b=Em();const A={open:false,on:a.on,send:d=>setTimeout(()=>b.emit('data',JSON.parse(JSON.stringify(d))),1)},B={open:false,on:b.on,send:d=>setTimeout(()=>a.emit('data',JSON.parse(JSON.stringify(d))),1)};
+  setTimeout(()=>{t._em.emit('connection',B);setTimeout(()=>{A.open=B.open=true;a.emit('open');b.emit('open')},2)},2);return A}destroy(){}}}
+let errs=[],bad=0;const VEL=8,R=1000,sleep=ms=>new Promise(r=>setTimeout(r,ms)),hasta=async(f,ms=15000)=>{const t0=Date.now();while(!f()&&Date.now()-t0<ms)await sleep(10);return !!f()};
+const chk=(ok,t)=>{if(!ok)bad++;console.log(`  ${ok?'OK':'FALLO'} ${G}: ${t}`)};
+const buf=(s,f)=>{const d=new Float32Array(s*R|0);for(let i=0;i<d.length;i++)d[i]=f(i/R);return{duration:s,length:d.length,sampleRate:R,numberOfChannels:1,getChannelData:()=>d}};
+function audio(w){w.SUENA=[];w.PISTAS=0;const nada=()=>new Proxy(function(){},{get:(o,k)=>k===Symbol.toPrimitive?()=>0:nada(),apply:()=>nada(),set:()=>true});const t0=Date.now();
+  w.AudioContext=class{constructor(){return new Proxy({},{get:(o,k)=>k==='currentTime'?(Date.now()-t0)/1000*VEL:k==='sampleRate'?R:k==='state'?'running':k==='outputLatency'?0:k==='baseLatency'?.01:k==='createBuffer'?(c,n)=>buf(n/R,()=>0)
+    :k==='decodeAudioData'?(a,ok,no)=>setTimeout(()=>a.voz?(w.MUDO?ok(buf(14,()=>0)):ok(buf(14,t=>Math.sin(t*900)*.3))):ok(buf(30,t=>Math.sin(t*2500)*(t>14&&t<14.4?.02:.6))),2)
+    :k==='createBufferSource'?()=>{const s={connect(){},start(at,off,dur){w.SUENA.push({at,off,dur,b:s.buffer})},stop(){s.fin=1}};return s}:k==='createGain'?()=>({gain:{setValueAtTime(){},linearRampToValueAtTime(){},exponentialRampToValueAtTime(){},value:1},connect(){}}):nada()})}};
+  w.Blob=class{constructor(){}async arrayBuffer(){return{voz:1}}};w.MediaRecorder=class{constructor(s){this.stream=s;this.state='inactive';this.mimeType='audio/webm'}start(){this.state='recording';setTimeout(()=>this.onstart&&this.onstart(),3)}stop(){this.state='inactive';setTimeout(()=>{this.ondataavailable({data:{size:9}});this.onstop()},3)}};
+  Object.defineProperty(w.navigator,'mediaDevices',{value:{getUserMedia:async o=>{w.PIDE=o;if(w.NOMIC)throw new Error('no');w.PISTAS++;let v=1;return{getTracks:()=>[{stop(){if(v){v=0;w.PISTAS--}}}]}}}});
+  w.fetch=async u=>{if(w.SINRED)throw new Error('red');u=String(u);if(/itunes\.apple\.com\/search/.test(u)){const q=new URL(u).searchParams.get('term');return{ok:true,json:async()=>({results:[{trackName:q,artistName:q,previewUrl:'https://x/p.m4a',artworkUrl100:'',trackViewUrl:'https://x/t',releaseDate:'2000'}]})}}return{ok:true,json:async()=>({}),arrayBuffer:async()=>({})}}}
+const mk=()=>new JSDOM(html,{url:'http://localhost/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){audio(w);w.Peer=mkPeer();w.QRCode=function(){};w.scrollTo=()=>{};w.HTMLCanvasElement.prototype.getContext=()=>null;w.HTMLMediaElement.prototype.play=async()=>{};w.HTMLMediaElement.prototype.pause=()=>{};w.addEventListener('error',e=>errs.push(e.message+' @'+e.lineno));w.addEventListener('unhandledrejection',e=>errs.push('R '+e.reason))}}).window;
+const abre=(T,n,o)=>{const t=T.document,$=i=>t.getElementById(i);while(+$('hn').textContent<n)$('hmore').click();while(+$('hn').textContent>n)$('hless').click();t.querySelector('.games [data-game=sigue]').click();for(const k in o)t.querySelector(`[data-k=${k}][data-v="${o[k]}"]`).click();$('go').click()};
+const J={
+async tablet(){const T=mk(),t=T.document,X=T.T,q=x=>t.querySelector('#sigue '+x),r=()=>X.S.sk2;await sleep(250);
+  const e=Array(300).fill(.7);for(let i=150;i<220;i++)e[i]=.02;const C=X.skCuts(e,6);chk(C.every(c=>c>=7&&c<=20.5&&(c+6<=15.6||c>=21.4||c>=20)),'no corta donde solo hay instrumentos: '+C);
+  T.SINRED=1;abre(T,3,{net:0,dur:4,laps:1});await hasta(()=>r().err==='net',20000);chk(/internet/.test(q('.gxp').textContent),'sin conexión lo explica');T.SINRED=0;q('[data-sk=load]').click();
+  chk(await hasta(()=>r().ph==='ready'),'encuentra canción');chk(/Tu voz es solo tuya/.test(q('.pvc').textContent),'aviso de privacidad antes de grabar');
+  const quien=[];let paso=0;
+  for(let k=1;k<=3;k++){await hasta(()=>r().k===k&&r().ph==='ready');q('[data-sk=play]').click();
+    if(k===1){await sleep(150);t.querySelector('#sigue [data-menu]').click();await hasta(()=>r().ph==='ready');chk(r().ph==='ready','el menú corta la música');t.querySelector('#ovb [data-a=resume]').click();q('[data-sk=play]').click()}
+    await hasta(()=>r().ph==='who');
+    if(k===1){const T0=r().cuts[0];if(q('[data-sk=cut]')){q('[data-sk=cut]').click();chk(r().cuts[r().c%r().cuts.length]!==T0,'se puede cortar en otro sitio')}T.NOMIC=1;q('[data-sk=sing]').click();await hasta(()=>r().err==='mic');chk(/micrófono/.test(q('.nwe').textContent),'sin permiso lo explica');T.NOMIC=0;
+      T.MUDO=1;q('[data-sk=sing]').click();await hasta(()=>r().err==='nada');chk(r().ph==='who'&&/No se ha oído/.test(q('.nwe').textContent),'si no canta, lo avisa y puede repetir');T.MUDO=0}
+    if(k===2){const a=r().cur;q('[data-sk=pass]').click();await hasta(()=>r().ph==='who'&&r().cur!==a);chk(r().cur!==a,'si no se la sabe, sale otro');paso=a}
+    T.SUENA.length=0;q('[data-sk=sing]').click();await hasta(()=>r().ph==='sing');const c=r().cuts[r().c%r().cuts.length];if(k===1){const m=T.SUENA.filter(x=>x.b&&x.b.duration===30);chk(m.length===2&&Math.abs(m[0].off+m[0].dur-c)<.01&&Math.abs(m[1].off-c-4)<.01&&Math.abs(m[1].at-m[0].at-m[0].dur-4)<.01,'la música calla justo el trozo que falta y vuelve en su sitio');chk(T.PIDE.audio.echoCancellation===false&&!T.PIDE.video,'graba solo sonido')}
+    T.SUENA.length=0;await hasta(()=>r().ph==='vote');if(k===1){const s=T.SUENA.find(x=>x.b.duration===30),v=T.SUENA.find(x=>x.b.duration<30);chk(s&&v&&Math.abs((v.at-s.at)-(c-s.off))<.05,'la voz suena encima de su trozo');chk(!T.PISTAS,'el micrófono se apaga al terminar');q('[data-sk=lagp]').click();chk(X.S.sk.lag===.1,'se puede ajustar el retraso');q('[data-sk=lagm]').click();chk(!JSON.stringify(X.S.sk2).includes('getChannelData')&&!('v' in X.S.sk2),'la voz no está en lo que se guarda')}
+    quien.push(r().cur);q(`[data-skv="${[2,1,0][k-1]}"]`).click();chk(r().ph==='res'&&r().pts===[300,150,0][k-1],'puntos '+r().pts);q('[data-sk=next]').click()}
+  chk(new Set(quien).size===3,'cada uno canta una vez, aunque alguien pase: '+quien);chk(!!X.S.ov&&/Fin/.test(X.S.ov.t),'termina la partida');X.S.screen='home';await hasta(()=>!X.SKA.b&&!X.SKA.v,4000);chk(!X.SKA.b&&!X.SKA.v,'al salir no queda nada en memoria');T.close()},
+async moviles(){const H=mk(),h=H.document,X=H.T,Ps=[0,1,2].map(()=>mk());await sleep(300);abre(H,3,{net:1,dur:4,laps:2});await sleep(80);const code=h.getElementById('zcode').textContent;
+  Ps.forEach((P,i)=>{const d=P.document;d.getElementById('tojoin').click();d.getElementById('zjc').value=code;d.getElementById('zjn').value='J'+i;d.getElementById('zjgo').click()});await hasta(()=>[0,1,2].every(j=>h.getElementById('zlobby').textContent.includes('J'+j)));h.getElementById('zstart').click();
+  const q=x=>h.querySelector('#sigue '+x),r=()=>X.S.sk2,n=[0,0,0];let sum=0;
+  for(let k=1;k<=6;k++){await hasta(()=>r()&&r().k===k&&r().ph==='ready');q('[data-sk=play]').click();await hasta(()=>r().ph==='who');n[r().cur]++;const c=r().cur;q('[data-sk=sing]').click();await hasta(()=>r().ph==='vote');const bs=()=>Ps.map(P=>P.document.querySelectorAll('[data-jt1^=skv]').length);await hasta(()=>bs().filter(x=>x===3).length===2);
+    if(k===1){chk(bs()[c]===0&&bs().filter(x=>x===3).length===2,'votan todos menos quien canta');chk(!q('[data-skv]'),'en la tablet no se vota');const st=JSON.stringify(X.gState());chk(st.length<6000,'a los móviles no va ningún sonido ('+st.length+' letras)')}
+    const V=[2,1];Ps.forEach((P,i)=>{if(i!==c)P.document.querySelector(`[data-jt1="skv:${V.pop()}"]`).click()});await hasta(()=>r().ph==='res');sum+=r().pts;if(k===1)chk(r().pts===230,'media de los votos: '+r().pts);q('[data-sk=next]').click()}
+  chk(n.join()==='2,2,2','todos cantan dos veces');chk(X.S.players.reduce((a,p)=>a+p.score,0)===sum&&!!X.S.ov,'termina y suma bien: '+sum);[H,...Ps].forEach(w=>w.close())}};
+J[G]().catch(e=>chk(false,e.stack)).then(()=>{chk(!errs.length,errs.length?errs.slice(0,3).join(' | '):'sin errores');process.exit(bad?1:0)});
