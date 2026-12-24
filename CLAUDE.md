@@ -59,10 +59,14 @@ salvo imágenes, fuentes y mapas.
   La canción y la voz viven solo en `SKA` (memoria): ni se guardan ni se envían. No enseñar nunca la letra. Amazon Music no sirve: su API web está en beta cerrada y no reproduce.
 - **Los diez de Nochebuena** (24-12-2026; todos con `TGK`/`tgClock`; prueba `tests/nuevos3.js`): La subasta (`subasta`, `S.su`, temas `SUD`), Mímica (`mimica`, `S.my`, `MYL`; mínimo 3),
   Dibuja lo que te digo (`dictado`, `S.dq`, figuras `DQF`; mínimo 3; los dibujos de los móviles no se reenvían), Cuatro en raya por equipos (`cuatro`, `S.cr`, preguntas `DAQ`), ¿Quién lo diría? (`quiendiria`, `S.ql`, `QLQ`; mínimo 3),
-  La habitación cerrada (`habitacion`, `S.hc`; cada candado de `HCG` inventa su enunciado, pistas y solución, que nunca va a los móviles), El globo (`globo`, `S.gb`), El dragón duerme (`dragon`, `S.dg`, misiones `DGM`), Explota burbujas (`burbujas`, `S.bb`) y Pon esta cara (`caras`, `S.cx`, caras `CXT`; fotos solo en `CXF`, en memoria).
+  La habitación cerrada (`habitacion`, `S.hc`; cada candado de `HCG` inventa su enunciado, pistas y solución, que nunca va a los móviles), El globo (`globo`, `S.gb`), El dragón duerme (`dragon`, `S.dg`, misiones `DGM`), Explota burbujas (`burbujas`, `S.bb`) y Pon esta cara (`caras`, `S.cx`, 50 caras `CXT` hechas con los gestos de `CXG`; fotos solo en `CXF`, en memoria).
   La partida va en `S.<xx>2`. Botones de la tablet: `nwOn(clave,{accion:(r,v)=>…})` con `data-nb="accion:valor"` (`nwB` los pinta).
   Micrófono: `MIC`, `micOn`, `micOff`, `micCal` (mide el ruido de la casa) y `micDb`. **Solo mide el volumen: no graba ni envía nada**, y así lo dice el aviso verde.
 - **Cuadraditos** (`cuadros`, `S.cd`, partida en `S.cd2`; prueba en `tests/nuevos3.js`): puntos y rayas. Numeración de líneas y cuadrados en `cdXY`, `cdBx` y `cdSd`; el tablero es el SVG `cdBd`, igual en tablet y móviles.
+- **El puzle a trozos** (`puzle`, `S.pz`, partida en `S.pz2`; prueba en `tests/nuevos3.js`): una foto (cámara, archivo o un dibujo de los juegos) partida en piezas. Con móviles, cada uno tiene las suyas (`r.H`); con tablet, por turnos.
+  La foto vive solo en `PZF` (tablet) y `PZJ` (móvil), en memoria: ni en `S` ni en `gState`. El móvil la pide con `act('pzi')` y la tablet la envía una vez con `NET.one({pzimg,id})`. `pzEq` deja intercambiar piezas casi iguales (cielo, pared).
+- **Contenido y repeticiones** (prueba `tests/contenido.js`): `seenPop(clave,mazo)` saca primero lo que no ha salido nunca en el aparato (`localStorage 'juegos-seen'`) y después lo más antiguo. Se guardan los **índices**: añadir siempre al final de cada lista, nunca en medio ni borrar.
+  Las ampliaciones están juntas, justo antes de `pintado general`; `addL` añade a la vez el texto y su nivel (`CQT`, `QPT`, `WQT`…). Concurso (`ZQ`) y ¡Dale al botón! (`DAQ`) comparten banco y clave `'dale'`: las preguntas nuevas van a `DAQ`. Los precios (`PRD`) llevan siempre fuente y fecha reales.
 
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
@@ -83,6 +87,7 @@ npm test             # arranque de todos los juegos en modo tablet + todos con 3
 node tests/<archivo>.js
 ```
 - `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas, Foto misteriosa) salen como «FALLO» en este test: es esperado.
+- `contenido.js`: preguntas de sobra en cada nivel, sin duplicados y dos partidas seguidas sin repetir.
 - `nuevos3.js [juego]`: los diez de Nochebuena, de cinco en cinco.
 - `moviles.js [juego1,juego2]` (sin argumentos se reparte en cuatro procesos: en uno no caben en memoria): lobby + 3 móviles simulados (PeerJS falso). Hombre lobo y El sombrero necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
