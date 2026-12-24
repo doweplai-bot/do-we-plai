@@ -34,6 +34,8 @@ salvo imágenes, fuentes y mapas.
   - **Cuidado:** `gState()` ya usa las claves `g`, `code`, `ph`, `players`, `ov`, `paused`… El objeto que devuelve cada `stX()` no puede usar esas claves (un `g:` rompió Sopa de letras).
 - **Compartir wifi** (`#zwifi` en la sala, ventana `#shw`): QR `WIFI:…` dibujado en la tablet (`wfStr`). Los datos se escriben a mano y viven solo en `localStorage 'juegos-wifi'`: nunca en `S` ni en `gState`. Prueba: `tests/wifi.js`.
 - **Ajustes guardados** (`juegos-cfg`): al cargar se mezclan con los de serie, porque los guardados antes de añadir una opción no la tienen (Estatuas se quedó sin canciones por eso). Prueba: `tests/ajustes.js`.
+- **Navegadores antiguos** (prueba `tests/antiguos.js`): nada de `?.`, `??` ni sintaxis posterior a 2018 en `index.html`: un navegador que no la entienda no ejecuta nada y la portada se queda congelada. Usar `nn(a,b)` y `foc(id)`. En CSS, `top/right/bottom/left` en vez de `inset`, y `vh` antes de cada `dvh`.
+  La portada lleva su propio guion aparte (`cvReady`, aviso `#cverr` con el detalle del fallo) y pocas imágenes en movimiento.
 - **Reloj**: usa siempre `NOW()` (no `performance.now()`): la pausa congela el tiempo. `turnTimer(seg, alAcabar, idBarra)` y `turnTimerPaint(idBarra, total)`.
 - **Utilidades**: `$()`, `esc()`, `pick()`, `shuffle()`, `nrm()` (mayúsculas sin tildes), `scH(P,{now,b})` (marcador), `podium(P)`, `show(t,p,botones)` (overlay), `speak(t)` (voz), sonidos `blip tock buzz roll whoosh fanfare applause`, `seenPop(clave,mazo)` (no repetir preguntas entre veladas), `avOf(p,i)` (avatar).
 - **Juegos nuevos (desde Bingo)** usan helpers comunes: `gxP(prefijo,{n,w,sc,ic,t,p,g,f,bar,ph})`, `gxPass`, `gxPl`, `gxBar`, `mkPad` (pizarra de dibujo), `GXA[clave]=(i,a,d)=>{}` para acciones de móviles; en el móvil, botones `data-jx="accion:valor"` y `data-jxt="accion:idInput"`.
@@ -88,6 +90,7 @@ npm test             # arranque de todos los juegos en modo tablet + todos con 3
 node tests/<archivo>.js
 ```
 - `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas, Foto misteriosa) salen como «FALLO» en este test: es esperado.
+- `antiguos.js`: la portada responde en navegadores antiguos, con ajustes guardados rotos y si la app no arranca.
 - `contenido.js`: preguntas de sobra en cada nivel, sin duplicados y dos partidas seguidas sin repetir.
 - `nuevos3.js [juego]`: los diez de Nochebuena, de cinco en cinco.
 - `moviles.js [juego1,juego2]` (sin argumentos se reparte en cuatro procesos: en uno no caben en memoria): lobby + 3 móviles simulados (PeerJS falso). Hombre lobo y El sombrero necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
