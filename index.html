@@ -139,11 +139,10 @@ body.big .sheet>div{max-height:calc(92vh/1.2);max-height:calc(92dvh/1.2)}
 @keyframes cvm{to{transform:translateX(-50%)}}
 #cover .veil{position:absolute;top:0;right:0;bottom:0;left:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(14,20,64,.92) 0%,rgba(14,20,64,.75) 45%,rgba(14,20,64,.15) 100%)}
 #cover .in{position:relative;text-align:center;padding:24px;display:grid;justify-items:center;gap:18px;max-width:900px}
-#cover .kick{font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:#9fb4ff;font-size:clamp(13px,1.8vw,17px)}
+#cover .lema{margin:0;white-space:nowrap;font:400 clamp(15px,min(5.2vw,5.4vh),50px)/1.25 "Lilita One",sans-serif;color:#fff;text-shadow:0 3px 0 #14172a,0 6px 12px rgba(0,0,0,.4)}#cover .lema span{display:inline-block;font-size:1.22em;color:#ffd23f;transform:rotate(-5deg)}#cover .lema span:nth-of-type(2){color:#7ee36b;transform:rotate(3deg) translateY(-.06em)}#cover .lema span:nth-of-type(3){color:#ff8fb8;transform:rotate(-4deg)}
 #cover h1.ct{font-size:clamp(64px,13vw,150px);line-height:.92;color:#ffd23f;text-shadow:0 2px 0 #ffb21f,0 6px 0 #ff7a1f,0 10px 0 #e2432f,0 16px 22px rgba(0,0,0,.45);transform:rotate(-2deg);animation:cvt 3.5s ease-in-out infinite}
 #cover h1.ct span{display:block;color:#fff;font-size:.62em;text-shadow:0 5px 0 #2f80ed,0 10px 18px rgba(0,0,0,.4)}
 @keyframes cvt{50%{transform:rotate(-2deg) translateY(-6px)}}
-#cover .tag{font-size:clamp(18px,2.6vw,26px);font-weight:800;max-width:38ch;text-wrap:balance;margin:0}
 #cover .modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;width:min(760px,100%)}#cover .mode{display:grid;justify-items:center;gap:2px;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.18);border-radius:18px;padding:10px 12px;text-align:center}#cover .mode i{font-style:normal;font-size:26px;line-height:1}#cover .mode b{font-size:clamp(15px,1.9vw,18px);color:#ffd23f}#cover .mode span{font-size:clamp(12px,1.5vw,14px);font-weight:600;opacity:.9;line-height:1.3}#cover .many{font-weight:800;font-size:clamp(15px,2vw,19px);background:rgba(255,210,63,.16);border:2px solid rgba(255,210,63,.5);border-radius:99px;padding:6px 16px}#cover .many b{color:#ffd23f}@media (max-width:620px){#cover .modes{grid-template-columns:1fr;gap:6px}#cover .mode{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:10px;padding:8px 12px}#cover .mode i{grid-row:span 2;align-self:center}}
 #cover .chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
 #cover .chips span{background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.2);border-radius:99px;padding:8px 16px;font-weight:800;font-size:clamp(14px,1.8vw,17px)}
@@ -157,7 +156,7 @@ body.big .sheet>div{max-height:calc(92vh/1.2);max-height:calc(92dvh/1.2)}
 #cvjoin{background:none;border:0;color:#fff;font-weight:800;font-size:17px;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:8px}
 em.ai{font-style:normal;display:inline-block;padding:0 .02em 0 0;margin:0 -.02em;background:linear-gradient(135deg,#3ef2ff,#a35cff 55%,#ff4fd8);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 .12em rgba(120,200,255,.85)) drop-shadow(0 .06em 0 #3b1d8f);animation:aig 2.4s ease-in-out infinite}
 @keyframes aig{50%{filter:drop-shadow(0 0 .3em rgba(190,120,255,.95)) drop-shadow(0 .06em 0 #3b1d8f)}}
-#cover h1.ct{text-transform:none}
+#cover h1.ct{text-transform:none}#cover h1.ct span{white-space:nowrap}
 #cover h1.ct span{font-size:1em;color:#ffd23f;text-shadow:0 2px 0 #ffb21f,0 6px 0 #ff7a1f,0 10px 0 #e2432f,0 16px 22px rgba(0,0,0,.45)}
 #cover h1.ct{font-size:clamp(56px,11vw,130px);color:#fff;text-shadow:0 5px 0 #2f80ed,0 10px 18px rgba(0,0,0,.4)}
 #cover .cred{font-size:15px;opacity:.8;font-weight:600;margin-top:4px}#cover .cred b{font-weight:800;color:#ffd23f}
@@ -165,12 +164,11 @@ em.ai{font-style:normal;display:inline-block;padding:0 .02em 0 0;margin:0 -.02em
 @media (prefers-reduced-motion:reduce){em.ai{animation:none}#cover .row,#cover h1.ct,#cvgo{animation:none}}
 /* portada: que quepa entera según la altura de la ventana */
 #cover .in{gap:clamp(8px,1.9vh,18px);padding:clamp(10px,2.5vh,24px) 24px;max-height:100vh;max-height:100dvh;overflow-y:auto;scrollbar-width:none}
-#cover h1.ct{font-size:clamp(64px,min(33vw,20.5vh),260px);margin:0 0 .08em}@media (max-width:620px) and (max-height:830px){#cover .mode span{display:none}#cover .mode{align-items:center}#cover .mode i{grid-row:auto}}
-#cover .tag{font-size:clamp(15px,min(2.2vw,2.3vh),19px)}#cover .kick{font-size:clamp(12px,1.6vh,14px)}#cover .modes{width:min(640px,100%);gap:8px}#cover .mode b{font-size:15px}#cover .mode span{font-size:12.5px;line-height:1.25}#cover .many{font-size:14px;padding:3px 13px}#cover .cred{font-size:13px}
+#cover h1.ct{font-size:clamp(64px,min(33vw,20.5vh),260px);margin:0 0 .08em}@media (max-width:620px) and (max-height:830px){#cover h1.ct{font-size:clamp(56px,min(28vw,17vh),260px)}#cover .mode span{display:none}#cover .mode{align-items:center}#cover .mode i{grid-row:auto}}
+#cover .modes{width:min(640px,100%);gap:8px}#cover .mode b{font-size:15px}#cover .mode span{font-size:12.5px;line-height:1.25}#cover .many{font-size:14px;padding:3px 13px}#cover .cred{font-size:13px}
 #cvgo{font-size:clamp(26px,min(4.5vw,5vh),44px);padding:clamp(10px,1.8vh,18px) 56px}
 #cover .mode{padding:clamp(5px,.8vh,8px) 10px;border-radius:14px}#cover .mode i{font-size:18px}
 @media (min-width:621px) and (max-height:760px){#cover .mode{grid-template-columns:auto 1fr;justify-items:start;text-align:left;column-gap:8px}#cover .mode i{grid-row:span 2;align-self:center}#cover .cred{margin-top:0}}
-@media (max-height:620px){#cover .kick{display:none}}
 @media (max-height:520px){#cover .in{gap:10px}#cover h1.ct{font-size:clamp(48px,24vh,120px)}#cover .chips,#cover .modes{display:none}}
 </style>
 <div id="troph" class="hide" role="dialog" aria-label="Entrega de trofeos"><div id="conf"></div><button class="ghost" id="trox" style="position:absolute;top:14px;right:14px">✕ Cerrar</button><div id="trob"></div></div>
@@ -248,8 +246,8 @@ body.big{padding:0;font-size:20px;font-family:Nunito,system-ui,sans-serif}@media
   <div class="wall" aria-hidden="true"><div class="row"></div><div class="row"></div><div class="row"></div></div>
   <div class="veil"></div>
   <div class="in">
+    <p class="lema">Juegos para <span>reír,</span> <span>pensar</span> y <span>picarse</span></p>
     <h1 class="ct">Do we<span>pl<em class="ai">AI</em>?</span></h1>
-    <p class="tag">Juegos para reír, pensar y picarse un poco.</p>
     <div class="modes"><div class="mode"><i>📋</i><b>Con una tablet</b><span>En el centro de la mesa. Os la vais pasando por turnos.</span></div><div class="mode"><i>📱</i><b>Cada uno con su móvil</b><span>La tablet es el tablero y cada uno responde en secreto desde su móvil.</span></div><div class="mode"><i>📺</i><b>En la tele</b><span>Proyecta la partida en grande y un móvil hace de mando.</span></div></div><div class="many">👨‍👩‍👧‍👦 <b>Hasta 12 jugadores</b> a la vez</div>
     <button id="cvgo">¡A jugar!</button>
     <p id="cverr" class="hide" role="alert"></p>
@@ -276,7 +274,7 @@ if(!String.prototype.matchAll)String.prototype.matchAll=function(x){var a=[];thi
   <div id="hsr" class="hw" role="search"><label for="hsq"><span aria-hidden="true">🔍</span><input id="hsq" type="search" placeholder="Busca un juego…" aria-label="Buscar un juego" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" maxlength="40"><button id="hqx" class="hide" type="button" aria-label="Borrar la búsqueda">✕</button></label></div>
   <div id="htwo" class="hw"><div id="hero"></div>
   <div id="velb"><svg class="vlogo" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="vlf" d="M60 114c-9-3-11-11-6-18 9 2 12 10 6 18z"/></defs><g fill="#ffd23f" stroke="#1b1b2e" stroke-width="2"><use href="#vlf" transform="rotate(28 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(28 60 60)"/><use href="#vlf" transform="rotate(51 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(51 60 60)"/><use href="#vlf" transform="rotate(74 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(74 60 60)"/><use href="#vlf" transform="rotate(97 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(97 60 60)"/><use href="#vlf" transform="rotate(120 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(120 60 60)"/><use href="#vlf" transform="rotate(143 60 60)"/><use href="#vlf" transform="matrix(-1 0 0 1 120 0) rotate(143 60 60)"/></g><path d="M60 24 88 33v24c0 18-11 30-28 38-17-8-28-20-28-38V33z" fill="#ff4b3e" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M60 24v71c-17-8-28-20-28-38V33z" fill="#fff" opacity=".2"/><path d="m60 39 5.6 11.6 12.7 1.7-9.300 8.800 2.300 12.600L60 67.600l-11.300 6.100 2.300-12.600-9.300-8.800 12.700-1.700z" fill="#fffaf0" stroke="#1b1b2e" stroke-width="3" stroke-linejoin="round"/><path d="m42 23-4-17 12 8 10-12 10 12 12-8-4 17z" fill="#ffd23f" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M22 90h76l-8 10 8 10H22l8-10z" fill="#3ec1ff" stroke="#1b1b2e" stroke-width="4" stroke-linejoin="round"/><path d="M45 100h30" stroke="#1b1b2e" stroke-width="4" stroke-linecap="round" stroke-dasharray="1 9"/></svg><div class="vt"><h2 id="velt"></h2><p id="velp"></p></div><div class="row"><button class="ghost" id="velm">🏆 Entrega de trofeos</button><button class="btn" id="hauto">¡Nueva velada!</button></div></div></div>
-  <h2 id="hask" class="hw">¿A qué queréis jugar hoy?</h2>
+  <h2 id="hask" class="hw">Partida rápida</h2>
   <div id="hctl" class="hw">
     <div id="hnum" role="group" aria-label="Jugadores"><button id="hpl" data-sh="shp" aria-label="Ver y cambiar los jugadores"></button><button class="st" id="hless" aria-label="Un jugador menos">−</button><span class="hnl"><output id="hn"></output><small id="hnw">jugadores</small></span><button class="st" id="hmore" aria-label="Un jugador más">+</button></div>
     <div id="htime" role="group" aria-label="Tiempo que tenéis"></div>
@@ -6908,7 +6906,7 @@ function hsFind(q){const s=hsN(q),W=s.split(' '),j=s.replace(/ /g,'');if(!s)retu
     return[g,t.startsWith(s)?0:W.every(w=>(' '+t).includes(' '+w))?1:t.replace(/ /g,'').includes(j)?2:s.length>2&&W.every(w=>x.includes(' '+w))?3:9]}).filter(a=>a[1]<9).sort((a,b)=>a[1]-b[1]).map(a=>a[0])}
 function hsSet(v){HS=v;if($('hsq').value!==v)$('hsq').value=v;$('hqx').classList.toggle('hide',!v);renderMenu()}
 function renderMenu(){const n=S.players.length,L=GCS.filter(gFit);
-  $('hpl').innerHTML=S.players.slice(0,4).map((p,i)=>`<span class="cav" style="background:${COL[i%12]}">${avOf(p,i)}</span>`).join('');$('hn').textContent=n;$('hnw').textContent=n===1?'jugador':'jugadores';$('hask').textContent=n<2?'¿A qué quieres jugar hoy?':'¿A qué queréis jugar hoy?';$('hless').disabled=n<2;$('hmore').disabled=n>11;
+  $('hpl').innerHTML=S.players.slice(0,4).map((p,i)=>`<span class="cav" style="background:${COL[i%12]}">${avOf(p,i)}</span>`).join('');$('hn').textContent=n;$('hnw').textContent=n===1?'jugador':'jugadores';$('hless').disabled=n<2;$('hmore').disabled=n>11;
   if(!$('htime').children.length)$('htime').innerHTML=TT.map(([v,l])=>`<button data-ht="${v}">${l}</button>`).join('');
   $('htime').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.ht===HF.t));$('hk').setAttribute('aria-checked',!!HF.k);
   heroPaint(L);const hs=!!hsN(HS);$('htwo').classList.toggle('hide',hs);$('gnone').classList.toggle('hide',hs||!!L.length);const sg=(hs?hsN(HS):'')+'|'+HC+'|'+[...FAV]+(n===2)+'|'+GCS.map(g=>g.k+gWhy(g));if(sg===hSig)return;hSig=sg;

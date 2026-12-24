@@ -7,7 +7,7 @@ const sala=(w,n)=>w.EV("(()=>{netClose();NP=[];S.lp=S.players;S.players=NP;S.zn=
  pad=(w,id)=>w.EV("(()=>{const o=JS.id;JS.id='"+id+"';JS.st=JSON.parse(JSON.stringify(gState()));onState(JS.st);renderPad();JS.id=o;return $('zjbody').textContent})()");
 (async()=>{
  const w=mk(),$=i=>w.document.getElementById(i),E=c=>w.EV(c),hid=i=>$(i).classList.contains('hide');await sleep(300);
- ok('la portada ya no dice «Juegos en familia»',!/Juegos en familia/.test($('cover').textContent));
+ ok('la portada ya no dice «Juegos en familia»',!/Juegos en familia/.test($('cover').textContent)&&/^\s*Juegos para reír, pensar y picarse\s+Do we/.test($('cover').querySelector('.in').textContent));
  const L=E('Object.keys(RND)');const mal=[];
  for(const k of L){const [f,st]=E('RND["'+k+'"]');try{sala(w,3);E("S.auto=null;S."+E('RND["'+k+'"]')[2]+(k==='concurso'?'.n':'.rounds')+"=5;S.game='"+k+"';S.screen='play';NEW();render()");E("onHostMsg({t:'hi',id:'p9',name:'Tarde'})");
    if(E('NP.length')!==3||!/Casi dentro/.test(pad(w,'p9')))mal.push(k+': espera');E('gTip()');if(E("RND.toca&&rndN('"+k+"')")>1&&!/Tarde/.test(E('GTIP.textContent')))mal.push(k+': aviso');
