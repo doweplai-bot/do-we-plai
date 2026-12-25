@@ -107,6 +107,7 @@ salvo imágenes, fuentes y mapas.
   `ASL`: juegos en los que se corrige a mano, con 10 s más. **Al añadir un juego, usar uno de esos textos solo en la pantalla de resultados, y mirar si va en `ASL`.** En la velada manda su ritmo: `S.auto.rit` `'auto'` (también se eligen y empiezan solos los juegos: `ritTick`, y cuenta atrás en `#rplay` y en «Siguiente juego») o `'mod'` (nada pasa solo). Se elige en `#aur`, se cambia en el menú de la partida (`rit`) y se recuerda en `S.fx.rit`. Prueba: `tests/ritmo.js`.
 - **Clasificación de la velada** (`velCl`, `clPaint`, `#ovc`; prueba en `tests/ritmo.js`): al acabar cada juego sale en el aviso final, con quién sube y baja y los totales por equipo; en el último no, para no destripar los trofeos. Va en `S.ov.cl`; los móviles reciben su puesto en `xcl`.
 - **Velada por tiempo** (solo en el sorteo; `AU.mi`, `S.auto.min`; prueba en `tests/ritmo.js`): `vtFit` sortea juegos que quepan según los minutos de `META` y `velAj`, tras cada juego, quita o añade según el ritmo real, con 5 minutos guardados para los trofeos. Cuenta desde el primer juego (`S.auto.t0`). **Al añadir un juego, poner en `META` una duración realista.**
+- **Comprobar línea y bingo** (`S.bg2.chk`; `bgCheck`, `bgVote`, `bgRes`; prueba `tests/bingo.js`): al cantar, el juego se para, los números salen en grande y cada uno los confirma en su móvil (30 s); en la tablet, de viva voz. La app manda sobre los votos. Quien canta en falso espera a la bola siguiente (`r.no`).
 - **Impugnar en ¡Pásala!** (`S.im`, última palabra pasada; `S.iv`, votación; `impGo`, `impVote`, `impRes`; prueba `tests/pasala.js`): la mecha se para, votan los demás (en la tablet se decide de viva voz) y, si no vale, `loseLife` quita una vida, igual que la bomba. El empate da la palabra por buena.
 - **La marea** (final de ¡Dale al botón!): al acertar, la isla sube 26, 20 o 16 según el orden de respuesta y 14 a partir del cuarto (`r.up`); `daSea` toma la escala de las alturas de antes para que se vea subir.
 - **¿Os ha gustado?** (`GUS`, `localStorage 'juegos-gusta'`): al acabar cada partida; orienta `progDraw` y «¿No sabes a qué jugar?». **Votar el siguiente juego** (`S.vt`, `voteGo`): en la velada con móviles, tres juegos y 25 s.
@@ -148,6 +149,7 @@ node tests/<archivo>.js
 - `nuevos6.js [tapada|clave|cinco]`: los tres de mesa y farol.
 - `vaya.js`: ¡Vaya cara!
 - `mensajes.js`: mensajes desde los móviles.
+- `bingo.js`: comprobar línea y bingo entre todos.
 - `pasala.js`: impugnar palabras.
 - `solo.js`: las rondas pasan solas tras los resultados.
 - `dibuja.js`: «Borrar todo» de Dibuja y adivina, en la tablet y desde el móvil (en el móvil, `data-jx` es solo para `accion:valor`: el botón lo usaba y no hacía nada).
