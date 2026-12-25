@@ -7,8 +7,8 @@ const html=fs.readFileSync(require('path').join(__dirname,'..','index.html'),'ut
   .replace('const NOW=()=>(pauseAt||performance.now())-pauseAcc','const NOW=()=>((pauseAt||performance.now())-pauseAcc)*(window.VEL||1)').replace('/* ---------- pintado general ---------- */','window.T={S,JS,tgLeft,ZOA,MTD,dmVal,dmCnt,dmTip,NIV};\n/* ---------- pintado general ---------- */');
 const html2=html.replace("import(RSU+'/vision_bundle.mjs')",'window.CARAS()');
 const bus=new Map();function Em(){const h={};return{on(e,f){(h[e]=h[e]||[]).push(f)},emit(e,...a){(h[e]||[]).forEach(f=>f(...a))}}}
-function mkPeer(){return class{constructor(id){this.id=id||'anon'+Math.random();const em=Em();this.on=em.on;this._em=em;bus.set(this.id,this);setTimeout(()=>em.emit('open',this.id),5)}
- connect(id){const t=bus.get(id),a=Em(),b=Em();const A={open:false,on:a.on,send:d=>setTimeout(()=>b.emit('data',JSON.parse(JSON.stringify(d))),1)},B={open:false,on:b.on,send:d=>setTimeout(()=>a.emit('data',JSON.parse(JSON.stringify(d))),1)};
+function mkPeer(w){return class{constructor(id){this.w=w;this.id=id||'anon'+Math.random();const em=Em();this.on=em.on;this._em=em;bus.set(this.id,this);setTimeout(()=>em.emit('open',this.id),5)}
+ connect(id){const t=bus.get(id),a=Em(),b=Em();const A={open:false,on:a.on,send:d=>setTimeout(()=>t.w.document&&b.emit('data',JSON.parse(JSON.stringify(d))),1)},B={open:false,on:b.on,send:d=>setTimeout(()=>w.document&&a.emit('data',JSON.parse(JSON.stringify(d))),1)};
   setTimeout(()=>{t._em.emit('connection',B);setTimeout(()=>{A.open=B.open=true;a.emit('open');b.emit('open')},2)},2);return A}destroy(){}}}
 let errs=[],bad=0;const sleep=ms=>new Promise(r=>setTimeout(r,ms)),any=a=>a[Math.random()*a.length|0];
 const IMG='data:image/jpeg;base64,'+'A'.repeat(400);
@@ -18,7 +18,7 @@ function camara(w){const nada=()=>new Proxy(function(){},{get:(o,k)=>k===Symbol.
   w.Image=class{constructor(){this.width=this.height=720}set src(v){setTimeout(()=>this.onload&&this.onload(),2)}};w.CARAS=async()=>{if(w.NOCARAS)throw new Error('red');return{FilesetResolver:{forVisionTasks:async()=>({})},FaceLandmarker:{createFromOptions:async()=>({detectForVideo:()=>w.CARA||{faceLandmarks:[],faceBlendshapes:[]}})}}};
   Object.defineProperty(w.navigator,'mediaDevices',{value:{getUserMedia:async o=>{w.PIDE=o;if(w.NOCAM||w.NOMIC)throw new Error('no');w.PISTAS=(w.PISTAS||0)+1;return{getTracks:()=>[{readyState:'live',stop(){w.PISTAS--}}]}}}})}
 const cara=(x,s)=>({l:[{x:x-.1,y:.4},{x:x+.1,y:.6}],b:{categories:[{categoryName:'mouthSmileLeft',score:s},{categoryName:'mouthSmileRight',score:s}]}}),caras=(...c)=>({faceLandmarks:c.map(x=>x.l),faceBlendshapes:c.map(x=>x.b)});
-const mk=v=>new JSDOM(html2,{url:'http://localhost/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){camara(w);w.VEL=v;w.Peer=mkPeer();w.QRCode=function(){};w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push(e.message+' @'+e.lineno));w.console.error=(...a)=>errs.push(a.join(' '))}}).window;
+const mk=v=>new JSDOM(html2,{url:'http://localhost/',runScripts:'dangerously',pretendToBeVisual:true,beforeParse(w){camara(w);w.VEL=v;w.Peer=mkPeer(w);w.QRCode=function(){};w.scrollTo=()=>{};w.addEventListener('error',e=>errs.push(e.message+' @'+e.lineno));w.console.error=(...a)=>errs.push(a.join(' '))}}).window;
 const chk=(ok,t)=>{if(!ok)bad++;console.log(`  ${ok?'OK':'FALLO'} ${G}: ${t}`)},end=H=>!!H.T.S.ov&&/Fin de la partida/.test(H.T.S.ov.t),pts=H=>H.T.S.players.map(p=>p.score).join('/');
 const abre=(T,n,o)=>{const t=T.document,$=i=>t.getElementById(i);while(+$('hn').textContent<n)$('hmore').click();while(+$('hn').textContent>n)$('hless').click();t.querySelector(`.games [data-game=${G}]`).click();for(const k in o)t.querySelector(`[data-k=${k}][data-v="${o[k]}"]`).click();$('go').click()};
 const down=(w,b)=>b.dispatchEvent(new w.Event('pointerdown',{bubbles:true,cancelable:true}));

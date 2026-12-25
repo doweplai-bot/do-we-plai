@@ -45,6 +45,7 @@ salvo imágenes, fuentes y mapas.
   En el Concurso cada nivel tiene su pregunta (`S.q.v`, `zV(q,i)`). Si la pregunta es igual para todos, a los peques se les quitan dos respuestas (`KC`, `kcOf`). **Al añadir un juego de preguntas, usar uno de los dos.**
 - **Para dos** (`DOS`, lista ordenada; categoría `dos`) sale la primera con 2 jugadores. **Favoritos**: `FAV` (`localStorage 'juegos-fav'`), corazón en la ficha del juego.
 - **Reacciones** (`RXS`, `rxPaint`, `rxShow`): el móvil las ofrece solo cuando no hay nada que tocar; vuelan por el tablero, sin sonido (hay juegos que escuchan). Se quitan en Ajustes (`S.fx.rx`).
+- **Mensajes** (`MSJ`, `msIn`, `msShow`, `msPaint`; prueba `tests/mensajes.js`): el botón 💬 del móvil está siempre a mano; el mensaje (80 letras) sale 6 s en el tablero y en los móviles (`st.xms`). Solo en memoria, siempre como texto (`textContent`). Se quitan en Ajustes (`S.fx.msj`).
 - **Salir de la sala** (`XV`, `xvMsg`, `xvPad`; prueba `tests/salir.js`): el botón 🚪 del móvil propone salir, la partida se para y se pregunta a todos; si todos aceptan, la tablet manda `{bye:1}` y cierra la sala. No se espera a los móviles desconectados. En la sala de espera cada uno sale por su cuenta.
 - **Modo tele** (`S.tv`, `tvSet`, `#tvx`; prueba `tests/tele.js`): se pone y se quita en la sala (no se combina con «Yo también juego»: al apuntarse, se quita), en el menú de la partida o desde el móvil con el mando (`tvoff`). Con él puesto, al tocar la pantalla o mover el ratón salen unos segundos los botones para quitarlo.
 - **Seguir tras el menú**: `menuOpen()` guarda lo que quedaba de reloj (`TTP`) y «Seguir jugando» lo retoma. Los juegos nuevos con `turnTimer` o `tgClock` no tienen que hacer nada.
@@ -89,9 +90,16 @@ salvo imágenes, fuentes y mapas.
 - **El puzle a trozos** (`puzle`, `S.pz`, partida en `S.pz2`; prueba en `tests/nuevos3.js`): una foto (cámara, archivo o un dibujo de los juegos) partida en piezas. Con móviles, cada uno tiene las suyas (`r.H`); con tablet, por turnos.
   La foto vive solo en `PZF` (tablet) y `PZJ` (móvil), en memoria: ni en `S` ni en `gState`. El móvil la pide con `act('pzi')` y la tablet la envía una vez con `NET.one({pzimg,id})`. `pzEq` deja intercambiar piezas casi iguales (cielo, pared).
 - **Dados mentirosos** (`dados`, `S.dm`), **¿Quién falta?** (`falta`, `S.fa`, dibujos de `ZOA`) y **El detector de mentiras** (`mentiras`, `S.mt`, preguntas `MTD` `[nivel, texto]`; mínimo 3) usan `TGK`/`tgClock`, con la partida en `S.<xx>2`. Prueba: `tests/nuevos4.js`.
+- **¡Vaya cara!** (`vaya`, `S.vy`, partida en `S.vy2`; situaciones `VYD` `[emoción, texto]`; mínimo 3; prueba `tests/vaya.js`): uno pone la cara de una situación secreta y los demás la eligen entre varias. `vyOpts` escoge las opciones según el nivel (en fácil, sin emociones parecidas, `VYN`; en difícil, tres más de la misma). Usa `TGK`/`tgClock`. No usa la cámara. Las situaciones nuevas, al final de `VYD`.
+- **Museo de caras** (`galeria`, `S.gc`, partida en `S.gc2`; mínimo 3; prueba en `tests/camara.js`): el hermano de ¡Vaya cara! con la cámara de cada uno; comparte `VYD`, `vyOpts` y el mazo. Todos se hacen la foto a la vez y los retratos salen de uno en uno. Las fotos usan lo de Foto misteriosa (`FMF`, `FMX`, `fmi`; `FMG` son los juegos que lo comparten): **solo en memoria, nunca en `S` ni en `gState`**. Si cambia a quién llegan, cambiar su aviso de privacidad.
 - **Rondas: entrar tarde, remontada y ronda de prueba** (prueba `tests/mejoras.js`). `RND` lista los juegos en los que todos juegan cada ronda `[función que pasa de ronda, partida, opciones]` y `rndW` envuelve esa función. **Al añadir un juego así, ponerlo en `RND` y en la línea de `rndW`.**
   Quien entra con la partida empezada espera en `LATE` y `lateIn` lo mete en la ronda siguiente; en los demás juegos, en la partida siguiente (`NEW`). Remontada: `remIni`/`remFin`, a quien va último le vale doble la última ronda (mínimo 3 rondas; se quita en Ajustes, `S.fx.rem`).
   Ronda de prueba: `pracGo`/`pracEnd` con `S.prac`; no puntúa ni se apunta en el historial. Los avisos van en `#gtip`, dentro del marcador, con los pasos de `OPTS.<clave>.how`.
+- **Pasar de ronda sola** (`asTick`, `S.fx.as`: 5, 10 o 0 segundos, en Ajustes; prueba `tests/solo.js`): con los resultados en el tablero, cuenta atrás en el botón de seguir (`asBtn` lo reconoce por su texto: «Siguiente…», «Ver resultados», «Sumar…», «Otra ronda»…) y se pulsa solo. «✋ Esperar» la para y tocar el tablero la reinicia. No cuenta en pausa, con ventanas abiertas ni en la ronda de prueba, y no corta a la voz.
+  `ASL`: juegos en los que se corrige a mano, con 10 s más. **Al añadir un juego, usar uno de esos textos solo en la pantalla de resultados, y mirar si va en `ASL`.** En la velada manda su ritmo: `S.auto.rit` `'auto'` (también se eligen y empiezan solos los juegos: `ritTick`, y cuenta atrás en `#rplay` y en «Siguiente juego») o `'mod'` (nada pasa solo). Se elige en `#aur`, se cambia en el menú de la partida (`rit`) y se recuerda en `S.fx.rit`. Prueba: `tests/ritmo.js`.
+- **Clasificación de la velada** (`velCl`, `clPaint`, `#ovc`; prueba en `tests/ritmo.js`): al acabar cada juego sale en el aviso final, con quién sube y baja y los totales por equipo; en el último no, para no destripar los trofeos. Va en `S.ov.cl`; los móviles reciben su puesto en `xcl`.
+- **Impugnar en ¡Pásala!** (`S.im`, última palabra pasada; `S.iv`, votación; `impGo`, `impVote`, `impRes`; prueba `tests/pasala.js`): la mecha se para, votan los demás (en la tablet se decide de viva voz) y, si no vale, `loseLife` quita una vida, igual que la bomba. El empate da la palabra por buena.
+- **La marea** (final de ¡Dale al botón!): al acertar, la isla sube 26, 20 o 16 según el orden de respuesta y 14 a partir del cuarto (`r.up`); `daSea` toma la escala de las alturas de antes para que se vea subir.
 - **¿Os ha gustado?** (`GUS`, `localStorage 'juegos-gusta'`): al acabar cada partida; orienta `progDraw` y «¿No sabes a qué jugar?». **Votar el siguiente juego** (`S.vt`, `voteGo`): en la velada con móviles, tres juegos y 25 s.
 - **¿No sabes a qué jugar?** (tarjeta `#qpw` bajo la velada y ventana `#shq`): tres preguntas; los juegos se clasifican en `QPM` (con marcha), `QPP` (de pie) y `QPR` (de reír). **Al añadir un juego, mirar si va en alguna.** Letra grande en el móvil: botón «Aa» (`#zjbig`, usa `S.fx.big`).
 - **Contenido y repeticiones** (prueba `tests/contenido.js`): `seenPop(clave,mazo)` saca primero lo que no ha salido nunca en el aparato (`localStorage 'juegos-seen'`) y después lo más antiguo. Se guardan los **índices**: añadir siempre al final de cada lista, nunca en medio ni borrar.
@@ -115,7 +123,7 @@ npm install          # instala jsdom
 npm test             # arranque de todos los juegos en modo tablet + todos con 3 móviles simulados
 node tests/<archivo>.js
 ```
-- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas, Foto misteriosa) salen como «FALLO» en este test: es esperado.
+- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas, Foto misteriosa, Museo de caras) salen como «FALLO» en este test: es esperado.
 - `antiguos.js`: la portada responde en navegadores antiguos, con ajustes guardados rotos y si la app no arranca.
 - `contenido.js`: preguntas de sobra en cada nivel, sin duplicados y dos partidas seguidas sin repetir.
 - `nuevos3.js [juego]`: los diez de Nochebuena, de cinco en cinco.
@@ -123,6 +131,11 @@ node tests/<archivo>.js
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
 - `equipos.js`: en todos los juegos, los puntos por equipos (`teamBar()`, `#teambar`) van dentro del marcador `.side` o junto al botón Menú, nunca flotando.
+- `ritmo.js`: velada automática y con moderador.
+- `vaya.js`: ¡Vaya cara!
+- `mensajes.js`: mensajes desde los móviles.
+- `pasala.js`: impugnar palabras.
+- `solo.js`: las rondas pasan solas tras los resultados.
 - `dibuja.js`: «Borrar todo» de Dibuja y adivina, en la tablet y desde el móvil (en el móvil, `data-jx` es solo para `accion:valor`: el botón lo usaba y no hacía nada).
 - `ids.js`: ningún `id` creado por el código coincide con uno fijo de la página (cada juego reserva `x??` + `ic t p g f n w sc x`; «¡Lista!» de Foto misteriosa falló por eso).
 - `inicio.js`: menú de juegos (buscador, filtros, contador de jugadores, ventanas, ficha y arranque).
