@@ -98,6 +98,8 @@ salvo imágenes, fuentes y mapas.
 - **¿Qué ha cambiado?** (`cambiado`, `S.cb`, partida en `S.cb2`; prueba `tests/nuevos5.js`): foto de antes, cambios a escondidas y foto de después; se corrige de viva voz. Las fotos viven solo en `CBF` (tablet): **ni en `S` ni en `gState`, ni se envían**.
 - **El espejo** (`espejo`, `S.ep`, partida en `S.ep2`; prueba `tests/nuevos5.js`): posturas con MediaPipe Pose Landmarker (mismo paquete que No te rías; el modelo lo guarda `sw.js` en `CARAS`). `epK` pasa los puntos al cuadrado del espejo, `epV` mide cada trozo del cuerpo en «torsos» y `epSc` da el parecido de 0 a 100. Sin detector, elegís vosotros la mejor copia. Fotos solo en `EPF` (tablet).
   Al probar el detector con imágenes sueltas, repetir cada una varios fotogramas: sigue a la persona de la imagen anterior.
+- **La carta tapada** (`tapada`, `S.tp`, partida en `S.tp2`, cartas `TPC`), **Palabras en clave** (`clave`, `S.kv`, `S.kv2`, palabras `KVE` fáciles y `KVM`; equipos por posición par e impar; mínimo 4) y **Cinco dados** (`cinco`, `S.yz`, `S.yz2`, casillas `YZC`); prueba `tests/nuevos6.js`. Usan `TGK`/`tgClock`.
+  La carta tapada solo viaja a los móviles cuando alguien la mira o ya está descubierta. En Palabras en clave la solución solo la pinta el móvil de quien está al mando.
 - **Rondas: entrar tarde, remontada y ronda de prueba** (prueba `tests/mejoras.js`). `RND` lista los juegos en los que todos juegan cada ronda `[función que pasa de ronda, partida, opciones]` y `rndW` envuelve esa función. **Al añadir un juego así, ponerlo en `RND` y en la línea de `rndW`.**
   Quien entra con la partida empezada espera en `LATE` y `lateIn` lo mete en la ronda siguiente; en los demás juegos, en la partida siguiente (`NEW`). Remontada: `remIni`/`remFin`, a quien va último le vale doble la última ronda (mínimo 3 rondas; se quita en Ajustes, `S.fx.rem`).
   Ronda de prueba: `pracGo`/`pracEnd` con `S.prac`; no puntúa ni se apunta en el historial. Los avisos van en `#gtip`, dentro del marcador, con los pasos de `OPTS.<clave>.how`.
@@ -111,6 +113,9 @@ salvo imágenes, fuentes y mapas.
 - **¿No sabes a qué jugar?** (tarjeta `#qpw` bajo la velada y ventana `#shq`; prueba en `tests/mejoras.js`): hasta nueve preguntas (`QPQ`) que cambian según lo contestado; `qpS(k)` puntúa cada juego y da los motivos que se enseñan. Los juegos se clasifican en `QPTI` (tipo; **todo juego nuevo tiene que estar en alguno**), `QPM` (con marcha), `QPP` (de pie), `QPR` (de reír) y `QPJ` (todos a una); la duración y la edad salen de `META`. Letra grande en el móvil: botón «Aa» (`#zjbig`, usa `S.fx.big`).
 - **Contenido y repeticiones** (prueba `tests/contenido.js`): `seenPop(clave,mazo)` saca primero lo que no ha salido nunca en el aparato (`localStorage 'juegos-seen'`) y después lo más antiguo. Se guardan los **índices**: añadir siempre al final de cada lista, nunca en medio ni borrar.
   Las ampliaciones están juntas, justo antes de `pintado general`; `addL` añade a la vez el texto y su nivel (`CQT`, `QPT`, `WQT`…). Concurso (`ZQ`) y ¡Dale al botón! (`DAQ`) comparten banco y clave `'dale'`: las preguntas nuevas van a `DAQ`. Los precios (`PRD`) llevan siempre fuente y fecha reales.
+
+### Portadas
+El usuario quiere que todas tengan a la familia de las ilustraciones originales, no dibujos planos. `tools/portadas/` la recorta de las originales de fondo liso (`recorte.js`) y la monta sobre un fondo de rayos con los objetos del juego (`portadas.js`, una función por juego): `node tools/portadas/montar.js carpeta juego`.
 
 ### Cómo añadir un juego nuevo
 Hay que registrarlo en varios sitios (busca `canta` o `geo` como ejemplo y sigue el patrón):
@@ -134,12 +139,13 @@ node tests/<archivo>.js
 - `antiguos.js`: la portada responde en navegadores antiguos, con ajustes guardados rotos y si la app no arranca.
 - `contenido.js`: preguntas de sobra en cada nivel, sin duplicados y dos partidas seguidas sin repetir.
 - `nuevos3.js [juego]`: los diez de Nochebuena, de cinco en cinco.
-- `moviles.js [juego1,juego2]` (sin argumentos se reparte en cuatro procesos: en uno no caben en memoria): lobby + 3 móviles simulados (PeerJS falso). Hombre lobo y El sombrero necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
+- `moviles.js [juego1,juego2]` (sin argumentos se reparte en cuatro procesos: en uno no caben en memoria): lobby + 3 móviles simulados (PeerJS falso). Hombre lobo, El sombrero y Palabras en clave necesitan 4 jugadores y salen «FALLO» con 3: es esperado.
 - `dale.js`: partidas completas de ¡Dale al botón! (3 móviles; tablet con 2, 5 y 12), con el reloj acelerado. Tarda un par de minutos; `node tests/dale.js moviles` y `… tablet` se pueden lanzar a la vez.
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
 - `equipos.js`: en todos los juegos, los puntos por equipos (`teamBar()`, `#teambar`) van dentro del marcador `.side` o junto al botón Menú, nunca flotando.
 - `ritmo.js`: velada automática y con moderador.
 - `nuevos5.js [suena|voces|cambiado|espejo]`: los cuatro de micrófono y cámara.
+- `nuevos6.js [tapada|clave|cinco]`: los tres de mesa y farol.
 - `vaya.js`: ¡Vaya cara!
 - `mensajes.js`: mensajes desde los móviles.
 - `pasala.js`: impugnar palabras.
