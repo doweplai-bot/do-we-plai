@@ -93,6 +93,11 @@ salvo imágenes, fuentes y mapas.
 - **¡Vaya cara!** (`vaya`, `S.vy`, partida en `S.vy2`; situaciones `VYD` `[emoción, texto]`; mínimo 3; prueba `tests/vaya.js`): uno pone la cara de una situación secreta y los demás la eligen entre varias. `vyOpts` escoge las opciones según el nivel (en fácil, sin emociones parecidas, `VYN`; en difícil, tres más de la misma). Usa `TGK`/`tgClock`. No usa la cámara. Las situaciones nuevas, al final de `VYD`.
 - **Museo de caras** (`galeria`, `S.gc`, partida en `S.gc2`; mínimo 3; prueba en `tests/camara.js`): el hermano de ¡Vaya cara! con la cámara de cada uno; comparte `VYD`, `vyOpts` y el mazo. Todos se hacen la foto a la vez y los retratos salen de uno en uno. Las fotos usan lo de Foto misteriosa (`FMF`, `FMX`, `fmi`; `FMG` son los juegos que lo comparten): **solo en memoria, nunca en `S` ni en `gState`**. Si cambia a quién llegan, cambiar su aviso de privacidad.
 - **Cine mudo** (`cine`, `S.ci`, partida también en `S.gc2`; prueba en `tests/camara.js`): Museo de caras con vídeos de 3 s y el mismo código (`gcV()` dice cuál de los dos es; textos en `gcT`). El vídeo son 30 fotogramas en una sola imagen (`ciFr` la hace, `gcPic` la reproduce) que viaja como una foto: sin formatos de vídeo ni sonido. Misma privacidad que las fotos.
+- **¿Qué suena?** (`suena`, `S.qs`, ruidos `SOD` `[grupo, texto, emoji]`) y **¿Quién ha hablado?** (`voces`, `S.qh`, frases `VZD`, disfraces `VOX`): mismo código y misma partida, `S.qs2` (`qV()` dice cuál es; textos en `qT`); mínimo 3; prueba `tests/nuevos5.js`. `grRec` graba igual en la tablet y en el móvil; el sonido viaja en crudo (`adEnc`/`adDec`) porque iPhone y Android no comparten formato.
+  Los sonidos viven solo en `AUD` y `JS.qs`, **en memoria: nunca en `S` ni en `gState`**. En ¿Quién ha hablado? no se puede saber quién es hasta el final: `a` viaja como -1, el marcador no lo señala y el autor también vota (no cuenta). Ruidos y frases nuevos, al final de su lista.
+- **¿Qué ha cambiado?** (`cambiado`, `S.cb`, partida en `S.cb2`; prueba `tests/nuevos5.js`): foto de antes, cambios a escondidas y foto de después; se corrige de viva voz. Las fotos viven solo en `CBF` (tablet): **ni en `S` ni en `gState`, ni se envían**.
+- **El espejo** (`espejo`, `S.ep`, partida en `S.ep2`; prueba `tests/nuevos5.js`): posturas con MediaPipe Pose Landmarker (mismo paquete que No te rías; el modelo lo guarda `sw.js` en `CARAS`). `epK` pasa los puntos al cuadrado del espejo, `epV` mide cada trozo del cuerpo en «torsos» y `epSc` da el parecido de 0 a 100. Sin detector, elegís vosotros la mejor copia. Fotos solo en `EPF` (tablet).
+  Al probar el detector con imágenes sueltas, repetir cada una varios fotogramas: sigue a la persona de la imagen anterior.
 - **Rondas: entrar tarde, remontada y ronda de prueba** (prueba `tests/mejoras.js`). `RND` lista los juegos en los que todos juegan cada ronda `[función que pasa de ronda, partida, opciones]` y `rndW` envuelve esa función. **Al añadir un juego así, ponerlo en `RND` y en la línea de `rndW`.**
   Quien entra con la partida empezada espera en `LATE` y `lateIn` lo mete en la ronda siguiente; en los demás juegos, en la partida siguiente (`NEW`). Remontada: `remIni`/`remFin`, a quien va último le vale doble la última ronda (mínimo 3 rondas; se quita en Ajustes, `S.fx.rem`).
   Ronda de prueba: `pracGo`/`pracEnd` con `S.prac`; no puntúa ni se apunta en el historial. Los avisos van en `#gtip`, dentro del marcador, con los pasos de `OPTS.<clave>.how`.
@@ -125,7 +130,7 @@ npm install          # instala jsdom
 npm test             # arranque de todos los juegos en modo tablet + todos con 3 móviles simulados
 node tests/<archivo>.js
 ```
-- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas, Foto misteriosa, Museo de caras, Cine mudo) salen como «FALLO» en este test: es esperado.
+- `tablet.js`: abre todos los juegos con 2, 3 y 5 jugadores. Los juegos que por defecto usan móviles (Bingo, Teléfono, Sopa, ¡Cántala!, ¡Dale al botón!, Colorines, Dominó, Enlaza, Conquista, Desactivad la bomba, El sombrero, Historias encadenadas, Foto misteriosa, Museo de caras, Cine mudo, ¿Qué suena?, ¿Quién ha hablado?) salen como «FALLO» en este test: es esperado.
 - `antiguos.js`: la portada responde en navegadores antiguos, con ajustes guardados rotos y si la app no arranca.
 - `contenido.js`: preguntas de sobra en cada nivel, sin duplicados y dos partidas seguidas sin repetir.
 - `nuevos3.js [juego]`: los diez de Nochebuena, de cinco en cinco.
@@ -134,6 +139,7 @@ node tests/<archivo>.js
 - `mesa.js`: reglas y partidas completas de Colorines, Dominó, Enlaza y Conquista (lanza varios procesos, menos de un minuto).
 - `equipos.js`: en todos los juegos, los puntos por equipos (`teamBar()`, `#teambar`) van dentro del marcador `.side` o junto al botón Menú, nunca flotando.
 - `ritmo.js`: velada automática y con moderador.
+- `nuevos5.js [suena|voces|cambiado|espejo]`: los cuatro de micrófono y cámara.
 - `vaya.js`: ¡Vaya cara!
 - `mensajes.js`: mensajes desde los móviles.
 - `pasala.js`: impugnar palabras.
